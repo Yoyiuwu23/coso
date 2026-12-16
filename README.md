@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `2.2.1` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `2.2.2` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos**.
 
@@ -51,7 +51,7 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v2.2.1)
+├── README.md                                  # Índice general y guía de inicio (v2.2.2)
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
 ├── GuiaPooRpg.sln                             # Solución .NET (incluye juego + pruebas unitarias)
@@ -135,7 +135,8 @@ Resumen rápido:
 ## ✍️ Sobre este Proyecto y Autoría
 
 - **Autor:** **Rodrigo Sanzana**
-- **Propósito:** Este es un **proyecto de aprendizaje** abierto, preparado con el único motivo de ayudar de forma práctica y entretenida a cualquier persona que quiera aprender **Programación Orientada a Objetos (POO)** en C#.
+- **Propósito:** Este es únicamente un **proyecto educativo** creado originalmente para ayudar a un amigo que tenía dudas de **Programación Orientada a Objetos (POO)**, y queda abierto para cualquier persona que quiera aprender de forma práctica y entretenida.
+- **Origen:** Armado durante la madrugada del **16/12/2026 en Chile**, aprovechando que las colas clasificatorias de TFT estaban cerradas por actualización.
 - **Transparencia:** Los diagramas visuales del material (flujo, clases UML, secuencia y arquitectura) fueron elaborados **con ayuda de IA** como apoyo didáctico para facilitar la comprensión.
 
 ---
