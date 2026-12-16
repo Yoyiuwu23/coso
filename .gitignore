@@ -1,0 +1,26 @@
+# Resultados de compilación .NET
+bin/
+obj/
+out/
+Publish/
+*.dll
+*.exe
+*.pdb
+
+# Bases de datos locales SQLite generadas al jugar
+*.db
+*.db-shm
+*.db-wal
+
+# IDEs y editores
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

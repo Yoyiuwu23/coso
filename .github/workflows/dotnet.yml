@@ -1,0 +1,29 @@
+name: Compilar y Validar Proyecto RPG
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurar dependencias
+        run: dotnet restore GuiaPooRpg.sln
+
+      - name: Compilar solución
+        run: dotnet build GuiaPooRpg.sln --no-restore
+
+      - name: Ejecutar pruebas base del motor y persistencia
+        run: dotnet test GuiaPooRpg.sln --no-build --filter "Categoria!=RetoTODO" --verbosity normal

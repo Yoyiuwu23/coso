@@ -1,0 +1,146 @@
+# ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
+
+**Versión:** `2.0.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+
+Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos**.
+
+Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánicas de RPG (héroes, [inventario](# "Contenedor genérico con límite de capacidad para guardar armas, armaduras y pociones"), combate por turnos, hechizos, jefes y [eventos](# "Notificaciones desacopladas que avisan cuando ocurre algo importante, como derrotar a un enemigo")) y culmina en un **proyecto final interactivo de consola** con retos prácticos para que completes tú mismo.
+
+> 💡 **Consejo de lectura:** Pasa el cursor sobre cualquier término resaltado como enlace (ejemplo: [encapsulamiento](# "Ocultar detalles internos y validar cambios para evitar estados imposibles como vida negativa")) para ver una confirmación rápida de qué significa.
+
+---
+
+## 🧰 Tecnologías Usadas
+
+| Tecnología | Shield | Uso en el proyecto |
+| :--- | :--- | :--- |
+| **C# 12** | ![C#](https://img.shields.io/badge/C%23-12-512BD4?style=for-the-badge&logo=csharp&logoColor=white) | Lenguaje principal de la guía de POO y del proyecto RPG |
+| **.NET 8 SDK** | ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) | Compilación, ejecución por consola (`net8.0`) y biblioteca estándar |
+| **LINQ** | ![LINQ](https://img.shields.io/badge/LINQ-Collections-0078D4?style=for-the-badge&logo=dotnet&logoColor=white) | Consultas de filtrado, ordenamiento y suma en el inventario genérico |
+| **SQLite** | ![SQLite](https://img.shields.io/badge/SQLite-Microsoft.Data.Sqlite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) | Persistencia local de héroes, inventario, equipo y progreso de salas |
+| **xUnit** | ![xUnit](https://img.shields.io/badge/xUnit-Testing-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) | Pruebas unitarias automatizadas para el motor y los 6 retos `TODO` |
+| **Markdown** | ![Markdown](https://img.shields.io/badge/Markdown-GFM-000000?style=for-the-badge&logo=markdown&logoColor=white) | Documentación progresiva, tooltips rápidos y retos |
+| **Mermaid** | ![Mermaid](https://img.shields.io/badge/Mermaid-Diagramas-FF3670?style=for-the-badge&logo=mermaid&logoColor=white) | Diagramas de flujo, UML de clases y secuencia en el Nivel 1 |
+| **PowerShell / CLI** | ![PowerShell](https://img.shields.io/badge/PowerShell-CLI-5391FE?style=for-the-badge&logo=powershell&logoColor=white) | Interfaz de línea de comandos para jugar y compilar el RPG |
+
+---
+
+## 🗺️ Mapa de Aprendizaje
+
+Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
+
+| Nivel | Módulo | Conceptos de POO y C# | Temática RPG |
+| :---: | :--- | :--- | :--- |
+| 📘 0 | [00 - Fundamentos y Sintaxis de C#](guia/00-fundamentos-y-sintaxis-csharp.md "Tipos primitivos, valor vs. referencia, modificadores de acceso y sintaxis base de C#") | [Tipos de datos](# "Define qué clase de dato guarda una variable: número, texto, booleano, etc.") ([valor](# "Se copia el dato al asignar: int, bool, double") vs. [referencia](# "Se copia la dirección al mismo objeto en memoria: class, List")), clases públicas/privadas/internas, sintaxis base | Bases del lenguaje aplicadas a estadísticas y efectos RPG |
+| 🗺️ 1 | [01 - Plan General y Diagramas](guia/01-planificacion-y-diagramas-rpg.md "Plan por fases, diagramas UML, separación de responsabilidades y elección de arquitectura") | Planificación por fases, [diagramas UML](# "Mapas visuales para diseñar clases, herencia, composición y flujos antes de programar"), [separación de responsabilidades](# "Dividir UI, modelos, objetos y motor para que un cambio no rompa el resto") | Diseño completo del RPG y comparativa de arquitecturas |
+| 🟢 2 | [02 - Clases y Objetos](guia/02-clases-y-objetos.md "Moldes, instancias con new, constructores, propiedades y static") | [Clases](# "El molde o plano que define datos y acciones") e [instancias](# "Un objeto concreto creado en memoria a partir de una clase usando 'new'"), propiedades, [constructores](# "Método especial que inicializa el objeto al nacer"), `this`, métodos | Creando tu primer Héroe y sus estadísticas |
+| 🟢 3 | [03 - Encapsulamiento](guia/03-encapsulamiento.md "Ocultar estado interno y validar reglas para impedir valores imposibles") | `public`, `private`, `protected`, `private set`, validación, [invariantes](# "Reglas que SIEMPRE deben cumplirse, como Vida entre 0 y VidaMaxima") | Protegiendo la vida (HP), el maná y el oro |
+| 🟡 4 | [04 - Herencia y Polimorfismo](guia/04-herencia-y-polimorfismo.md "Reutilizar código en subclases y ejecutar comportamientos dinámicos sin if/else") | [Herencia](# "Relación 'es un': Guerrero hereda propiedades y métodos de Personaje"), `base`, `abstract`, `virtual`, `override`, `sealed`, [polimorfismo](# "Llamar al mismo método en distintos objetos y que cada uno ejecute su propia versión") | Clases de personaje: Guerrero, Mago, Arquero y Enemigos |
+| 🟡 5 | [05 - Interfaces y Composición](guia/05-interfaces-y-composicion.md "Contratos de capacidades y piezas intercambiables en tiempo de ejecución") | [Interfaces](# "Contrato que obliga a implementar métodos/propiedades sin heredar de una clase padre"), [composición](# "Relación 'tiene un': un Personaje tiene un Arma y una Armadura cambiables"), `enum`, `record` | Equipamiento, pociones, armas, armaduras y habilidades compartidas |
+| 🔴 6 | [06 - Genéricos, Colecciones y Eventos](guia/06-colecciones-genericos-y-eventos.md "Estructuras tipadas reutilizables, consultas LINQ y patrón Observer") | `List<T>`, `Dictionary<K,V>`, [genéricos](# "Clases o métodos parametrizados con <T> reutilizables para distintos tipos") con `where`, `Action`, `event`, [LINQ](# "Consultas integradas en C# para filtrar, ordenar y sumar colecciones") | Inventario genérico, bitácora de combate y logros |
+| 🔴 7 | [07 - Principios SOLID y Patrones](guia/07-arquitectura-y-patrones-rpg.md "Buenas prácticas de diseño limpio, Strategy y Factory") | [Principios SOLID](# "5 reglas de arquitectura limpia para mantener el código extensible y desacoplado"), [Strategy](# "Encapsular algoritmos intercambiables detrás de una interfaz, como la IA enemiga"), [Factory](# "Centralizar la creación de objetos complejos en un único punto"), arquitectura desacoplada | IA de enemigos, fábrica de monstruos y motor extensible |
+| 🎨 8 | [08 - Gráficos y Animaciones en Consola](guia/08-graficos-y-animaciones-consola.md "Pixel art monocromo en terminal con bloques Unicode, búfer de caracteres y eventos") | [Pixel art monocromo](# "Sprites dibujados en blanco y negro usando bloques Unicode como █, ▓, ▒, ░, ▀, ▄"), `SetCursorPosition`, [doble búfer](# "Componer el cuadro completo en un char[] en memoria para animar sin parpadeo"), desacoplamiento UI | Sprites de héroes/enemigos y animaciones de duelo por turnos |
+| 💾 9 | [09 - Persistencia con SQLite](guia/09-persistencia-sqlite.md "Guardar y cargar partidas en SQLite de forma segura con transacciones y consultas parametrizadas") | [Consultas parametrizadas](# "Uso de $parametro en SQL para evitar inyección SQL"), [transacciones](# "Confirmar cambios en Partidas e InventarioItems de forma atómica con Commit"), `FOREIGN KEY`, `internal` | Guardado de partidas, equipo e inventario entre sesiones |
+| ⚡ Ref | [Cheat Sheet POO y C#](guia/CHEATSHEET_POO_CSHARP.md "Resumen de 1 página con palabras clave, operadores y comandos dotnet") | Resumen de palabras clave, acceso, operadores nulos, LINQ y CLI | Consulta rápida mientras resuelves los retos |
+| 🧩 Sol | [Soluciones de Mini-Retos](guia/SOLUCIONES_MINI_RETOS.md "Respuestas modelo comentadas para los mini-retos de los niveles 01 al 09") | Código de referencia para los mini-retos de cada módulo | Autoevaluación de cada nivel teórico |
+| 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola") | Integración total de los módulos + pruebas con `xUnit` | RPG completo por línea de comandos para completar |
+
+---
+
+## 📁 Estructura del Proyecto
+
+```text
+.
+├── README.md                                  # Índice general y guía de inicio (v2.0.0)
+├── LICENSE                                    # Licencia GNU General Public License v3.0
+├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
+├── GuiaPooRpg.sln                             # Solución .NET (incluye juego + pruebas unitarias)
+├── .gitignore                                 # Ignora bin/, obj/ y bases locales *.db
+├── .github/workflows/dotnet.yml               # Integración continua (build + tests base en GitHub Actions)
+├── guia/
+│   ├── 00-fundamentos-y-sintaxis-csharp.md    # Nivel 0: Tipos de datos, clases públicas/privadas y sintaxis
+│   ├── 01-planificacion-y-diagramas-rpg.md    # Nivel 1: Plan general y diagramas de diseño del RPG
+│   ├── 02-clases-y-objetos.md                 # Nivel 2: Fundamentos de clases y objetos
+│   ├── 03-encapsulamiento.md                  # Nivel 3: Protección de estado y validaciones
+│   ├── 04-herencia-y-polimorfismo.md          # Nivel 4: Jerarquías y comportamiento dinámico
+│   ├── 05-interfaces-y-composicion.md         # Nivel 5: Contratos y composición flexible
+│   ├── 06-colecciones-genericos-y-eventos.md  # Nivel 6: Genéricos, colecciones y eventos
+│   ├── 07-arquitectura-y-patrones-rpg.md      # Nivel 7: SOLID y patrones de diseño
+│   ├── 08-graficos-y-animaciones-consola.md   # Nivel 8: Pixel art monocromo y animaciones en consola
+│   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, parámetros y transacciones
+│   ├── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
+│   └── SOLUCIONES_MINI_RETOS.md               # Soluciones de los mini-retos de los niveles 01–09
+├── tests/
+│   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
+│       ├── RpgConsola.Tests.csproj
+│       ├── MotorYPersistenciaTests.cs
+│       └── RetosPendientesTests.cs
+└── ejercicio-final/
+    ├── INSTRUCCIONES.md                       # Retos paso a paso del ejercicio final
+    ├── SOLUCION_REFERENCIA.md                 # Soluciones ocultas para comparar tu código
+    ├── RpgConsola.csproj                      # Proyecto de consola .NET 8
+    ├── Program.cs                             # Punto de entrada y menú principal
+    ├── Interfaces/
+    │   ├── ICombate.cs                        # Contrato para entidades que combaten
+    │   └── IUsable.cs                         # Contrato para objetos consumibles
+    ├── Items/
+    │   ├── Item.cs                            # Clase base abstracta de objetos
+    │   ├── Arma.cs                            # Armas equipables con bonificador de daño
+    │   ├── Armadura.cs                        # Armaduras con reducción % de daño (incluye reto TODO)
+    │   └── Pocion.cs                          # Pociones curativas (incluye reto TODO)
+    ├── Models/
+    │   ├── Personaje.cs                       # Clase base abstracta de personajes
+    │   ├── Guerrero.cs                        # Héroe especialista en fuerza y escudo
+    │   ├── Mago.cs                            # Héroe especialista en hechizos (reto TODO)
+    │   ├── Arquero.cs                         # Héroe especialista en críticos (reto TODO)
+    │   ├── Enemigo.cs                         # Enemigos con IA y recompensas
+    │   └── Inventario.cs                      # Inventario genérico con restricciones
+    ├── Engine/
+    │   ├── FabricaEnemigos.cs                 # Patrón Factory para generar enemigos
+    │   └── MotorCombate.cs                    # Bucle de combate por turnos y eventos (reto TODO)
+    ├── Data/
+    │   └── RepositorioPartidas.cs             # Persistencia con SQLite (guardar, listar, cargar, borrar)
+    └── UI/
+        └── AnimadorConsola.cs                 # Componente gráfico monocromo y animaciones de combate
+```
+
+---
+
+## 🛠️ Requisitos para Ejecutar el Código
+
+Para compilar y jugar al ejercicio final en tu terminal necesitas el **SDK de .NET 8** (o superior) y las extensiones recomendadas para tu editor.
+
+👉 **Consulta la guía completa de descargas y extensiones por editor (VS Code, Antigravity, Visual Studio, Rider y otros) en [REQUERIMIENTOS.md](REQUERIMIENTOS.md).**
+
+Resumen rápido:
+1. Descarga e instala el SDK desde [dotnet.microsoft.com/download](https://dotnet.microsoft.com/download) (o en Windows con `winget install Microsoft.DotNet.SDK.8`).
+2. Verifica la instalación en tu terminal:
+   ```powershell
+   dotnet --version
+   ```
+3. Entra a la carpeta del ejercicio final y ejecútalo:
+   ```powershell
+   cd ejercicio-final
+   dotnet run
+   ```
+4. O ejecuta las pruebas unitarias desde la raíz para validar tu progreso:
+   ```powershell
+   dotnet test --filter "Categoria!=RetoTODO"   # Base del motor y SQLite
+   dotnet test --filter "Categoria=RetoTODO"    # Tus 6 retos TODO
+   ```
+
+> **Consejo:** El proyecto base de `ejercicio-final/` compila y se ejecuta desde el primer momento para que puedas probarlo mientras vas resolviendo los `TODO` uno por uno.
+
+---
+
+## ✍️ Sobre este Proyecto y Autoría
+
+- **Autor:** **Rodrigo Sanzana**
+- **Propósito:** Este es un **proyecto de aprendizaje** abierto, preparado con el único motivo de ayudar de forma práctica y entretenida a cualquier persona que quiera aprender **Programación Orientada a Objetos (POO)** en C#.
+- **Transparencia:** Los diagramas visuales del material (flujo, clases UML, secuencia y arquitectura) fueron elaborados **con ayuda de IA** como apoyo didáctico para facilitar la comprensión.
+
+---
+
+## ⚖️ Licencia
+
+Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**. Puedes usar, estudiar, modificar y compartir el contenido libremente siempre que las obras derivadas mantengan la misma licencia. Consulta el texto completo en [LICENSE](LICENSE).
