@@ -35,13 +35,11 @@ En lugar de copiar y pegar esas propiedades en cada clase, creamos una **[clase 
 public abstract class Personaje
 {
     public string Nombre { get; }
-    // "protected set": la clase padre y sus clases hijas pueden cambiarlo, pero nadie desde afuera
     public int VidaMaxima { get; protected set; }
     public int Vida { get; protected set; }
     public int AtaqueBase { get; protected set; }
     public bool EstaVivo => Vida > 0;
 
-    // Constructor protected: solo las clases hijas (como Guerrero o Mago) pueden invocarlo con "base(...)"
     protected Personaje(string nombre, int vidaMaxima, int ataqueBase)
     {
         Nombre = nombre;
@@ -50,22 +48,20 @@ public abstract class Personaje
         AtaqueBase = ataqueBase;
     }
 
-    // "virtual": ofrece una forma estándar de recibir daño, pero las hijas pueden cambiarla con "override"
     public virtual void RecibirDanio(int danio)
     {
-        int danioFinal = Math.Max(1, danio); // Todo golpe causa al menos 1 de daño
+        int danioFinal = Math.Max(1, danio);
         Vida = Math.Max(0, Vida - danioFinal);
         Console.WriteLine($"  {Nombre} recibe {danioFinal} de daño (HP: {Vida}/{VidaMaxima}).");
     }
 
-    // "abstract": no tiene cuerpo {}; OBLIGA a cada subclase a programar su propia habilidad
+    // Obligatorio en cada clase hija
     public abstract void UsarHabilidadEspecial(Personaje objetivo);
 
-    // "virtual": ataque básico compartido por todos los personajes
     public virtual void Atacar(Personaje objetivo)
     {
         Console.WriteLine($"{Nombre} realiza un ataque básico contra {objetivo.Nombre}.");
-        objetivo.RecibirDanio(AtaqueBase); // Llama al RecibirDanio real del objetivo (polimorfismo)
+        objetivo.RecibirDanio(AtaqueBase);
     }
 }
 ```
@@ -75,30 +71,26 @@ public abstract class Personaje
 ### Creando clases derivadas con comportamientos únicos
 
 ```csharp
-// "Guerrero : Personaje" significa que Guerrero hereda propiedades y métodos de Personaje
 public class Guerrero : Personaje
 {
     public int Armadura { get; private set; }
 
-    // ": base(...)" envía los valores iniciales al constructor de la clase padre (Personaje)
     public Guerrero(string nombre)
         : base(nombre, vidaMaxima: 130, ataqueBase: 16)
     {
         Armadura = 5;
     }
 
-    // "override": reemplaza RecibirDanio para restar primero la Armadura al golpe recibido
     public override void RecibirDanio(int danio)
     {
         int mitigado = Math.Max(1, danio - Armadura);
         Console.WriteLine($"  🛡️ La armadura de {Nombre} bloquea {Armadura} de daño.");
-        base.RecibirDanio(mitigado); // Llama al RecibirDanio original del padre para descontar la Vida
+        base.RecibirDanio(mitigado); // Reutiliza la lógica del padre
     }
 
-    // Implementación obligatoria del método abstracto del padre
     public override void UsarHabilidadEspecial(Personaje objetivo)
     {
-        int danio = (int)(AtaqueBase * 1.8); // Golpe físico 80% más fuerte que un ataque básico
+        int danio = (int)(AtaqueBase * 1.8);
         Console.WriteLine($"⚔️ {Nombre} desata ¡GOLPE DEVASTADOR! contra {objetivo.Nombre}.");
         objetivo.RecibirDanio(danio);
     }
@@ -106,7 +98,7 @@ public class Guerrero : Personaje
 
 public class Mago : Personaje
 {
-    public int Mana { get; private set; } = 60; // Propiedad exclusiva del Mago
+    public int Mana { get; private set; } = 60;
 
     public Mago(string nombre)
         : base(nombre, vidaMaxima: 85, ataqueBase: 10)
@@ -116,15 +108,15 @@ public class Mago : Personaje
     public override void UsarHabilidadEspecial(Personaje objetivo)
     {
         const int costoMana = 20;
-        if (Mana < costoMana) // Si no le alcanza el maná, recurre al ataque básico heredado
+        if (Mana < costoMana)
         {
             Console.WriteLine($"💨 {Nombre} no tiene suficiente maná y lanza un ataque básico.");
             Atacar(objetivo);
             return;
         }
 
-        Mana -= costoMana; // Gasta 20 de maná
-        int danioMagico = AtaqueBase * 3; // Triplica su ataque base en daño mágico
+        Mana -= costoMana;
+        int danioMagico = AtaqueBase * 3;
         Console.WriteLine($"🔥 {Nombre} conjura ¡BOLA DE FUEGO! (Maná restante: {Mana})");
         objetivo.RecibirDanio(danioMagico);
     }
@@ -142,7 +134,6 @@ public class Mago : Personaje
 El **[polimorfismo](# "Tratar objetos de distintas subclases bajo un mismo tipo padre y que cada uno ejecute su propia versión de los métodos")** significa "muchas formas": puedes guardar un `Guerrero`, un `Mago` y un `Arquero` en una colección de tipo `Personaje` y llamar al mismo método. C# ejecutará en tiempo de ejecución la implementación real de cada objeto.
 
 ```csharp
-// Guardamos objetos Guerrero y Mago dentro de una lista del tipo padre "Personaje"
 List<Personaje> grupo = new()
 {
     new Guerrero("Thorin"),
@@ -151,12 +142,9 @@ List<Personaje> grupo = new()
 
 Personaje jefe = new Guerrero("Caballero Oscuro");
 
-// ¡Sin ningún if (personaje is Guerrero) ni switch!
 foreach (Personaje heroe in grupo)
 {
-    // En la 1.ª vuelta ejecuta Guerrero.UsarHabilidadEspecial; en la 2.ª, Mago.UsarHabilidadEspecial.
-    // Y dentro de ellas, jefe.RecibirDanio ejecuta la versión de Guerrero (con armadura).
-    heroe.UsarHabilidadEspecial(jefe);
+    heroe.UsarHabilidadEspecial(jefe); // Ejecuta la implementación real de cada subclase
 }
 ```
 
@@ -171,7 +159,6 @@ Si mañana agregas una nueva clase `Paladin` o `Nigromante`, este bucle sigue fu
 Si quieres impedir que alguien herede de una clase concreta (o sobrescriba un método específico), usa [`sealed`](# "Cierra una clase o método para prohibir que otras subclases hereden o sobrescriban encima"):
 
 ```csharp
-// "sealed" sella la clase: nadie podrá hacer "class MegaJefe : JefeFinal"
 public sealed class JefeFinal : Personaje
 {
     public JefeFinal() : base("Dragón Ancestral", 300, 28) { }
@@ -179,7 +166,7 @@ public sealed class JefeFinal : Personaje
     public override void UsarHabilidadEspecial(Personaje objetivo)
     {
         Console.WriteLine($"🐉 {Nombre} escupe ¡ALIENTO DE FUEGO!");
-        objetivo.RecibirDanio(AtaqueBase * 2); // Causa el doble de su ataque base (56)
+        objetivo.RecibirDanio(AtaqueBase * 2);
     }
 }
 ```

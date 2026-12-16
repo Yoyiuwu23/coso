@@ -26,13 +26,11 @@ Imagina que tienes enemigos con personalidades distintas:
 En vez de escribir un `switch` gigante dentro de `Enemigo`, encapsulamos cada comportamiento detrás de una interfaz (**[Strategy](# "Patrón de diseño que encapsula algoritmos intercambiables en clases separadas bajo una misma interfaz")**):
 
 ```csharp
-// Interfaz Strategy: define el contrato que toda IA enemiga debe cumplir
 public interface IEstrategiaCombate
 {
     void EjecutarTurno(Enemigo atacante, Personaje objetivo);
 }
 
-// Estrategia 1: nunca se cura; siempre ataca directamente
 public class EstrategiaAgresiva : IEstrategiaCombate
 {
     public void EjecutarTurno(Enemigo atacante, Personaje objetivo)
@@ -42,18 +40,16 @@ public class EstrategiaAgresiva : IEstrategiaCombate
     }
 }
 
-// Estrategia 2: evalúa su vida antes de decidir si curarse o atacar
 public class EstrategiaTactica : IEstrategiaCombate
 {
     public void EjecutarTurno(Enemigo atacante, Personaje objetivo)
     {
-        // Si tiene menos del 35% de su vida máxima, prioriza recuperarse
         if (atacante.Vida < atacante.VidaMaxima * 0.35)
         {
             Console.WriteLine($"💚 {atacante.Nombre} concentra energía y se cura.");
             atacante.Curar(15);
         }
-        else // Si está sano, realiza un ataque normal
+        else
         {
             atacante.Atacar(objetivo);
         }
@@ -72,18 +68,16 @@ Crear enemigos manualmente por todo el código (`new Enemigo("Goblin", 40, 8, 15
 El patrón **[Factory](# "Patrón creacional que centraliza la construcción de objetos complejos ocultando sus detalles al resto del código")** centraliza la creación de objetos complejos:
 
 ```csharp
-// Clase estática Factory: agrupa la creación de enemigos en un solo lugar
 public static class FabricaEnemigos
 {
     public static Enemigo CrearParaNivel(int nivelSala)
     {
-        // Evalúa el número de sala y construye el enemigo con sus stats equilibrados
         return nivelSala switch
         {
             1 => new Enemigo("Goblin Saqueador", vida: 45, ataque: 9, xp: 30, oro: 15),
             2 => new Enemigo("Orco Guerrero", vida: 75, ataque: 14, xp: 55, oro: 30),
             3 => new Enemigo("Caballero Maldito", vida: 110, ataque: 18, xp: 90, oro: 50),
-            _ => new Enemigo("Dragón de Ébano", vida: 160, ataque: 24, xp: 200, oro: 120) // Sala 4+
+            _ => new Enemigo("Dragón de Ébano", vida: 160, ataque: 24, xp: 200, oro: 120)
         };
     }
 }

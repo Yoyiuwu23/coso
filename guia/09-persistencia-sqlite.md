@@ -81,14 +81,12 @@ Una gran ventaja de guardar en SQLite en lugar de un archivo plano es poder **an
 ### A. Unir tablas con `INNER JOIN` y `LEFT JOIN`
 
 ```sql
--- INNER JOIN: muestra cada héroe junto con cada objeto que lleva en su mochila
--- (si un héroe tiene la mochila vacía, NO aparecerá en el resultado)
 SELECT p.NombreHeroe, p.ClaseHeroe, i.Tipo, i.Nombre AS Objeto, i.Precio
 FROM Partidas p
 INNER JOIN InventarioItems i ON i.PartidaId = p.Id
 ORDER BY p.NombreHeroe, i.Precio DESC;
 
--- LEFT JOIN: muestra TODOS los héroes, incluso los que tienen 0 objetos (saldrán con NULL en Objeto)
+-- LEFT JOIN incluye también héroes sin objetos (con NULL en Objeto)
 SELECT p.NombreHeroe, i.Nombre AS Objeto
 FROM Partidas p
 LEFT JOIN InventarioItems i ON i.PartidaId = p.Id;
@@ -100,7 +98,6 @@ LEFT JOIN InventarioItems i ON i.PartidaId = p.Id;
 ### B. Resúmenes y estadísticas con `GROUP BY`, `HAVING` y funciones agregadas
 
 ```sql
--- 1. Estadísticas por clase de héroe: total de partidas, nivel promedio y récord de victorias
 SELECT
     ClaseHeroe,
     COUNT(*)                  AS TotalPartidas,
@@ -110,11 +107,10 @@ FROM Partidas
 GROUP BY ClaseHeroe
 ORDER BY RecordVictorias DESC;
 
--- 2. Valor total en oro de la mochila de cada héroe (equivalente SQL al Reto 4B)
 SELECT
     p.Id,
     p.NombreHeroe,
-    COUNT(i.Id)              AS CantidadObjetos,
+    COUNT(i.Id)                AS CantidadObjetos,
     COALESCE(SUM(i.Precio), 0) AS ValorMochilaOro
 FROM Partidas p
 LEFT JOIN InventarioItems i ON i.PartidaId = p.Id
@@ -156,10 +152,10 @@ SELECT * FROM InventarioItems WHERE PartidaId = 1;
 Nunca concatenes entradas del usuario dentro de un string SQL:
 
 ```csharp
-// ❌ PELIGROSO (Inyección SQL): si el usuario escribe un nombre con comillas, rompe o manipula la consulta
+// ❌ PELIGROSO (Inyección SQL)
 cmd.CommandText = $"INSERT INTO Partidas (NombreHeroe) VALUES ('{heroe.Nombre}')";
 
-// ✅ SEGURO (Consulta parametrizada): SQLite trata $nombre siempre como texto literal
+// ✅ SEGURO (Consulta parametrizada)
 cmd.CommandText = "INSERT INTO Partidas (NombreHeroe) VALUES ($nombre);";
 cmd.Parameters.AddWithValue("$nombre", heroe.Nombre);
 ```
@@ -175,14 +171,13 @@ Al guardar una partida modificamos **dos tablas** (`Partidas` y `InventarioItems
 using var conexion = new SqliteConnection(_connectionString);
 conexion.Open();
 
-// Inicia una transacción atómica: ningún cambio es definitivo hasta tx.Commit()
 using var tx = conexion.BeginTransaction();
 
 // 1. Guardar/actualizar fila principal en Partidas
 // 2. DELETE FROM InventarioItems WHERE PartidaId = $pid
 // 3. INSERT INTO InventarioItems ... por cada objeto del inventario
 
-tx.Commit(); // Confirma todo junto; si ocurre una excepción antes, se revierte automáticamente
+tx.Commit();
 ```
 **¿Qué hace este bloque?** Garantiza consistencia: o se guardan el héroe y su inventario completo, o la base queda exactamente como estaba antes del guardado.
 

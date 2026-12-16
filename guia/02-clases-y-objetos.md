@@ -36,30 +36,27 @@ En C#, los datos expuestos de una clase se definen normalmente mediante **[propi
 ```csharp
 public class Heroe
 {
-    // Propiedades: almacenan el estado interno de cada héroe
     public string Nombre { get; set; }
     public int Vida { get; set; }
     public int Ataque { get; set; }
-    public int Nivel { get; set; } = 1; // Todo héroe nuevo empieza automáticamente en Nivel 1
+    public int Nivel { get; set; } = 1;
 
-    // Constructor: se ejecuta una sola vez al crear el objeto con "new Heroe(...)"
+    // Constructor: inicializa el objeto al crearse con "new"
     public Heroe(string nombre, int vida, int ataque)
     {
-        this.Nombre = nombre; // "this.Nombre" es la propiedad del objeto; "nombre" es el parámetro recibido
+        this.Nombre = nombre;
         this.Vida = vida;
         this.Ataque = ataque;
     }
 
-    // Método 1: imprime la ficha actual de este héroe en consola
     public void Presentarse()
     {
         Console.WriteLine($"Soy {Nombre} (Nv.{Nivel}) | HP: {Vida} | ATK: {Ataque}");
     }
 
-    // Método 2: recibe otro objeto Heroe y le resta a su Vida el Ataque de este héroe
     public void Atacar(Heroe objetivo)
     {
-        objetivo.Vida -= Ataque; // Modifica la propiedad Vida del objeto "objetivo"
+        objetivo.Vida -= Ataque;
         Console.WriteLine($"{Nombre} ataca a {objetivo.Nombre} causando {Ataque} de daño.");
     }
 }
@@ -70,15 +67,14 @@ public class Heroe
 ### Creando y usando objetos
 
 ```csharp
-// Instanciación con el operador "new": cada llamada reserva un objeto independiente en memoria
-Heroe aldric = new Heroe("Aldric", 100, 18); // aldric nace con 100 HP y 18 ATK
-Heroe lyra = new Heroe("Lyra", 85, 22);      // lyra nace con 85 HP y 22 ATK
+Heroe aldric = new Heroe("Aldric", 100, 18);
+Heroe lyra = new Heroe("Lyra", 85, 22);
 
-aldric.Presentarse(); // Imprime: Soy Aldric (Nv.1) | HP: 100 | ATK: 18
-lyra.Presentarse();   // Imprime: Soy Lyra (Nv.1) | HP: 85 | ATK: 22
+aldric.Presentarse();
+lyra.Presentarse();
 
-aldric.Atacar(lyra);  // Resta el ataque de aldric (18) a la vida de lyra (85 -> 67)
-lyra.Presentarse();   // Imprime: Soy Lyra (Nv.1) | HP: 67 | ATK: 22
+aldric.Atacar(lyra); // Lyra pasa de 85 a 67 de vida
+lyra.Presentarse();
 ```
 
 **¿Qué hace este fragmento?** Crea dos objetos distintos a partir del mismo molde `Heroe`. Cuando `aldric` llama a `Atacar(lyra)`, solo cambia `lyra.Vida`, mientras `aldric` conserva sus 100 HP intactos.
@@ -95,22 +91,20 @@ public class Pocion
     public string Nombre { get; set; }
     public int Curacion { get; set; }
 
-    // Constructor 1 (principal): asigna nombre y curación recibidos
     public Pocion(string nombre, int curacion)
     {
         Nombre = nombre;
         Curacion = curacion;
     }
 
-    // Constructor 2 (sin parámetros): delega el trabajo al Constructor 1 usando ": this(...)"
+    // Sobrecarga: delega en el constructor principal con valores por defecto
     public Pocion() : this("Poción Menor", 25)
     {
     }
 }
 
-// Uso:
-var pocionBasica = new Pocion();                  // Llama al Constructor 2 -> Nombre="Poción Menor", Curacion=25
-var elixir = new Pocion("Elixir Mayor", 80);      // Llama al Constructor 1 -> Nombre="Elixir Mayor", Curacion=80
+var pocionBasica = new Pocion();
+var elixir = new Pocion("Elixir Mayor", 80);
 ```
 
 **¿Qué hace este ejemplo?** Permite crear pociones de forma rápida (`new Pocion()`) con valores por defecto, o personalizadas (`new Pocion("Elixir Mayor", 80)`), sin repetir las asignaciones `Nombre = ...; Curacion = ...;`.
@@ -125,10 +119,8 @@ var elixir = new Pocion("Elixir Mayor", 80);      // Llama al Constructor 1 -> N
 ```csharp
 public class Monstruo
 {
-    // "static": existe UNA sola copia compartida por toda la clase Monstruo
-    public static int TotalCreados { get; private set; } = 0;
+    public static int TotalCreados { get; private set; } = 0; // Compartido por toda la clase
 
-    // Propiedades de instancia: cada monstruo tiene su propio Nombre y su propia Vida
     public string Nombre { get; set; }
     public int Vida { get; set; }
 
@@ -136,15 +128,14 @@ public class Monstruo
     {
         Nombre = nombre;
         Vida = vida;
-        TotalCreados++; // Cada vez que nace un Monstruo, sube el contador global en 1
+        TotalCreados++;
     }
 }
 
-var goblin = new Monstruo("Goblin", 30); // TotalCreados pasa a 1
-var orco = new Monstruo("Orco", 60);     // TotalCreados pasa a 2
+var goblin = new Monstruo("Goblin", 30);
+var orco = new Monstruo("Orco", 60);
 
-// Se accede mediante el nombre de la CLASE ("Monstruo"), no mediante "goblin" u "orco"
-Console.WriteLine($"Monstruos en el calabozo: {Monstruo.TotalCreados}"); // Imprime 2
+Console.WriteLine($"Monstruos en el calabozo: {Monstruo.TotalCreados}"); // 2
 ```
 
 **¿Qué hace este ejemplo?** Lleva la cuenta de cuántos monstruos se han instanciado en total. `goblin.Nombre` pertenece solo al goblin, pero `Monstruo.TotalCreados` es un marcador global compartido.
@@ -160,9 +151,7 @@ public class Heroe
 {
     public string Nombre { get; set; }
     public int Vida { get; set; }
-
-    // Propiedad calculada: no tiene "set"; cada vez que la lees evalúa si Vida > 0
-    public bool EstaVivo => Vida > 0;
+    public bool EstaVivo => Vida > 0; // Se calcula al leerla
 
     public Heroe(string nombre, int vida)
     {
@@ -170,7 +159,6 @@ public class Heroe
         Vida = vida;
     }
 
-    // Sobrescribe ToString() para que Console.WriteLine(heroe) imprima un texto legible
     public override string ToString() => $"{Nombre} [HP: {Vida}]";
 }
 ```

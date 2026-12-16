@@ -33,18 +33,18 @@ Una distinción fundamental en C# es cómo se copian y almacenan los datos en me
 - **[Tipos por valor](# "Guardan el dato directamente; copiar la variable duplica el valor en memoria") (`int`, `double`, `bool`, `char`, `enum`, `struct`):**
   Al asignar una variable a otra, se **copia el valor**. Cambiar una no afecta a la otra.
   ```csharp
-  int vidaA = 100;   // Se guarda el valor 100 directamente en vidaA
-  int vidaB = vidaA; // Se crea una COPIA independiente del 100 en vidaB
-  vidaB = 50;        // Solo cambia vidaB; vidaA sigue valiendo 100
+  int vidaA = 100;
+  int vidaB = vidaA; // Copia el valor
+  vidaB = 50;        // vidaA sigue en 100
   ```
   > **¿Qué hace?** Al ser `int` un tipo por valor, `vidaB = vidaA` duplica el número. Cada variable vive por separado.
 
 - **[Tipos por referencia](# "Guardan la dirección de memoria donde vive el objeto; dos variables pueden apuntar al mismo objeto") (`class`, `string`, `List<T>`, arreglos `[]`, `interface`):**
   La variable guarda una **referencia (dirección)** al objeto en memoria. Dos variables pueden apuntar al mismo objeto.
   ```csharp
-  var heroe1 = new Heroe("Aldric", 100); // Crea el objeto en memoria y guarda su dirección en heroe1
-  var heroe2 = heroe1;                   // Copia la DIRECCIÓN, no el objeto (ambos apuntan al mismo héroe)
-  heroe2.Vida = 40;                      // Modifica al héroe compartido: ¡heroe1.Vida también pasa a ser 40!
+  var heroe1 = new Heroe("Aldric", 100);
+  var heroe2 = heroe1; // Ambos apuntan al mismo objeto en memoria
+  heroe2.Vida = 40;    // ¡heroe1.Vida también cambia a 40!
   ```
   > **¿Qué hace?** Al ser `Heroe` una `class` (tipo por referencia), `heroe2` es otro "apuntador" al mismo personaje en memoria. Solo existiría un segundo personaje si usaras `new Heroe(...)` otra vez.
   *(Nota: `string` es un tipo por referencia, pero es **inmutable**; cada vez que lo modificas se crea una nueva cadena).*
@@ -54,24 +54,18 @@ Una distinción fundamental en C# es cómo se copian y almacenan los datos en me
 ### 1.3 Inferencia de tipos (`var`), Constantes (`const` / `readonly`) y Anulables (`?`)
 
 ```csharp
-// "var" infiere el tipo automáticamente en tiempo de compilación (sigue siendo fuertemente tipado)
-var nombreHeroe = "Lyra";   // El compilador deduce string
-var ataque = 18;            // El compilador deduce int
-var mochila = new List<string>(); // El compilador deduce List<string>
+var nombreHeroe = "Lyra";         // Inferido como string
+var ataque = 18;                  // Inferido como int
+var mochila = new List<string>();
 
-// "const": valor fijo conocido al compilar (nunca puede cambiar durante el juego)
 const int NivelMaximo = 99;
+public readonly string IdPartida = Guid.NewGuid().ToString();
 
-// "readonly": solo puede asignarse al declararlo o dentro del constructor
-public readonly string IdPartida = Guid.NewGuid().ToString(); // Genera un ID único irrepetible
-
-// Tipos anulables (Nullable): el signo "?" indica explícitamente que la variable puede valer null
 int? bonusTemporal = null;
 string? tituloEspecial = null;
 
-// Operadores seguros contra null:
-int longitud = tituloEspecial?.Length ?? 0; // "?." evita error si es null; "??" devuelve 0 si el resultado fue null
-tituloEspecial ??= "Aventurero";            // "??=" asigna "Aventurero" ÚNICAMENTE si tituloEspecial era null
+int longitud = tituloEspecial?.Length ?? 0;
+tituloEspecial ??= "Aventurero";
 ```
 
 **¿Qué hace este bloque?**
@@ -82,19 +76,15 @@ tituloEspecial ??= "Aventurero";            // "??=" asigna "Aventurero" ÚNICAM
 ### 1.4 Conversiones de tipos (Casting y Parsing)
 
 ```csharp
-// Conversión implícita (segura, sin pérdida de datos: un int siempre cabe en un double)
 int entero = 15;
-double decimalAuto = entero; // Resultado: 15.0
+double decimalAuto = entero; // Conversión implícita: 15.0
 
-// Conversión explícita / Cast (puede perder los decimales, por eso exige "(int)")
 double danioCalculado = 18.7;
-int danioEntero = (int)danioCalculado; // Trunca (no redondea): resultado 18
+int danioEntero = (int)danioCalculado; // Cast explícito: trunca a 18
 
-// Convertir texto del usuario a número de forma SEGURA con TryParse
 Console.Write("Elige una opción: ");
-string? entrada = Console.ReadLine(); // ReadLine devuelve string? porque puede ser null
+string? entrada = Console.ReadLine();
 
-// TryParse devuelve true si pudo convertir (y guarda el número en "opcion"), o false si escribieron letras
 if (int.TryParse(entrada, out int opcion))
 {
     Console.WriteLine($"Elegiste el número {opcion}.");
@@ -130,7 +120,6 @@ Esta es una de las dudas más comunes al aprender C#:
 ```csharp
 namespace RpgDemo;
 
-// ✅ Clase PÚBLICA: accesible desde este proyecto y desde cualquier otro proyecto que lo referencie
 public class Personaje
 {
     private readonly List<EfectoTemporal> _efectos = new();
@@ -144,8 +133,7 @@ public class Personaje
         _efectos.Add(new EfectoTemporal("Veneno", danio, turnos));
     }
 
-    // ✅ Clase PRIVADA (anidada): solo la clase Personaje puede crearla y usarla.
-    // Nadie fuera de Personaje sabe que existe EfectoTemporal.
+    // Clase anidada privada: solo Personaje puede usarla
     private class EfectoTemporal
     {
         public string Nombre { get; }
@@ -161,15 +149,11 @@ public class Personaje
     }
 }
 
-// ✅ Clase INTERNAL (por defecto si se omite el modificador):
-// Accesible en todo este proyecto (RpgDemo), pero oculta para proyectos externos.
 internal class BalanceadorInterno
 {
     public static int CalcularCritico(int ataque) => ataque * 2;
 }
 
-// ✅ Clase FILE (C# 11+):
-// Solo existe dentro de este archivo .cs; ideal para helpers locales.
 file class AyudanteLocal
 {
     public static string Formatear(string texto) => $"[RPG] {texto}";
@@ -203,23 +187,20 @@ file class AyudanteLocal
 ### 3.1 Estructura de un archivo `.cs`
 
 ```csharp
-// 1. Importación de espacios de nombres (trae clases básicas como Console y List<T>)
 using System;
 using System.Collections.Generic;
 
-// 2. Espacio de nombres: agrupa las clases del archivo bajo "RpgConsola.Ejemplos"
 namespace RpgConsola.Ejemplos;
 
-// 3. Comentario de documentación XML: aparece como ayuda flotante al usar Cofre en el IDE
 /// <summary>
 /// Representa un cofre de tesoro en una mazmorra.
 /// </summary>
 public class Cofre
 {
-    // Comentario de una línea: ignorado por el compilador
+    // Comentario de una línea
     /* Comentario
-       de varias líneas: también ignorado */
-    public int Oro { get; } = 50; // Propiedad de solo lectura inicializada en 50
+       de varias líneas */
+    public int Oro { get; } = 50;
 }
 ```
 **¿Qué hace este archivo?** Define una clase `Cofre` dentro de la "carpeta lógica" `RpgConsola.Ejemplos` cuya única propiedad `Oro` vale siempre `50` y no puede reasignarse desde fuera.
@@ -236,13 +217,9 @@ public class Cofre
 string heroe = "Thorin";
 int hp = 95;
 
-// Interpolación con $"...": inserta valores de variables dentro de {llaves}
-string estado = $"Héroe: {heroe} | Vida: {hp} HP"; // Resultado: "Héroe: Thorin | Vida: 95 HP"
-
-// Cadena literal @"...": toma las barras "\" de forma literal (sin interpretarlas como salto de línea \n)
+string estado = $"Héroe: {heroe} | Vida: {hp} HP";
 string rutaGuardado = @"C:\Juegos\Rpg\partida1.json";
 
-// Raw string literal """...""": conserva saltos de línea e indentación sin tener que escapar comillas
 string banner = """
     =====================
       BIENVENIDO AL RPG
@@ -270,15 +247,15 @@ string banner = """
 
 #### `if / else if / else`
 ```csharp
-if (vida <= 0) // 1. Primero comprueba si el personaje cayó
+if (vida <= 0)
 {
     Console.WriteLine("Has sido derrotado.");
 }
-else if (vida < 25) // 2. Solo se evalúa si vida > 0; avisa peligro si es menor a 25
+else if (vida < 25)
 {
     Console.WriteLine("¡Peligro! Tu vida es crítica.");
 }
-else // 3. Se ejecuta en cualquier otro caso (vida >= 25)
+else
 {
     Console.WriteLine("Sigues en pie de combate.");
 }
@@ -287,59 +264,53 @@ else // 3. Se ejecuta en cualquier otro caso (vida >= 25)
 
 #### `switch` clásico y `switch` expression (C# moderno)
 ```csharp
-// Switch clásico: compara "opcion" contra varios casos y ejecuta instrucciones
 switch (opcion)
 {
     case "1":
         Atacar();
-        break; // Termina el switch para no seguir ejecutando otros casos
+        break;
     case "2":
         Defender();
         break;
-    default: // Se ejecuta si "opcion" no coincidió con ningún case
+    default:
         Console.WriteLine("Opción inválida.");
         break;
 }
 
-// Switch expression: evalúa "rareza" y devuelve directamente un texto según el caso
 string descripcionRareza = rareza switch
 {
     "Comun" => "Objeto estándar",
     "Raro" => "Objeto valioso",
     "Legendario" => "Artefacto único",
-    _ => "Desconocido" // "_" es el comodín (equivale a default)
+    _ => "Desconocido" // Comodín equivalente a default
 };
 ```
 > **¿Qué hace?** El `switch` clásico sirve para **ejecutar acciones** según una opción; el `switch` expression sirve para **calcular y devolver un valor** en menos líneas.
 
 #### Bucles (`for`, `foreach`, `while`, `do-while`)
 ```csharp
-// for: inicia turno=1; repite mientras turno<=3; suma 1 al terminar cada vuelta
 for (int turno = 1; turno <= 3; turno++)
 {
-    Console.WriteLine($"Ronda {turno}"); // Imprime Ronda 1, Ronda 2, Ronda 3
+    Console.WriteLine($"Ronda {turno}");
 }
 
-// foreach: toma automáticamente cada elemento de la lista sin usar índices
 List<string> enemigos = new() { "Goblin", "Orco", "Esqueleto" };
 foreach (string enemigo in enemigos)
 {
     Console.WriteLine($"Enemigo avistado: {enemigo}");
 }
 
-// while: evalúa primero; sigue peleando solo mientras ambos estén vivos
 while (heroe.EstaVivo && enemigo.EstaVivo)
 {
     EjecutarTurno();
 }
 
-// do-while: ejecuta el bloque una vez primero, y luego pregunta si debe repetir
 string? respuesta;
 do
 {
     Console.Write("¿Deseas continuar? (s/n): ");
-    respuesta = Console.ReadLine()?.ToLower(); // Convierte a minúsculas por si escribió "S" o "N"
-} while (respuesta != "s" && respuesta != "n"); // Repite hasta recibir "s" o "n"
+    respuesta = Console.ReadLine()?.ToLower();
+} while (respuesta != "s" && respuesta != "n");
 ```
 **¿Qué hace cada bucle?**
 - `for`: ideal cuando sabes cuántas vueltas dar (`1` a `3`).
@@ -353,20 +324,14 @@ Usa `break;` para salir inmediatamente de un bucle y `continue;` para saltar a l
 ### 3.5 Métodos, Parámetros y Expresiones Lambda (`=>`)
 
 ```csharp
-// Método con parámetro opcional: si no pasas multiplicador, C# usa 1.0 automáticamente
 public int CalcularDanio(int ataqueBase, double multiplicador = 1.0)
 {
-    // Multiplica, redondea al entero más cercano y lo convierte de double a int
     return (int)Math.Round(ataqueBase * multiplicador);
 }
 
-// Llamada usando argumentos nombrados: deja claro qué significa cada número -> resultado: 24
-int danio = CalcularDanio(ataqueBase: 16, multiplicador: 1.5);
+int danio = CalcularDanio(ataqueBase: 16, multiplicador: 1.5); // 24
 
-// Método de una sola línea con "=>" (devuelve true si tirada es menor que 0.25)
 public bool EsCritico(double tirada) => tirada < 0.25;
-
-// Método "void": ejecuta una acción en pantalla pero no devuelve ningún dato
 public void MostrarSaludo(string nombre) => Console.WriteLine($"¡Hola, {nombre}!");
 ```
 **¿Qué hace este bloque?** Muestra cómo definir funciones que calculan y devuelven un valor (`int`, `bool`) frente a acciones sin retorno (`void`), y cómo la flecha `=>` abrevia métodos de una sola instrucción.
@@ -380,25 +345,21 @@ Las [excepciones](# "Errores controlados en ejecución que puedes atrapar con tr
 ```csharp
 try
 {
-    // Código riesgoso: intenta convertir un texto inválido a entero y lanza FormatException
     int costo = int.Parse("no-es-numero");
 }
 catch (FormatException ex)
 {
-    // Atrapa únicamente errores de formato para evitar que el programa se cierre con error
     Console.WriteLine($"Error de formato: {ex.Message}");
 }
 finally
 {
-    // Se ejecuta SIEMPRE al terminar el try/catch (ideal para cerrar archivos o conexiones)
-    Console.WriteLine("Operación finalizada.");
+    Console.WriteLine("Operación finalizada."); // Se ejecuta siempre
 }
 ```
 
 Para lanzar tu propia validación en un constructor o método usa `throw`:
 
 ```csharp
-// Si alguien pasa vida negativa o 0, detiene la ejecución avisando exactamente qué parámetro falló
 if (vidaMaxima <= 0)
     throw new ArgumentOutOfRangeException(nameof(vidaMaxima), "La vida debe ser mayor a 0.");
 ```

@@ -16,7 +16,6 @@ Una terminal muestra texto en una cuadrícula fija de filas y columnas. Usando c
 | `▓` `▒` `░` | Sombreado denso / medio / ligero | Efectos de fuego, polvo, parpadeo al recibir daño y desvanecimiento |
 
 ```csharp
-// Un sprite es simplemente un arreglo de líneas (string[]) del mismo ancho y alto
 private static readonly string[] SpriteGuerrero =
 {
     @"   ▄████▄      ",
@@ -40,14 +39,13 @@ Si llamas `Console.Clear()` entre cuadro y cuadro, la terminal parpadea de forma
 3. **Pausar brevemente** (`Thread.Sleep(85)`) entre cuadros para lograr ~12 cuadros por segundo (FPS).
 
 ```csharp
-// 1. Si la salida está redirigida (ej. pruebas automáticas o archivos), no movemos el cursor
 if (Console.IsOutputRedirected)
 {
     ImprimirCuadroUnico(frames[0], titulo);
     return;
 }
 
-// 2. Reserva las líneas necesarias ANTES del bucle para evitar errores por scroll
+// Reserva líneas antes para que un posible scroll no desalinee SetCursorPosition
 int altoCuadro = frames[0].Length + 1;
 for (int i = 0; i < altoCuadro; i++)
     Console.WriteLine();
@@ -56,19 +54,19 @@ int topInicial = Math.Max(0, Console.CursorTop - altoCuadro);
 
 try
 {
-    Console.CursorVisible = false; // Oculta el cursor parpadeante mientras dura la animación
+    Console.CursorVisible = false;
     foreach (string[] cuadro in frames)
     {
-        Console.SetCursorPosition(0, topInicial); // Vuelve al inicio del recuadro sin borrar pantalla
+        Console.SetCursorPosition(0, topInicial);
         foreach (string linea in cuadro)
             Console.WriteLine($"│ {linea} │");
 
-        Thread.Sleep(85); // Pausa breve entre cuadros (85 ms ≈ 12 FPS)
+        Thread.Sleep(85);
     }
 }
 finally
 {
-    Console.CursorVisible = true; // SIEMPRE restaura el cursor al terminar (incluso si hay error)
+    Console.CursorVisible = true;
 }
 ```
 **¿Qué hace este código?** Pinta cada [frame](# "Cada imagen individual dentro de una secuencia de animación") exactamente encima del anterior en el mismo bloque de líneas, generando movimiento fluido sin `Console.Clear()`.
@@ -113,7 +111,6 @@ En `Program.cs` conectamos ambos mundos mediante suscripciones (`+=`):
 var animador = new AnimadorConsola();
 var motor = new MotorCombate();
 
-// El motor solo avisa QUÉ ocurrió; el animador decide CÓMO dibujarlo
 motor.CombateIniciado += animador.MostrarEscenaCombate;
 motor.HeroeAtaco += animador.AnimarAtaqueHeroe;
 motor.EnemigoAtaco += animador.AnimarAtaqueEnemigo;

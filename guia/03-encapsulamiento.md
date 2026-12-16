@@ -39,25 +39,22 @@ En C#, tienes dos herramientas clave para encapsular estado:
 ```csharp
 public class PersonajeSeguro
 {
-    // Campo privado con guion bajo (convención de C#): oculto para el resto del código
     private int _vida;
 
-    public string Nombre { get; } // Solo lectura: se fija en el constructor y nunca cambia
-    public int VidaMaxima { get; private set; } // Cualquiera la lee, solo esta clase la modifica
+    public string Nombre { get; }
+    public int VidaMaxima { get; private set; }
     public int Oro { get; private set; }
 
     public int Vida
     {
-        get => _vida; // Al leer Vida, devuelve el campo privado _vida
-        // Al escribir Vida (solo internamente), Math.Clamp fuerza el valor entre 0 y VidaMaxima
-        private set => _vida = Math.Clamp(value, 0, VidaMaxima);
+        get => _vida;
+        private set => _vida = Math.Clamp(value, 0, VidaMaxima); // Mantiene la vida entre 0 y VidaMaxima
     }
 
     public bool EstaVivo => Vida > 0;
 
     public PersonajeSeguro(string nombre, int vidaMaxima, int oroInicial = 0)
     {
-        // Validaciones defensivas: impiden crear un personaje sin nombre o con vida inválida
         if (string.IsNullOrWhiteSpace(nombre))
             throw new ArgumentException("El nombre no puede estar vacío.", nameof(nombre));
 
@@ -66,41 +63,40 @@ public class PersonajeSeguro
 
         Nombre = nombre;
         VidaMaxima = vidaMaxima;
-        Vida = vidaMaxima;              // Arranca con la vida llena
-        Oro = Math.Max(0, oroInicial);  // Si pasan oro negativo, lo deja en 0
+        Vida = vidaMaxima;
+        Oro = Math.Max(0, oroInicial);
     }
 
     public void RecibirDanio(int cantidad)
     {
-        if (cantidad <= 0) return; // Ignora daños inválidos (0 o negativos)
+        if (cantidad <= 0) return;
 
-        Vida -= cantidad; // Pasa por el "private set" -> si baja de 0, queda en 0 exacto
+        Vida -= cantidad;
         Console.WriteLine($"{Nombre} recibe {cantidad} de daño. (HP: {Vida}/{VidaMaxima})");
     }
 
     public void Curar(int cantidad)
     {
-        if (!EstaVivo || cantidad <= 0) return; // Un personaje caído no puede curarse
+        if (!EstaVivo || cantidad <= 0) return;
 
         int vidaAnterior = Vida;
-        Vida += cantidad; // Pasa por el "private set" -> nunca superará VidaMaxima
-        int curadoReal = Vida - vidaAnterior; // Calcula cuánto subió realmente
+        Vida += cantidad;
+        int curadoReal = Vida - vidaAnterior;
         Console.WriteLine($"{Nombre} recupera {curadoReal} HP. (HP: {Vida}/{VidaMaxima})");
     }
 
     public bool GastarOro(int costo)
     {
-        // Rechaza compras de costo inválido o si no alcanza el dinero
         if (costo <= 0 || costo > Oro)
             return false;
 
         Oro -= costo;
-        return true; // Confirma al llamador que el pago se realizó
+        return true;
     }
 
     public void GanarOro(int cantidad)
     {
-        if (cantidad > 0) // Solo suma cantidades positivas
+        if (cantidad > 0)
             Oro += cantidad;
     }
 }
@@ -117,13 +113,13 @@ public class PersonajeSeguro
 ```csharp
 var paladin = new PersonajeSeguro("Seraphina", 120, 50);
 
-// paladin.Vida = -500;  // ❌ Error de compilación: el setter es private (no te deja compilar trampas)
-// paladin.Oro = 99999;  // ❌ Error de compilación: solo modificable vía GanarOro / GastarOro
+// paladin.Vida = -500;  // ❌ Error de compilación: el setter es private
+// paladin.Oro = 99999;  // ❌ Error de compilación
 
-paladin.RecibirDanio(200); // ✅ Aunque recibió 200 de daño, Vida queda fijada en 0 (no -80)
-paladin.Curar(50);         // ✅ No hace nada porque EstaVivo ya es false
+paladin.RecibirDanio(200); // Vida queda fijada en 0
+paladin.Curar(50);         // No cura porque !EstaVivo
 
-bool comproEspada = paladin.GastarOro(80); // ✅ Devuelve false y su oro sigue intacto en 50
+bool comproEspada = paladin.GastarOro(80); // false
 ```
 **¿Qué hace este fragmento?** Demuestra cómo el compilador bloquea asignaciones directas peligrosas y cómo los métodos públicos mantienen al objeto siempre en un estado coherente.
 
@@ -136,13 +132,11 @@ Desde C# 9 puedes usar [`init`](# "Permite asignar la propiedad al crear el obje
 ```csharp
 public class EstadisticasBase
 {
-    // "init" permite asignar el valor al construir el objeto, y lo congela después
     public int Fuerza { get; init; }
     public int Inteligencia { get; init; }
     public int Agilidad { get; init; }
 }
 
-// Inicializador de objeto: asigna las propiedades por nombre dentro de { ... }
 var stats = new EstadisticasBase
 {
     Fuerza = 14,
@@ -150,7 +144,7 @@ var stats = new EstadisticasBase
     Agilidad = 10
 };
 
-// stats.Fuerza = 99; // ❌ Error de compilación: solo modificable durante la inicialización
+// stats.Fuerza = 99; // ❌ Error: solo modificable al crear el objeto
 ```
 **¿Qué hace este ejemplo?** Crea una ficha de atributos iniciales que puedes leer en todo el juego pero nadie podrá alterar después de creada.
 
@@ -161,13 +155,13 @@ var stats = new EstadisticasBase
 En lugar de pedirle todos los datos a un objeto para decidir afuera, pídele al objeto que ejecute la acción:
 
 ```csharp
-// ❌ Mal: la tienda inspecciona el Oro del héroe y lo modifica por fuera (rompe el encapsulamiento)
+// ❌ Mal: lógica expuesta fuera de la clase
 if (heroe.Oro >= pocion.Precio)
 {
     heroe.Oro -= pocion.Precio;
 }
 
-// ✅ Bien: la tienda le PIDE al héroe que gaste el oro; el héroe valida y ejecuta la operación
+// ✅ Bien: el objeto valida y aplica sus propias reglas
 if (heroe.GastarOro(pocion.Precio))
 {
     Console.WriteLine("¡Compra realizada!");
