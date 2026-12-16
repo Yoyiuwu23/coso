@@ -77,4 +77,4 @@ EnemigoDerrotado?.Invoke(heroe, enemigo);
 
 ---
 
-⬅️ [Nivel 9 — Persistencia con SQLite](09-persistencia-sqlite.md) | ➡️ [Soluciones de Mini-Retos](SOLUCIONES_MINI_RETOS.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)
+⬅️ [Nivel 9 — Persistencia con SQLite](09-persistencia-sqlite.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)

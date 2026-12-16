@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `2.0.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `2.2.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos**.
 
@@ -40,9 +40,9 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 | 🔴 6 | [06 - Genéricos, Colecciones y Eventos](guia/06-colecciones-genericos-y-eventos.md "Estructuras tipadas reutilizables, consultas LINQ y patrón Observer") | `List<T>`, `Dictionary<K,V>`, [genéricos](# "Clases o métodos parametrizados con <T> reutilizables para distintos tipos") con `where`, `Action`, `event`, [LINQ](# "Consultas integradas en C# para filtrar, ordenar y sumar colecciones") | Inventario genérico, bitácora de combate y logros |
 | 🔴 7 | [07 - Principios SOLID y Patrones](guia/07-arquitectura-y-patrones-rpg.md "Buenas prácticas de diseño limpio, Strategy y Factory") | [Principios SOLID](# "5 reglas de arquitectura limpia para mantener el código extensible y desacoplado"), [Strategy](# "Encapsular algoritmos intercambiables detrás de una interfaz, como la IA enemiga"), [Factory](# "Centralizar la creación de objetos complejos en un único punto"), arquitectura desacoplada | IA de enemigos, fábrica de monstruos y motor extensible |
 | 🎨 8 | [08 - Gráficos y Animaciones en Consola](guia/08-graficos-y-animaciones-consola.md "Pixel art monocromo en terminal con bloques Unicode, búfer de caracteres y eventos") | [Pixel art monocromo](# "Sprites dibujados en blanco y negro usando bloques Unicode como █, ▓, ▒, ░, ▀, ▄"), `SetCursorPosition`, [doble búfer](# "Componer el cuadro completo en un char[] en memoria para animar sin parpadeo"), desacoplamiento UI | Sprites de héroes/enemigos y animaciones de duelo por turnos |
-| 💾 9 | [09 - Persistencia con SQLite](guia/09-persistencia-sqlite.md "Guardar y cargar partidas en SQLite de forma segura con transacciones y consultas parametrizadas") | [Consultas parametrizadas](# "Uso de $parametro en SQL para evitar inyección SQL"), [transacciones](# "Confirmar cambios en Partidas e InventarioItems de forma atómica con Commit"), `FOREIGN KEY`, `internal` | Guardado de partidas, equipo e inventario entre sesiones |
+| 💾 9 | [09 - Persistencia con SQLite](guia/09-persistencia-sqlite.md "Normalización, JOIN, GROUP BY, índices, transacciones y consultas parametrizadas en SQLite") | [Normalización](# "Diseño en tablas relacionadas con PK y FK evitando listas en texto"), `JOIN`, `GROUP BY`, [índices](# "Estructuras para acelerar búsquedas verificables con EXPLAIN QUERY PLAN"), [consultas parametrizadas](# "Uso de $parametro en SQL para evitar inyección SQL"), [transacciones](# "Confirmar cambios en Partidas e InventarioItems de forma atómica con Commit") | Guardado, análisis estadístico de partidas y mochilas |
 | ⚡ Ref | [Cheat Sheet POO y C#](guia/CHEATSHEET_POO_CSHARP.md "Resumen de 1 página con palabras clave, operadores y comandos dotnet") | Resumen de palabras clave, acceso, operadores nulos, LINQ y CLI | Consulta rápida mientras resuelves los retos |
-| 🧩 Sol | [Soluciones de Mini-Retos](guia/SOLUCIONES_MINI_RETOS.md "Respuestas modelo comentadas para los mini-retos de los niveles 01 al 09") | Código de referencia para los mini-retos de cada módulo | Autoevaluación de cada nivel teórico |
+| 🧩 Sol | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 01–09") | Soluciones para los retos `TODO` y los mini-retos de cada nivel | Autoevaluación de teoría y práctica |
 | 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola") | Integración total de los módulos + pruebas con `xUnit` | RPG completo por línea de comandos para completar |
 
 ---
@@ -51,7 +51,7 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v2.0.0)
+├── README.md                                  # Índice general y guía de inicio (v2.2.0)
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
 ├── GuiaPooRpg.sln                             # Solución .NET (incluye juego + pruebas unitarias)
@@ -68,8 +68,7 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 │   ├── 07-arquitectura-y-patrones-rpg.md      # Nivel 7: SOLID y patrones de diseño
 │   ├── 08-graficos-y-animaciones-consola.md   # Nivel 8: Pixel art monocromo y animaciones en consola
 │   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, parámetros y transacciones
-│   ├── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
-│   └── SOLUCIONES_MINI_RETOS.md               # Soluciones de los mini-retos de los niveles 01–09
+│   └── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
 ├── tests/
 │   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
 │       ├── RpgConsola.Tests.csproj
@@ -77,7 +76,7 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 │       └── RetosPendientesTests.cs
 └── ejercicio-final/
     ├── INSTRUCCIONES.md                       # Retos paso a paso del ejercicio final
-    ├── SOLUCION_REFERENCIA.md                 # Soluciones ocultas para comparar tu código
+    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 01–09)
     ├── RpgConsola.csproj                      # Proyecto de consola .NET 8
     ├── Program.cs                             # Punto de entrada y menú principal
     ├── Interfaces/

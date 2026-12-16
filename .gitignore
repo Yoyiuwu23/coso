@@ -24,3 +24,12 @@ Publish/
 # Sistema operativo
 Thumbs.db
 .DS_Store
+
+# Configuración y reglas locales de agentes IA
+AGENTS.md
+GEMINI.md
+.agents/
+.agent/
+_agents/
+_agent/
+.gemini/
