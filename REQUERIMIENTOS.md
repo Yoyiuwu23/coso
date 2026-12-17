@@ -1,6 +1,6 @@
 # 🛠️ Hoja de Requerimientos y Configuración de Editores
 
-Esta guía detalla **qué debes descargar e instalar** para leer el material, obtener autocompletado de C# y ejecutar el proyecto RPG de consola ([ejercicio-final/](ejercicio-final/)) en **VS Code**, **Antigravity**, **Visual Studio**, **JetBrains Rider** y otros editores.
+Esta guía detalla **qué debes descargar e instalar** para leer el material, obtener autocompletado de C# y ejecutar la solución RPG ([GuiaPooRpg.sln](GuiaPooRpg.sln): consola, modo ventana y pruebas) en **VS Code**, **Antigravity**, **Visual Studio**, **JetBrains Rider** y otros editores.
 
 ---
 
@@ -98,7 +98,7 @@ Es la opción "todo en uno" oficial de Microsoft si prefieres no instalar extens
 2. En el **Visual Studio Installer**, marca la carga de trabajo (**Workload**):
    - ✅ **Desarrollo de escritorio de .NET** (*".NET desktop development"*).
      *(Esta casilla ya descarga automáticamente el SDK de .NET y el compilador de C#).*
-3. Abre el archivo [ejercicio-final/RpgConsola.csproj](ejercicio-final/RpgConsola.csproj) con Visual Studio y presiona **`F5`** (o **`Ctrl + F5`**) para jugar.
+3. Abre la solución [GuiaPooRpg.sln](GuiaPooRpg.sln) (o [ejercicio-final/RpgConsola.csproj](ejercicio-final/RpgConsola.csproj)) con Visual Studio y presiona **`F5`** (o **`Ctrl + F5`**) para jugar.
 
 ---
 
@@ -109,7 +109,7 @@ Excelente IDE multiplataforma especializado en .NET (gratuito para aprendizaje y
 1. **Instala el .NET 8 SDK** (ver Sección 1).
 2. Descarga **JetBrains Rider** desde https://www.jetbrains.com/rider/.
 3. **No necesitas descargar ninguna extensión para C#**: el soporte, refactorización, análisis estático y depurador vienen incluidos.
-4. Abre `ejercicio-final/RpgConsola.csproj` y pulsa **Run** (`Shift + F10`).
+4. Abre `GuiaPooRpg.sln` y pulsa **Run** (`Shift + F10`).
 
 ---
 
@@ -146,7 +146,7 @@ Ejecuta estos pasos para comprobar que tu entorno está 100% listo:
 | :--------------------------------------------------------------------------- | :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `El término 'dotnet' no se reconoce...`                                   | Falta instalar el .NET SDK o el editor heredó un `PATH` antiguo.           | Instala el **.NET 8 SDK**, reinicia **por completo** tu editor, o ejecuta temporalmente `$env:Path += ";C:\Program Files\dotnet"`. |
 | Error `NETSDK1045` (el SDK actual no soporta .NET 8.0)                     | Tienes instalado un SDK antiguo (ej. .NET 6 o 7).                    | Instala el **.NET 8 SDK** o cambia `<TargetFramework>net8.0</TargetFramework>` en `RpgConsola.csproj` a tu versión instalada (ej. `net7.0`). |
-| No aparecen sugerencias ni subrayado de errores en C#                        | Abriste una carpeta padre sin solución o falta la extensión de C#. | Instala la extensión de C# de tu editor y abre directamente la carpeta `ejercicio-final/` (donde está el `.csproj`).                                |
+| No aparecen sugerencias ni subrayado de errores en C#                        | Abriste una carpeta suelta sin solución o falta la extensión de C#. | Instala la extensión de C# de tu editor y abre directamente la carpeta raíz donde está `GuiaPooRpg.sln`.                                |
 | Los emojis (`⚔️`, `🧪`, `🏆`) se ven como `?` o cuadros en Windows | Consola clásica `cmd` o codificación antigua.                    | Usa **Windows Terminal** (recomendado) o ejecuta `chcp 65001` antes de `dotnet run`.                                                            |
 
 ---

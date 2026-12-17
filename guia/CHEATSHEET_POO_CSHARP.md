@@ -78,4 +78,4 @@ EnemigoDerrotado?.Invoke(heroe, enemigo);
 
 ---
 
-⬅️ [Nivel 10 — Modo Ventana y Lanzador](10-modo-ventana-y-lanzador.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)
+⬅️ [Nivel 11 — Testing y Depuración](11-testing-y-depuracion.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)

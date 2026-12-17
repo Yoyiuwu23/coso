@@ -155,7 +155,7 @@ public bool Mejorar(double incrementoPorcentaje)
 
 ---
 
-## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`10`)
+## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`11`)
 
 ### Nivel 0 — Mini-Reto (Lectura segura con `TryParse` + `switch expression`)
 
@@ -385,33 +385,44 @@ ORDER BY ObjetosEpicos DESC;
 
 ---
 
-### Nivel 10 — Mini-Reto (`Modo Ventana Directo` en `FormLanzador`)
+### Nivel 10 — Mini-Reto (`KeyPreview` y Atajos de Teclado en `FormJuego`)
 
 ```csharp
-private void AbrirUltimaPartidaDirecto()
+// En el constructor de FormJuego:
+KeyPreview = true;
+KeyDown += FormJuego_KeyDown;
+
+private void FormJuego_KeyDown(object? sender, KeyEventArgs e)
 {
-    ResumenPartida? ultima = _repositorio.ListarPartidas().FirstOrDefault();
-    if (ultima is null)
+    if (e.KeyCode == Keys.R)
     {
-        MessageBox.Show("Todavía no hay partidas guardadas.", "Última Partida", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        return;
+        RepetirUltimaAnimacion();
+        e.Handled = true;
     }
+    else if (e.KeyCode == Keys.A && _btnAtacar.Enabled)
+    {
+        EjecutarAccionCombate("1");
+        e.Handled = true;
+    }
+}
+```
 
-    PartidaCargada? cargada = _repositorio.CargarPartida(ultima.Id);
-    if (cargada is null)
-        return;
+---
 
-    Hide();
-    try
-    {
-        using var juego = new FormJuego(_repositorio, cargada);
-        juego.ShowDialog();
-    }
-    finally
-    {
-        ActualizarEstadoGuardado();
-        Show();
-    }
+### Nivel 11 — Mini-Reto (`Heroe_EquiparArma_AumentaAtaqueTotalSinAcumularArmas`)
+
+```csharp
+[Fact]
+public void Heroe_EquiparArma_AumentaAtaqueTotalSinAcumularArmas()
+{
+    var heroe = new Guerrero("Kael");
+    Assert.Equal(heroe.AtaqueBase, heroe.AtaqueTotal);
+
+    heroe.EquiparArma(new Arma("Hacha", 7));
+    Assert.Equal(heroe.AtaqueBase + 7, heroe.AtaqueTotal);
+
+    heroe.EquiparArma(new Arma("Espada", 12));
+    Assert.Equal(heroe.AtaqueBase + 12, heroe.AtaqueTotal);
 }
 ```
 

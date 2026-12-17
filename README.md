@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `2.8.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `2.9.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos y modo ventana**.
 
@@ -28,7 +28,7 @@ Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánic
 
 ## 🗺️ Mapa de Aprendizaje
 
-Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
+Avanza en orden del nivel 0 al 11 y finaliza completando el juego:
 
 | Nivel | Módulo | Conceptos de POO y C# | Temática RPG |
 | :---: | :--- | :--- | :--- |
@@ -44,8 +44,11 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 | 🎨 8 | [08 - Gráficos y Animaciones en Consola](guia/08-graficos-y-animaciones-consola.md "Pixel art monocromo en terminal con bloques Unicode, búfer de caracteres y eventos") | [Pixel art monocromo](# "Sprites dibujados en blanco y negro usando bloques Unicode como █, ▓, ▒, ░, ▀, ▄"), `SetCursorPosition`, [doble búfer](# "Componer el cuadro completo en un char[] en memoria para animar sin parpadeo"), desacoplamiento UI | Sprites de héroes/enemigos y animaciones de duelo por turnos |
 | 💾 9 | [09 - Persistencia con SQLite](guia/09-persistencia-sqlite.md "Normalización, JOIN, GROUP BY, índices, transacciones y consultas parametrizadas en SQLite") | [Normalización](# "Diseño en tablas relacionadas con PK y FK evitando listas en texto"), `JOIN`, `GROUP BY`, [índices](# "Estructuras para acelerar búsquedas verificables con EXPLAIN QUERY PLAN"), [consultas parametrizadas](# "Uso de $parametro en SQL para evitar inyección SQL"), [transacciones](# "Confirmar cambios en Partidas e InventarioItems de forma atómica con Commit") | Guardado, análisis estadístico de partidas y mochilas |
 | 🪟 10 | [10 - Modo Ventana y Lanzador](guia/10-modo-ventana-y-lanzador.md "Cómo construir un lanzador gráfico y modo ventana WinForms reutilizando el dominio y SQLite") | `Form`, `[STAThread]`, `ClientSize`, `ShowDialog`, `Timer` (`Tick`), `WinExe` | Lanzador sin consola, `ActualizarVista` y errores típicos en WinForms |
+| 🧪 11 | [11 - Testing y Depuración](guia/11-testing-y-depuracion.md "Pruebas unitarias con xUnit (Arrange-Act-Assert, Fact/Theory) y depuración paso a paso con breakpoints") | `xUnit`, patrón **AAA**, `[Fact]`, `[Theory]`, `Trait`, breakpoints (`F10`/`F11`) | Pruebas automáticas del combate, SQLite y retos `TODO` |
+| 🧯 Ref | [Errores Comunes y Stack Traces](guia/ERRORES_COMUNES_CSHARP.md "Cómo leer stack traces, errores CSxxxx más frecuentes, excepciones comunes y uso correcto de try/catch") | Compilación (`CSxxxx`) vs ejecución, *stack trace*, `try/catch` vs validación | Diagnóstico rápido cuando falla el código |
+| 🎮 Extra | [Puente a Unity y Godot (C#)](guia/PUENTE_UNITY_GODOT.md "Cómo trasladar el dominio C#, eventos y bucle del RPG a MonoBehaviour en Unity o Node en Godot") | `MonoBehaviour`, `Update`, `Node`, `_Process`, `ScriptableObject`/`Resource` | Llevar la arquitectura del RPG a motores 2D/3D |
 | ⚡ Ref | [Cheat Sheet POO y C#](guia/CHEATSHEET_POO_CSHARP.md "Resumen de 1 página con palabras clave, operadores y comandos dotnet") | Resumen de palabras clave, acceso, operadores nulos, LINQ y CLI | Consulta rápida mientras resuelves los retos |
-| 🧩 Sol | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 00–10") | Soluciones para los retos `TODO` y los mini-retos de cada nivel | Autoevaluación de teoría y práctica |
+| 🧩 Sol | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 00–11") | Soluciones para los retos `TODO` y los mini-retos de cada nivel | Autoevaluación de teoría y práctica |
 | 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola y ventana") | Integración total de los módulos + pruebas con `xUnit` | RPG completo en consola y ventana para completar |
 
 ---
@@ -54,7 +57,7 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v2.8.0)
+├── README.md                                  # Índice general y guía de inicio (v2.9.0)
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
 ├── GuiaPooRpg.sln                             # Solución .NET (consola + ventana/lanzador + pruebas)
@@ -74,7 +77,10 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 │   ├── 08-graficos-y-animaciones-consola.md   # Nivel 8: Pixel art monocromo y animaciones en consola
 │   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, normalización, JOIN y análisis SQL
 │   ├── 10-modo-ventana-y-lanzador.md          # Nivel 10: Modo ventana WinForms, diseño seguro, Timer y lanzador gráfico
+│   ├── 11-testing-y-depuracion.md             # Nivel 11: Testing unitario con xUnit (AAA, Fact/Theory) y debugging
 │   ├── POR_QUE_CSHARP.md                      # Comparativa estadística: ventajas, desventajas y por qué C# en juegos
+│   ├── ERRORES_COMUNES_CSHARP.md              # Guía rápida: stack traces, errores CSxxxx y uso correcto de try/catch
+│   ├── PUENTE_UNITY_GODOT.md                  # Puente práctico: cómo llevar el dominio del RPG a Unity o Godot C#
 │   └── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
 ├── tests/
 │   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
@@ -90,7 +96,7 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 │   └── FormTienda.cs                          # Tienda gráfica, forja de armaduras y venta (60%)
 └── ejercicio-final/
     ├── INSTRUCCIONES.md                       # Retos paso a paso del ejercicio final
-    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 00–10)
+    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 00–11)
     ├── RpgConsola.csproj                      # Proyecto de consola .NET 8
     ├── Program.cs                             # Punto de entrada y menú principal
     ├── Interfaces/

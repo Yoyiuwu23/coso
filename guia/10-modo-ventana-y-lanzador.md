@@ -277,4 +277,4 @@ Abre [`ejercicio-final-ventana/FormJuego.cs`](../ejercicio-final-ventana/FormJue
 
 ---
 
-⬅️ [Nivel 9 — Persistencia con SQLite](09-persistencia-sqlite.md) | ➡️ **Hoja de Consulta:** [Cheat Sheet POO y C#](CHEATSHEET_POO_CSHARP.md)
+⬅️ [Nivel 9 — Persistencia con SQLite](09-persistencia-sqlite.md) | ➡️ [Nivel 11 — Testing y Depuración](11-testing-y-depuracion.md)
