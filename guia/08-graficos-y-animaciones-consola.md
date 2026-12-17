@@ -36,7 +36,7 @@ Si llamas `Console.Clear()` entre cuadro y cuadro, la terminal parpadea de forma
 
 1. **Reservar el espacio primero** imprimiendo líneas vacías (si la terminal hace *scroll* al llegar al final, lo hace *antes* de animar y no desalinea el cursor).
 2. **Ocultar el cursor** (`Console.CursorVisible = false`) y **volver a la fila inicial** con `Console.SetCursorPosition(0, topInicial)` para sobreescribir los mismos renglones.
-3. **Pausar brevemente** (`Thread.Sleep(85)`) entre cuadros para lograr ~12 cuadros por segundo (FPS).
+3. **Pausar brevemente** (`Thread.Sleep(95)`) entre cuadros para lograr ~10 cuadros por segundo (FPS).
 
 ```csharp
 if (Console.IsOutputRedirected)
@@ -61,7 +61,7 @@ try
         foreach (string linea in cuadro)
             Console.WriteLine($"│ {linea} │");
 
-        Thread.Sleep(85);
+        Thread.Sleep(95);
     }
 }
 finally

@@ -95,33 +95,35 @@ public static class FabricaEnemigos
 Cuando todas las piezas encajan, la estructura de tu proyecto se ve así:
 
 ```text
-Program.cs (Interfaz de usuario / Menú CLI)
+Program.cs / RpgVentana (Interfaz CLI o GUI WinForms)
    │
    ├──► FabricaEnemigos (Factory) ──► Enemigo
    │
    ├──► Personaje (Abstracta) ──► Guerrero / Mago / Arquero
    │       └── Inventario<Item> (Genérico + Composición)
    │             ├── Arma : Item
+   │             ├── Armadura : Item
    │             └── Pocion : Item, IUsable
    │
-   └──► MotorCombate (Turnos + Eventos)
-           └── Dispara eventos hacia Program.cs (Logs / Logros)
+   ├──► MotorCombate (Turnos + Eventos) ──► AnimadorConsola (UI/)
+   │
+   └──► RepositorioPartidas (Data/ — SQLite)
 ```
 
 Cada carpeta tiene un propósito claro:
 - `Interfaces/` — Contratos (`ICombate`, `IUsable`)
 - `Models/` — Entidades del dominio (`Personaje`, `Guerrero`, `Mago`, `Arquero`, `Enemigo`, `Inventario`)
-- `Items/` — Objetos y equipamiento (`Item`, `Arma`, `Pocion`)
+- `Items/` — Objetos y equipamiento (`Item`, `Arma`, `Armadura`, `Pocion`)
 - `Engine/` — Orquestación del juego (`MotorCombate`, `FabricaEnemigos`)
-- `Program.cs` — Interacción por línea de comandos
+- `Data/` — Persistencia SQLite (`RepositorioPartidas`, Nivel 9)
+- `UI/` — Gráficos monocromos y animaciones (`AnimadorConsola`, Nivel 8)
+- `Program.cs` (y `ejercicio-final-ventana/`) — Interfaz de usuario (Consola o WinForms, Nivel 10)
 
 ---
 
-## 🏆 ¡Hora de Programar el Proyecto Final!
+## 🏆 ¡A Seguir con las Capas Finales o el Proyecto!
 
-Ya tienes todos los conocimientos necesarios de POO en C# — desde tu primera clase hasta genéricos, eventos, SOLID y patrones de diseño.
-
-Dirígete al proyecto final de consola para completar **"Las Crónicas de C#"** poniendo en práctica todo lo aprendido:
+Ya dominas los pilares de la POO en C# — desde tu primera clase hasta genéricos, eventos, SOLID y patrones de diseño. Puedes continuar con los niveles finales (gráficos en consola, SQLite y modo ventana) o empezar directo los retos en **"Las Crónicas de C#"**:
 
 ➡️ **[Ir al Ejercicio Final: INSTRUCCIONES.md](../ejercicio-final/INSTRUCCIONES.md)**
 

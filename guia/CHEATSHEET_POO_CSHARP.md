@@ -70,11 +70,12 @@ EnemigoDerrotado?.Invoke(heroe, enemigo);
 | Comando | Qué hace |
 | :--- | :--- |
 | `dotnet --version` | Verifica el SDK instalado |
-| `dotnet build` | Compila el proyecto o solución (`.sln`) |
-| `dotnet run --project ejercicio-final` | Compila y ejecuta el juego RPG |
-| `dotnet test` | Ejecuta las pruebas unitarias (`xUnit`) |
-| `dotnet test --filter "Categoria!=RetoTODO"` | Ejecuta solo las pruebas base del motor |
+| `dotnet build` | Compila toda la solución (`GuiaPooRpg.sln`) |
+| `dotnet run --project ejercicio-final-ventana` | Abre el Lanzador gráfico (Ventana / Consola / Tests) |
+| `dotnet run --project ejercicio-final` | Ejecuta el juego RPG directamente en consola |
+| `dotnet test --filter "Categoria!=RetoTODO"` | Ejecuta las pruebas base del motor y SQLite |
+| `dotnet test --filter "Categoria=RetoTODO"` | Valida cuáles de los 6 retos `TODO` ya resolviste |
 
 ---
 
-⬅️ [Nivel 9 — Persistencia con SQLite](09-persistencia-sqlite.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)
+⬅️ [Nivel 10 — Modo Ventana y Lanzador](10-modo-ventana-y-lanzador.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)

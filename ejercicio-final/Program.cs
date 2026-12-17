@@ -9,11 +9,12 @@ namespace RpgConsola;
 
 public static class Program
 {
-    public static void Main()
+    public static void Main(string[] args)
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
+        string? rutaDb = ObtenerRutaDbDesdeArgs(args);
         var animador = new AnimadorConsola();
-        var repositorio = new RepositorioPartidas();
+        var repositorio = new RepositorioPartidas(rutaDb);
 
         MostrarBanner();
         animador.MostrarIntroAnimada();
@@ -248,6 +249,25 @@ public static class Program
             if (repositorio.EliminarPartida(seleccionada.Id))
                 Console.WriteLine($"🗑️ Partida de '{seleccionada.NombreHeroe}' eliminada.");
         }
+    }
+
+    private static string? ObtenerRutaDbDesdeArgs(string[] args)
+    {
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (args[i] == "--db" && !string.IsNullOrWhiteSpace(args[i + 1]))
+                return args[i + 1];
+        }
+
+        string? actual = AppContext.BaseDirectory;
+        while (!string.IsNullOrEmpty(actual))
+        {
+            if (File.Exists(Path.Combine(actual, "GuiaPooRpg.sln")))
+                return Path.Combine(actual, "rpg_guardado.db");
+            actual = Directory.GetParent(actual)?.FullName;
+        }
+
+        return null;
     }
 
     private static string? LeerLinea()

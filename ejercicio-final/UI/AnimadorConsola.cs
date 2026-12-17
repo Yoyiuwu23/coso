@@ -145,9 +145,15 @@ public class AnimadorConsola
         if (!Habilitado)
             return;
 
+        string[] cuadro = ConstruirCuadroReposo(heroe, enemigo);
+        ImprimirCuadroUnico(cuadro, $"{heroe.Nombre} vs {enemigo.Nombre}");
+    }
+
+    public static string[] ConstruirCuadroReposo(Personaje heroe, Enemigo enemigo)
+    {
         string[] sHeroe = ObtenerSpriteHeroe(heroe);
         string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
-        string[] cuadro = ComponerDuelo(
+        return ComponerDuelo(
             sHeroe,
             sEnemigo,
             desplazamientoHeroe: 0,
@@ -156,20 +162,15 @@ public class AnimadorConsola
             posProyectil: 0,
             parpadeoEnemigo: false,
             parpadeoHeroe: false);
-
-        ImprimirCuadroUnico(cuadro, $"{heroe.Nombre} vs {enemigo.Nombre}");
     }
 
-    public void AnimarAtaqueHeroe(Personaje heroe, Enemigo enemigo, bool esHabilidad)
+    public static List<string[]> ConstruirFramesAtaqueHeroe(Personaje heroe, Enemigo enemigo, bool esHabilidad)
     {
-        if (!Habilitado)
-            return;
-
         string[] sHeroe = ObtenerSpriteHeroe(heroe);
         string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
         string simboloProyectil = ObtenerSimboloAtaque(heroe, esHabilidad);
 
-        var frames = new List<string[]>
+        return new List<string[]>
         {
             ComponerDuelo(sHeroe, sEnemigo, 1, 0, simboloProyectil, 2, false, false),
             ComponerDuelo(sHeroe, sEnemigo, 2, 0, simboloProyectil, 7, false, false),
@@ -177,8 +178,47 @@ public class AnimadorConsola
             ComponerDuelo(sHeroe, sEnemigo, 1, 1, "▓▒░", 13, false, false),
             ComponerDuelo(sHeroe, sEnemigo, 0, 0, null, 0, false, false)
         };
+    }
 
-        ReproducirSecuencia(frames, $"{heroe.Nombre} -> {enemigo.Nombre}");
+    public static List<string[]> ConstruirFramesAtaqueEnemigo(Personaje heroe, Enemigo enemigo)
+    {
+        string[] sHeroe = ObtenerSpriteHeroe(heroe);
+        string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
+
+        return new List<string[]>
+        {
+            ComponerDuelo(sHeroe, sEnemigo, 0, -2, "◄══", 11, false, false),
+            ComponerDuelo(sHeroe, sEnemigo, 0, -4, "◄▓░", 5, false, false),
+            ComponerDuelo(sHeroe, sEnemigo, -1, -2, "░▒▓", 1, false, true),
+            ComponerDuelo(sHeroe, sEnemigo, 0, 0, null, 0, false, false)
+        };
+    }
+
+    public static List<string[]> ConstruirFramesVictoria(Personaje heroe, Enemigo enemigo)
+    {
+        string[] sHeroe = ObtenerSpriteHeroe(heroe);
+        string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
+        string[] disolviendo1 = AplicarMascara(sEnemigo, '▒');
+        string[] disolviendo2 = AplicarMascara(sEnemigo, '░');
+
+        return new List<string[]>
+        {
+            ComponerDuelo(sHeroe, disolviendo1, 1, 0, "✦", 14, false, false),
+            ComponerDuelo(sHeroe, disolviendo2, 1, 0, "░", 15, false, false),
+            ComponerDuelo(sHeroe, SpriteVacio, 1, 0, null, 0, false, false)
+        };
+    }
+
+    public static string[] ConstruirCuadroSoloHeroe(Personaje heroe) => ObtenerSpriteHeroe(heroe);
+
+    public void AnimarAtaqueHeroe(Personaje heroe, Enemigo enemigo, bool esHabilidad)
+    {
+        if (!Habilitado)
+            return;
+
+        ReproducirSecuencia(
+            ConstruirFramesAtaqueHeroe(heroe, enemigo, esHabilidad),
+            $"{heroe.Nombre} -> {enemigo.Nombre}");
     }
 
     public void AnimarAtaqueEnemigo(Personaje heroe, Enemigo enemigo)
@@ -186,18 +226,9 @@ public class AnimadorConsola
         if (!Habilitado)
             return;
 
-        string[] sHeroe = ObtenerSpriteHeroe(heroe);
-        string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
-
-        var frames = new List<string[]>
-        {
-            ComponerDuelo(sHeroe, sEnemigo, 0, -2, "◄══", 11, false, false),
-            ComponerDuelo(sHeroe, sEnemigo, 0, -4, "◄▓░", 5, false, false),
-            ComponerDuelo(sHeroe, sEnemigo, -1, -2, "░▒▓", 1, false, true),
-            ComponerDuelo(sHeroe, sEnemigo, 0, 0, null, 0, false, false)
-        };
-
-        ReproducirSecuencia(frames, $"{enemigo.Nombre} -> {heroe.Nombre}");
+        ReproducirSecuencia(
+            ConstruirFramesAtaqueEnemigo(heroe, enemigo),
+            $"{enemigo.Nombre} -> {heroe.Nombre}");
     }
 
     public void AnimarCuracion(Personaje heroe, string etiqueta)
@@ -227,19 +258,7 @@ public class AnimadorConsola
         if (!Habilitado)
             return;
 
-        string[] sHeroe = ObtenerSpriteHeroe(heroe);
-        string[] sEnemigo = ObtenerSpriteEnemigo(enemigo);
-        string[] disolviendo1 = AplicarMascara(sEnemigo, '▒');
-        string[] disolviendo2 = AplicarMascara(sEnemigo, '░');
-
-        var frames = new List<string[]>
-        {
-            ComponerDuelo(sHeroe, disolviendo1, 1, 0, "✦", 14, false, false),
-            ComponerDuelo(sHeroe, disolviendo2, 1, 0, "░", 15, false, false),
-            ComponerDuelo(sHeroe, SpriteVacio, 1, 0, null, 0, false, false)
-        };
-
-        ReproducirSecuencia(frames, $"VICTORIA: {heroe.Nombre}");
+        ReproducirSecuencia(ConstruirFramesVictoria(heroe, enemigo), $"VICTORIA: {heroe.Nombre}");
     }
 
     public void RepetirUltimaAnimacion()

@@ -24,6 +24,7 @@ Publish/
 # Sistema operativo
 Thumbs.db
 .DS_Store
+*.lnk
 
 # Configuración y reglas locales de agentes IA
 AGENTS.md

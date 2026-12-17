@@ -1,20 +1,38 @@
-# 🏆 Ejercicio Final: "Las Crónicas de C#" (RPG por Línea de Comandos)
+# 🏆 Ejercicio Final: "Las Crónicas de C#" (RPG de POO)
 
-Bienvenido al proyecto integrador de la guía. Aquí aplicarás **todos los niveles de POO en C#** completando un juego de rol interactivo jugable directamente en tu terminal.
+Bienvenido al proyecto integrador de la guía. Aquí aplicarás **todos los niveles de POO en C#** completando un juego de rol interactivo jugable tanto en **Modo Consola** como en **Modo Ventana (WinForms)** mediante el **Lanzador**.
 
-El proyecto **ya compila y se ejecuta desde el primer momento** para que puedas jugar, probar tus cambios y ver cómo cada reto desbloquea nuevas mecánicas reales del RPG.
+El proyecto **ya compila y se ejecuta desde el primer momento** para que puedas jugar, probar tus cambios y ver cómo cada reto desbloquea nuevas mecánicas reales del RPG (guardando tu progreso automáticamente en SQLite).
 
 ---
 
 ## 🚀 Cómo Ejecutar el Juego
 
-Abre una terminal dentro de la carpeta `ejercicio-final/` y ejecuta:
+Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite `rpg_guardado.db` en la raíz):
+
+### 1. Con Doble Clic en Windows (Sin Terminal)
+- Abre **[Jugar.vbs](../Jugar.vbs)** (o el acceso directo local `Jugar RPG.lnk`) en la carpeta raíz para abrir de inmediato el **Lanzador gráfico**.
+  - Desde el Lanzador puedes elegir **Modo Ventana (GUI)**, **Modo Consola (Terminal)**, **Ejecutar Pruebas (`dotnet test`)** o abrir el `README`.
+  - Si modificaste algún archivo `.cs` para resolver un reto, `Jugar.vbs` recompila automáticamente en segundo plano antes de abrir.
+- Alternativa: **[Jugar.bat](../Jugar.bat)** abre el ejecutable gráfico y cierra la consola al instante.
+
+### 2. Lanzador y Modo Ventana desde Terminal (en la raíz)
+- **Abrir el Lanzador:**
+  ```powershell
+  dotnet run --project ejercicio-final-ventana
+  ```
+- **Entrar directo al Modo Ventana (saltando el Lanzador):**
+  ```powershell
+  dotnet run --project ejercicio-final-ventana -- --ventana
+  ```
+
+### 3. Modo Consola Directo
+Abre una terminal dentro de `ejercicio-final/` y ejecuta:
 
 ```powershell
 dotnet run
 ```
-
-> Si aún no tienes instalado .NET 8 SDK o necesitas saber qué extensiones instalar en VS Code, Antigravity u otro editor, revisa la hoja completa en [REQUERIMIENTOS.md](../REQUERIMIENTOS.md).
+*(Si `dotnet` no se reconoce en la terminal integrada del editor tras instalarlo, consulta la solución rápida del `PATH` en [REQUERIMIENTOS.md](../REQUERIMIENTOS.md)).*
 
 ## 🧪 Cómo Validar Tus Retos Automáticamente (`dotnet test`)
 
@@ -72,7 +90,7 @@ Usa `Models/Guerrero.cs` como inspiración y completa las otras dos clases de h�
 - **Objetivo:**
   1. Invoca `int curado = usuario.Curar(PuntosCuracion);`.
   2. Devuelve un mensaje claro indicando el nombre del usuario, la poción y los puntos curados (ej.: `$"🧪 {usuario.Nombre} bebe {Nombre} y recupera {curado} HP."`).
-- **Cómo probarlo:** Recibe algo de daño en combate y usa una poción (necesitarás también completar el Reto 4A para que el inventario detecte las pociones).
+- **Cómo probarlo:** Recibe algo de daño en combate y bebe una poción desde el inventario eligiendo su número `[1-N]` (o seleccionándola en Modo Ventana); para usar la acción rápida `[U]` o la opción `3` en combate, completa también el Reto 4A.
 
 ---
 
@@ -113,7 +131,7 @@ Si ya terminaste los 6 retos y derrotaste al **Dragón de Ébano** de la Sala 4,
 
 1. **Nueva Clase Jugable (`Paladin : Personaje`):** Hereda de `Personaje`, añade una habilidad especial que haga daño *y* se cure a sí mismo, y añádelo al menú de selección en `Program.cs`. (Principio Open/Closed).
 2. **Nueva Estrategia de IA (`EstrategiaBerserker : IEstrategiaEnemigo`):** Cuando la vida del enemigo baje del 50%, ataca dos veces seguidas. Asígnasela al Dragón en `FabricaEnemigos.cs`. (Patrón Strategy).
-3. **Guardar/Cargar Partida:** Serializa el progreso del jugador a un archivo JSON usando `System.Text.Json`.
+3. **Exportar Hoja de Personaje o Estadísticas SQLite:** Agrega un método en `RepositorioPartidas.cs` que consulte con `GROUP BY` el resumen de partidas por clase o exporte la ficha del héroe a JSON con `System.Text.Json`.
 
 ---
 
@@ -125,4 +143,4 @@ Una vez que hayas intentado resolver los retos por tu cuenta, puedes revisar las
 
 ---
 
-⬅️ [Nivel 9 — Persistencia con SQLite](../guia/09-persistencia-sqlite.md) | 🏠 [Volver al índice](../README.md)
+⬅️ [Nivel 10 — Modo Ventana y Lanzador](../guia/10-modo-ventana-y-lanzador.md) | 🏠 [Volver al índice](../README.md)

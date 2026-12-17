@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{16FB433E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RpgConsola.Tests", "tests\RpgConsola.Tests\RpgConsola.Tests.csproj", "{7D6EEC82-08D9-4DFA-B1EE-1193A39E5036}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RpgVentana", "ejercicio-final-ventana\RpgVentana.csproj", "{3833C961-1ED6-421E-BD9F-5DEE5B1159DB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,6 +28,10 @@ Global
 		{7D6EEC82-08D9-4DFA-B1EE-1193A39E5036}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7D6EEC82-08D9-4DFA-B1EE-1193A39E5036}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7D6EEC82-08D9-4DFA-B1EE-1193A39E5036}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3833C961-1ED6-421E-BD9F-5DEE5B1159DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3833C961-1ED6-421E-BD9F-5DEE5B1159DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3833C961-1ED6-421E-BD9F-5DEE5B1159DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3833C961-1ED6-421E-BD9F-5DEE5B1159DB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{7D6EEC82-08D9-4DFA-B1EE-1193A39E5036} = {16FB433E-E554-4DFC-BBF7-E9987A567454}

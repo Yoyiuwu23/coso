@@ -220,4 +220,4 @@ internal void RestaurarProgreso(int nivel, int experiencia, int vidaMaxima, int 
 
 ---
 
-⬅️ [Nivel 8 — Gráficos y Animaciones en Consola](08-graficos-y-animaciones-consola.md) | ➡️ **Hoja de Consulta:** [Cheat Sheet POO y C#](CHEATSHEET_POO_CSHARP.md)
+⬅️ [Nivel 8 — Gráficos y Animaciones en Consola](08-graficos-y-animaciones-consola.md) | ➡️ **Siguiente:** [Nivel 10 — Modo Ventana y Lanzador](10-modo-ventana-y-lanzador.md)

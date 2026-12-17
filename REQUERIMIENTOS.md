@@ -134,8 +134,9 @@ Excelente IDE multiplataforma especializado en .NET (gratuito para aprendizaje y
 Ejecuta estos pasos para comprobar que tu entorno está 100% listo:
 
 1. `dotnet --version` muestra `8.0.x` o superior.
-2. En la carpeta `ejercicio-final/`, el comando `dotnet build` termina con `Compilación correcta` (0 errores).
-3. El comando `dotnet run` muestra el banner de **"LAS CRÓNICAS DE C#"** y te permite crear tu héroe.
+2. En la raíz del proyecto, el comando `dotnet build GuiaPooRpg.sln` termina con `Compilación correcta` (0 errores).
+3. El comando `dotnet test GuiaPooRpg.sln --filter "Categoria!=RetoTODO"` pasa las 5 pruebas base.
+4. El comando `dotnet run --project ejercicio-final` (o doble clic en `Jugar.vbs`) muestra **"LAS CRÓNICAS DE C#"** y te permite jugar.
 
 ---
 
@@ -143,7 +144,7 @@ Ejecuta estos pasos para comprobar que tu entorno está 100% listo:
 
 | Problema                                                                     | Causa habitual                                                       | Solución                                                                                                                                                 |
 | :--------------------------------------------------------------------------- | :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `El término 'dotnet' no se reconoce...`                                   | Falta instalar el .NET SDK o no se actualizó el `PATH`.           | Instala el **.NET 8 SDK** y **reinicia** completamente tu terminal y editor.                                                                  |
+| `El término 'dotnet' no se reconoce...`                                   | Falta instalar el .NET SDK o el editor heredó un `PATH` antiguo.           | Instala el **.NET 8 SDK**, reinicia **por completo** tu editor, o ejecuta temporalmente `$env:Path += ";C:\Program Files\dotnet"`. |
 | Error `NETSDK1045` (el SDK actual no soporta .NET 8.0)                     | Tienes instalado un SDK antiguo (ej. .NET 6 o 7).                    | Instala el **.NET 8 SDK** o cambia `<TargetFramework>net8.0</TargetFramework>` en `RpgConsola.csproj` a tu versión instalada (ej. `net7.0`). |
 | No aparecen sugerencias ni subrayado de errores en C#                        | Abriste una carpeta padre sin solución o falta la extensión de C#. | Instala la extensión de C# de tu editor y abre directamente la carpeta `ejercicio-final/` (donde está el `.csproj`).                                |
 | Los emojis (`⚔️`, `🧪`, `🏆`) se ven como `?` o cuadros en Windows | Consola clásica `cmd` o codificación antigua.                    | Usa **Windows Terminal** (recomendado) o ejecuta `chcp 65001` antes de `dotnet run`.                                                            |

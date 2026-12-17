@@ -155,7 +155,28 @@ public bool Mejorar(double incrementoPorcentaje)
 
 ---
 
-## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`01`–`09`)
+## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`10`)
+
+### Nivel 0 — Mini-Reto (Lectura segura con `TryParse` + `switch expression`)
+
+```csharp
+int edad;
+do
+{
+    Console.Write("Ingresa la edad de tu héroe: ");
+} while (!int.TryParse(Console.ReadLine(), out edad) || edad <= 0);
+
+string rango = edad switch
+{
+    < 18 => "Aprendiz",
+    <= 50 => "Aventurero",
+    _ => "Maestro Veterano"
+};
+
+Console.WriteLine($"Tu héroe de {edad} años comienza como {rango}.");
+```
+
+---
 
 ### Nivel 1 — Mini-Reto de Planificación (`Mercader` + `IComerciable`)
 
@@ -361,6 +382,38 @@ GROUP BY p.Id, p.NombreHeroe
 ORDER BY ObjetosEpicos DESC;
 ```
 *(Nota cómo `i.Rareza = 'Epico'` va dentro del `ON` y no en el `WHERE` para que sigan apareciendo los héroes que tienen `0` objetos épicos).*
+
+---
+
+### Nivel 10 — Mini-Reto (`Modo Ventana Directo` en `FormLanzador`)
+
+```csharp
+private void AbrirUltimaPartidaDirecto()
+{
+    ResumenPartida? ultima = _repositorio.ListarPartidas().FirstOrDefault();
+    if (ultima is null)
+    {
+        MessageBox.Show("Todavía no hay partidas guardadas.", "Última Partida", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        return;
+    }
+
+    PartidaCargada? cargada = _repositorio.CargarPartida(ultima.Id);
+    if (cargada is null)
+        return;
+
+    Hide();
+    try
+    {
+        using var juego = new FormJuego(_repositorio, cargada);
+        juego.ShowDialog();
+    }
+    finally
+    {
+        ActualizarEstadoGuardado();
+        Show();
+    }
+}
+```
 
 ---
 

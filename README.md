@@ -1,10 +1,10 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `2.2.2` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `2.7.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
-Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos**.
+Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos y modo ventana**.
 
-Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánicas de RPG (héroes, [inventario](# "Contenedor genérico con límite de capacidad para guardar armas, armaduras y pociones"), combate por turnos, hechizos, jefes y [eventos](# "Notificaciones desacopladas que avisan cuando ocurre algo importante, como derrotar a un enemigo")) y culmina en un **proyecto final interactivo de consola** con retos prácticos para que completes tú mismo.
+Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánicas de RPG (héroes, [inventario](# "Contenedor genérico con límite de capacidad para guardar armas, armaduras y pociones"), combate por turnos, hechizos, jefes, [eventos](# "Notificaciones desacopladas que avisan cuando ocurre algo importante, como derrotar a un enemigo") y persistencia SQLite) y culmina en un **proyecto final interactivo** con retos prácticos y pruebas automáticas.
 
 > 💡 **Consejo de lectura:** Pasa el cursor sobre cualquier término resaltado como enlace (ejemplo: [encapsulamiento](# "Ocultar detalles internos y validar cambios para evitar estados imposibles como vida negativa")) para ver una confirmación rápida de qué significa.
 
@@ -18,6 +18,7 @@ Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánic
 | **.NET 8 SDK** | ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) | Compilación, ejecución por consola (`net8.0`) y biblioteca estándar |
 | **LINQ** | ![LINQ](https://img.shields.io/badge/LINQ-Collections-0078D4?style=for-the-badge&logo=dotnet&logoColor=white) | Consultas de filtrado, ordenamiento y suma en el inventario genérico |
 | **SQLite** | ![SQLite](https://img.shields.io/badge/SQLite-Microsoft.Data.Sqlite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) | Persistencia local de héroes, inventario, equipo y progreso de salas |
+| **WinForms** | ![WinForms](https://img.shields.io/badge/WinForms-GUI%20%26%20Launcher-0078D4?style=for-the-badge&logo=windows&logoColor=white) | Lanzador gráfico y modo ventana reutilizando la lógica y base SQLite |
 | **xUnit** | ![xUnit](https://img.shields.io/badge/xUnit-Testing-512BD4?style=for-the-badge&logo=dotnet&logoColor=white) | Pruebas unitarias automatizadas para el motor y los 6 retos `TODO` |
 | **Markdown** | ![Markdown](https://img.shields.io/badge/Markdown-GFM-000000?style=for-the-badge&logo=markdown&logoColor=white) | Documentación progresiva, tooltips rápidos y retos |
 | **Mermaid** | ![Mermaid](https://img.shields.io/badge/Mermaid-Diagramas-FF3670?style=for-the-badge&logo=mermaid&logoColor=white) | Diagramas de flujo, UML de clases y secuencia en el Nivel 1 |
@@ -27,11 +28,11 @@ Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánic
 
 ## 🗺️ Mapa de Aprendizaje
 
-Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
+Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 
 | Nivel | Módulo | Conceptos de POO y C# | Temática RPG |
 | :---: | :--- | :--- | :--- |
-| 📘 0 | [00 - Fundamentos y Sintaxis de C#](guia/00-fundamentos-y-sintaxis-csharp.md "Tipos primitivos, valor vs. referencia, modificadores de acceso y sintaxis base de C#") | [Tipos de datos](# "Define qué clase de dato guarda una variable: número, texto, booleano, etc.") ([valor](# "Se copia el dato al asignar: int, bool, double") vs. [referencia](# "Se copia la dirección al mismo objeto en memoria: class, List")), clases públicas/privadas/internas, sintaxis base | Bases del lenguaje aplicadas a estadísticas y efectos RPG |
+| 📘 0 | [00 - Fundamentos y Sintaxis de C#](guia/00-fundamentos-y-sintaxis-csharp.md "Tipos primitivos, división entera, valor vs. referencia, modificadores de acceso y sintaxis base de C#") | [Tipos de datos](# "Define qué clase de dato guarda una variable: número, texto, booleano, etc.") ([valor](# "Se copia el dato al asignar: int, bool, double") vs. [referencia](# "Se copia la dirección al mismo objeto en memoria: class, List")), `public`/`private`/`internal`, tuplas, `is`, sintaxis base | Bases del lenguaje aplicadas a estadísticas y efectos RPG |
 | 🗺️ 1 | [01 - Plan General y Diagramas](guia/01-planificacion-y-diagramas-rpg.md "Plan por fases, diagramas UML, separación de responsabilidades y elección de arquitectura") | Planificación por fases, [diagramas UML](# "Mapas visuales para diseñar clases, herencia, composición y flujos antes de programar"), [separación de responsabilidades](# "Dividir UI, modelos, objetos y motor para que un cambio no rompa el resto") | Diseño completo del RPG y comparativa de arquitecturas |
 | 🟢 2 | [02 - Clases y Objetos](guia/02-clases-y-objetos.md "Moldes, instancias con new, constructores, propiedades y static") | [Clases](# "El molde o plano que define datos y acciones") e [instancias](# "Un objeto concreto creado en memoria a partir de una clase usando 'new'"), propiedades, [constructores](# "Método especial que inicializa el objeto al nacer"), `this`, métodos | Creando tu primer Héroe y sus estadísticas |
 | 🟢 3 | [03 - Encapsulamiento](guia/03-encapsulamiento.md "Ocultar estado interno y validar reglas para impedir valores imposibles") | `public`, `private`, `protected`, `private set`, validación, [invariantes](# "Reglas que SIEMPRE deben cumplirse, como Vida entre 0 y VidaMaxima") | Protegiendo la vida (HP), el maná y el oro |
@@ -41,9 +42,10 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 | 🔴 7 | [07 - Principios SOLID y Patrones](guia/07-arquitectura-y-patrones-rpg.md "Buenas prácticas de diseño limpio, Strategy y Factory") | [Principios SOLID](# "5 reglas de arquitectura limpia para mantener el código extensible y desacoplado"), [Strategy](# "Encapsular algoritmos intercambiables detrás de una interfaz, como la IA enemiga"), [Factory](# "Centralizar la creación de objetos complejos en un único punto"), arquitectura desacoplada | IA de enemigos, fábrica de monstruos y motor extensible |
 | 🎨 8 | [08 - Gráficos y Animaciones en Consola](guia/08-graficos-y-animaciones-consola.md "Pixel art monocromo en terminal con bloques Unicode, búfer de caracteres y eventos") | [Pixel art monocromo](# "Sprites dibujados en blanco y negro usando bloques Unicode como █, ▓, ▒, ░, ▀, ▄"), `SetCursorPosition`, [doble búfer](# "Componer el cuadro completo en un char[] en memoria para animar sin parpadeo"), desacoplamiento UI | Sprites de héroes/enemigos y animaciones de duelo por turnos |
 | 💾 9 | [09 - Persistencia con SQLite](guia/09-persistencia-sqlite.md "Normalización, JOIN, GROUP BY, índices, transacciones y consultas parametrizadas en SQLite") | [Normalización](# "Diseño en tablas relacionadas con PK y FK evitando listas en texto"), `JOIN`, `GROUP BY`, [índices](# "Estructuras para acelerar búsquedas verificables con EXPLAIN QUERY PLAN"), [consultas parametrizadas](# "Uso de $parametro en SQL para evitar inyección SQL"), [transacciones](# "Confirmar cambios en Partidas e InventarioItems de forma atómica con Commit") | Guardado, análisis estadístico de partidas y mochilas |
+| 🪟 10 | [10 - Modo Ventana y Lanzador](guia/10-modo-ventana-y-lanzador.md "Cómo construir un lanzador gráfico y modo ventana WinForms reutilizando el dominio y SQLite") | `Form`, `[STAThread]`, `ClientSize`, `ShowDialog`, `Timer` (`Tick`), `WinExe` | Lanzador sin consola, `ActualizarVista` y errores típicos en WinForms |
 | ⚡ Ref | [Cheat Sheet POO y C#](guia/CHEATSHEET_POO_CSHARP.md "Resumen de 1 página con palabras clave, operadores y comandos dotnet") | Resumen de palabras clave, acceso, operadores nulos, LINQ y CLI | Consulta rápida mientras resuelves los retos |
-| 🧩 Sol | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 01–09") | Soluciones para los retos `TODO` y los mini-retos de cada nivel | Autoevaluación de teoría y práctica |
-| 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola") | Integración total de los módulos + pruebas con `xUnit` | RPG completo por línea de comandos para completar |
+| 🧩 Sol | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 00–10") | Soluciones para los retos `TODO` y los mini-retos de cada nivel | Autoevaluación de teoría y práctica |
+| 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola y ventana") | Integración total de los módulos + pruebas con `xUnit` | RPG completo en consola y ventana para completar |
 
 ---
 
@@ -51,10 +53,12 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v2.2.2)
+├── README.md                                  # Índice general y guía de inicio (v2.7.0)
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
-├── GuiaPooRpg.sln                             # Solución .NET (incluye juego + pruebas unitarias)
+├── GuiaPooRpg.sln                             # Solución .NET (consola + ventana/lanzador + pruebas)
+├── Jugar.vbs                                  # Lanzador silencioso con doble clic (sin abrir terminal)
+├── Jugar.bat                                  # Lanzador alternativo .bat (abre el ejecutable y cierra consola)
 ├── .gitignore                                 # Ignora bin/, obj/ y bases locales *.db
 ├── .github/workflows/dotnet.yml               # Integración continua (build + tests base en GitHub Actions)
 ├── guia/
@@ -67,16 +71,24 @@ Avanza en orden del nivel 0 al 9 y finaliza completando el juego de consola:
 │   ├── 06-colecciones-genericos-y-eventos.md  # Nivel 6: Genéricos, colecciones y eventos
 │   ├── 07-arquitectura-y-patrones-rpg.md      # Nivel 7: SOLID y patrones de diseño
 │   ├── 08-graficos-y-animaciones-consola.md   # Nivel 8: Pixel art monocromo y animaciones en consola
-│   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, parámetros y transacciones
+│   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, normalización, JOIN y análisis SQL
+│   ├── 10-modo-ventana-y-lanzador.md          # Nivel 10: Modo ventana WinForms, diseño seguro, Timer y lanzador gráfico
 │   └── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
 ├── tests/
 │   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
 │       ├── RpgConsola.Tests.csproj
 │       ├── MotorYPersistenciaTests.cs
 │       └── RetosPendientesTests.cs
+├── ejercicio-final-ventana/                   # Lanzador gráfico y Modo Ventana (WinForms en Windows)
+│   ├── RpgVentana.csproj
+│   ├── Program.cs                             # Arranque del lanzador y ruta SQLite compartida
+│   ├── FormLanzador.cs                        # Selector: Modo Ventana, Consola, Tests o Guía
+│   ├── FormInicioPartida.cs                   # Continuar/eliminar partida SQLite o crear héroe
+│   ├── FormJuego.cs                           # Ventana principal con visor pixel art, combate e inventario
+│   └── FormTienda.cs                          # Tienda gráfica, forja de armaduras y venta (60%)
 └── ejercicio-final/
     ├── INSTRUCCIONES.md                       # Retos paso a paso del ejercicio final
-    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 01–09)
+    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 00–10)
     ├── RpgConsola.csproj                      # Proyecto de consola .NET 8
     ├── Program.cs                             # Punto de entrada y menú principal
     ├── Interfaces/
@@ -117,11 +129,22 @@ Resumen rápido:
    ```powershell
    dotnet --version
    ```
-3. Entra a la carpeta del ejercicio final y ejecútalo:
-   ```powershell
-   cd ejercicio-final
-   dotnet run
-   ```
+3. **Abrir el Lanzador (Modo Ventana o Consola):**
+   - **Doble clic sin terminal (Windows):** abre [Jugar.vbs](Jugar.vbs) (o el acceso directo local `Jugar RPG.lnk`) para iniciar la ventana del lanzador al instante sin consola negra. *(Si modificas algún reto `.cs`, `Jugar.vbs` recompila automáticamente en segundo plano).*
+   - Desde terminal también puedes ejecutar:
+     ```powershell
+     dotnet run --project ejercicio-final-ventana
+     ```
+   - Para abrir directo el **Modo Ventana** sin pasar por el lanzador:
+     ```powershell
+     dotnet run --project ejercicio-final-ventana -- --ventana
+     ```
+   - Para abrir directo el **Modo Consola**:
+     ```powershell
+     cd ejercicio-final
+     dotnet run
+     ```
+   *(Ambos modos comparten la misma base SQLite `rpg_guardado.db` en la raíz del proyecto).*
 4. O ejecuta las pruebas unitarias desde la raíz para validar tu progreso:
    ```powershell
    dotnet test --filter "Categoria!=RetoTODO"   # Base del motor y SQLite
