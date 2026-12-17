@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `2.7.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `2.8.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos y modo ventana**.
 
@@ -32,6 +32,7 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 
 | Nivel | Módulo | Conceptos de POO y C# | Temática RPG |
 | :---: | :--- | :--- | :--- |
+| 📊 Intro | [¿Por Qué C# y No Otro Lenguaje?](guia/POR_QUE_CSHARP.md "Estadísticas de mercado 2024–2025, ventajas y desventajas de C# frente a C++, GDScript, Lua, Java, TypeScript y Rust") | Comparativa estadística (Steam, Stack Overflow, Godot), GC vs manual, ventajas y límites | Contexto de industria antes de empezar el curso |
 | 📘 0 | [00 - Fundamentos y Sintaxis de C#](guia/00-fundamentos-y-sintaxis-csharp.md "Tipos primitivos, división entera, valor vs. referencia, modificadores de acceso y sintaxis base de C#") | [Tipos de datos](# "Define qué clase de dato guarda una variable: número, texto, booleano, etc.") ([valor](# "Se copia el dato al asignar: int, bool, double") vs. [referencia](# "Se copia la dirección al mismo objeto en memoria: class, List")), `public`/`private`/`internal`, tuplas, `is`, sintaxis base | Bases del lenguaje aplicadas a estadísticas y efectos RPG |
 | 🗺️ 1 | [01 - Plan General y Diagramas](guia/01-planificacion-y-diagramas-rpg.md "Plan por fases, diagramas UML, separación de responsabilidades y elección de arquitectura") | Planificación por fases, [diagramas UML](# "Mapas visuales para diseñar clases, herencia, composición y flujos antes de programar"), [separación de responsabilidades](# "Dividir UI, modelos, objetos y motor para que un cambio no rompa el resto") | Diseño completo del RPG y comparativa de arquitecturas |
 | 🟢 2 | [02 - Clases y Objetos](guia/02-clases-y-objetos.md "Moldes, instancias con new, constructores, propiedades y static") | [Clases](# "El molde o plano que define datos y acciones") e [instancias](# "Un objeto concreto creado en memoria a partir de una clase usando 'new'"), propiedades, [constructores](# "Método especial que inicializa el objeto al nacer"), `this`, métodos | Creando tu primer Héroe y sus estadísticas |
@@ -53,7 +54,7 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v2.7.0)
+├── README.md                                  # Índice general y guía de inicio (v2.8.0)
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
 ├── GuiaPooRpg.sln                             # Solución .NET (consola + ventana/lanzador + pruebas)
@@ -73,6 +74,7 @@ Avanza en orden del nivel 0 al 10 y finaliza completando el juego:
 │   ├── 08-graficos-y-animaciones-consola.md   # Nivel 8: Pixel art monocromo y animaciones en consola
 │   ├── 09-persistencia-sqlite.md              # Nivel 9: Persistencia SQLite, normalización, JOIN y análisis SQL
 │   ├── 10-modo-ventana-y-lanzador.md          # Nivel 10: Modo ventana WinForms, diseño seguro, Timer y lanzador gráfico
+│   ├── POR_QUE_CSHARP.md                      # Comparativa estadística: ventajas, desventajas y por qué C# en juegos
 │   └── CHEATSHEET_POO_CSHARP.md               # Hoja de consulta rápida de POO y C#
 ├── tests/
 │   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
