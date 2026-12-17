@@ -1,0 +1,77 @@
+====================================================================
+  LEEME - RUTA RECOMENDADA PARA GARANTIZAR TU APRENDIZAJE (POO C#)
+====================================================================
+
+Este proyecto esta pensado para aprender Programacion Orientada a
+Objetos (POO) construyendo un RPG real en C# (.NET 8), paso a paso.
+Para aprovecharlo de verdad (y no solo leer teoria), sigue este orden:
+
+
+1. PREPARA TU ENTORNO (10 MINUTOS)
+--------------------------------------------------------------------
+- Abre "REQUERIMIENTOS.md" e instala el .NET 8 SDK y la extension
+  de C# para tu editor (VS Code, Antigravity, Visual Studio o Rider).
+- Comprueba en una terminal que "dotnet --version" responde 8.0.x+.
+- (Opcional) Lee "guia/POR_QUE_CSHARP.md" para entender por que se
+  usa C# en videojuegos y software profesional.
+
+
+2. PRUEBA EL JUEGO ANTES DE TOCAR CODIGO
+--------------------------------------------------------------------
+- Haz doble clic en "Jugar.vbs" (Windows) para abrir el Lanzador
+  (o ejecuta "dotnet run --project ejercicio-final" en terminal).
+- Juega una partida corta en consola o ventana para entender que hace
+  el RPG (clases, combate, tienda, armaduras, animaciones y SQLite).
+
+
+3. ESTUDIA LA GUIA EN ORDEN (SIN SALTARTE NIVELES)
+--------------------------------------------------------------------
+Avanza dentro de la carpeta "guia/" del Nivel 00 al Nivel 11:
+
+  * Nivel 00 y 01 : Sintaxis base, plan general y diagramas UML.
+                    (No te saltes el Nivel 01: saber separar capas
+                     antes de escribir codigo te evita reescribir todo).
+  * Niveles 02-07 : Nucleo de POO (clases, encapsulamiento, herencia,
+                    polimorfismo, interfaces, composicion, genericos,
+                    LINQ, eventos y patrones SOLID/Strategy/Factory).
+  * Niveles 08-11 : Capas aplicadas (graficos ASCII en consola,
+                    persistencia SQLite, Modo Ventana WinForms y
+                    testing unitario + depuracion con breakpoints).
+
+Regla clave en cada nivel:
+  1) Lee el archivo del nivel completo.
+  2) Abre la clase real equivalente en "ejercicio-final/" para verlo
+     aplicado.
+  3) Intenta resolver el Mini-Reto del final SIN mirar la solucion.
+
+
+4. COMPLETA EL EJERCICIO FINAL (LA PARTE MAS IMPORTANTE)
+--------------------------------------------------------------------
+- Abre "ejercicio-final/INSTRUCCIONES.md" y resuelve los 6 retos
+  TODO en orden (del Reto 1 al Reto 6).
+- Apoyate en dos hojas de consulta cuando te trabes:
+    * "guia/CHEATSHEET_POO_CSHARP.md"   (sintaxis y comandos dotnet)
+    * "guia/ERRORES_COMUNES_CSHARP.md"  (leer errores y stack traces)
+- Valida tu avance con pruebas automaticas desde la raiz:
+    dotnet test --filter "Categoria!=RetoTODO"   (base: 5 en verde)
+    dotnet test --filter "Categoria=RetoTODO"    (tus 6 retos: meta 7/7)
+- Cuando un reto falle o no haga lo esperado, pon un breakpoint (F5)
+  en lugar de adivinar.
+- Revisa "ejercicio-final/SOLUCION_REFERENCIA.md" SOLO despues de
+  haber intentado resolver cada reto o mini-reto por tu cuenta.
+
+
+5. CONSOLIDA LO APRENDIDO (PASO FINAL)
+--------------------------------------------------------------------
+Para asegurarte de que realmente dominas POO (y no solo copiaste):
+- Completa al menos 1 Reto Bonus de "ejercicio-final/INSTRUCCIONES.md"
+  (por ejemplo, crear una nueva clase Paladin o una nueva IA enemiga).
+- Prueba a explicar en voz alta por que estan separadas las carpetas:
+  Models/, Interfaces/, Items/, Engine/, Data/ y UI/.
+- Si quieres pasar a videojuegos 2D/3D, revisa como migrar esta
+  misma arquitectura en "guia/PUENTE_UNITY_GODOT.md".
+
+
+====================================================================
+Autor del proyecto educativo: Rodrigo Sanzana | Licencia: GPL-3.0
+====================================================================
