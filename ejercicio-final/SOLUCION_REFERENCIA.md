@@ -155,7 +155,7 @@ public bool Mejorar(double incrementoPorcentaje)
 
 ---
 
-## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`11`)
+## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`12`)
 
 ### Nivel 0 — Mini-Reto (Lectura segura con `TryParse` + `switch expression`)
 
@@ -381,6 +381,7 @@ LEFT JOIN InventarioItems i
 GROUP BY p.Id, p.NombreHeroe
 ORDER BY ObjetosEpicos DESC;
 ```
+
 *(Nota cómo `i.Rareza = 'Epico'` va dentro del `ON` y no en el `WHERE` para que sigan apareciendo los héroes que tienen `0` objetos épicos).*
 
 ---
@@ -424,6 +425,13 @@ public void Heroe_EquiparArma_AumentaAtaqueTotalSinAcumularArmas()
     heroe.EquiparArma(new Arma("Espada", 12));
     Assert.Equal(heroe.AtaqueBase + 12, heroe.AtaqueTotal);
 }
+```
+
+### Nivel 12 — Mini-Reto (Resumen de Turnos y % de Vida Restante al Ganar 1v1)
+
+```csharp
+int porcentajeVidaRestante = (int)Math.Round(ganador.Vida * 100.0 / Math.Max(1, ganador.VidaMaxima));
+string resumen = $"🏁 Duelo finalizado tras {turno} turno(s). A {ganador.Nombre} le quedó {porcentajeVidaRestante}% HP.";
 ```
 
 ---

@@ -33,6 +33,9 @@ public class Mago : Personaje
 
     public override (string Mensaje, int Danio) UsarHabilidadEspecial(ICombate objetivo)
     {
+        if (RetosActivos.HabilidadMago is { } retoPersonalizado)
+            return retoPersonalizado(this, objetivo);
+
         // =========================================================================
         // TODO (RETO 2A - Herencia y Polimorfismo):
         // 1. Define const int costoMana = 20.
@@ -55,6 +58,11 @@ public class Mago : Personaje
         base.SubirDeNivel();
         ManaMaximo += 15;
         Mana = ManaMaximo;
+    }
+
+    internal void EstablecerManaDirecto(int nuevoMana)
+    {
+        Mana = nuevoMana;
     }
 
     internal void RestaurarMana(int manaMaximo, int mana)

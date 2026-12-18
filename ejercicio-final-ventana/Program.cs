@@ -1,4 +1,5 @@
 using RpgConsola.Data;
+using RpgConsola.Engine;
 
 namespace RpgVentana;
 
@@ -9,8 +10,19 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
 
-        string rutaDb = ObtenerRutaDbCompartida();
+        string rutaDb = ObtenerValorArg(args, "--db") ?? ObtenerRutaDbCompartida();
         var repositorio = new RepositorioPartidas(rutaDb);
+
+        if (long.TryParse(ObtenerValorArg(args, "--partida"), out long partidaId))
+        {
+            PartidaCargada? cargada = repositorio.CargarPartida(partidaId);
+            if (cargada is not null)
+            {
+                using var juegoDirecto = new FormJuego(repositorio, cargada);
+                juegoDirecto.ShowDialog();
+                return;
+            }
+        }
 
         if (args.Contains("--ventana", StringComparer.OrdinalIgnoreCase))
         {
@@ -31,17 +43,21 @@ internal static class Program
         juego.ShowDialog();
     }
 
-    internal static string? ObtenerRaizSolucion()
+    private static string? ObtenerValorArg(string[] args, string bandera)
     {
-        string? dir = AppContext.BaseDirectory;
-        while (!string.IsNullOrEmpty(dir))
+        for (int i = 0; i < args.Length - 1; i++)
         {
-            if (File.Exists(Path.Combine(dir, "GuiaPooRpg.sln")))
-                return dir;
-            dir = Directory.GetParent(dir)?.FullName;
+            if (string.Equals(args[i], bandera, StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(args[i + 1]))
+            {
+                return args[i + 1];
+            }
         }
         return null;
     }
+
+    internal static string? ObtenerRaizSolucion()
+        => ServicioRetosEnVivo.EncontrarRaizSolucion();
 
     internal static string ObtenerRutaDbCompartida()
     {

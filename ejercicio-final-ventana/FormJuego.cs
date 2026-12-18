@@ -47,6 +47,7 @@ public class FormJuego : Form
     private readonly Button _btnHabilidad;
     private readonly Button _btnPocionCombate;
     private readonly Button _btnHuir;
+    private readonly Button _btnRetosEnVivo;
     private readonly Button _btnRepetirAnim;
 
     // Inventario lateral
@@ -151,6 +152,10 @@ public class FormJuego : Form
             Bounds = new Rectangle(16, 398, 200, 24)
         };
 
+        _btnRetosEnVivo = CrearBoton("🧩 Retos en Vivo", Color.FromArgb(118, 72, 165), new Rectangle(222, 396, 178, 28));
+        _btnRetosEnVivo.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+        _btnRetosEnVivo.Click += (_, _) => AbrirTallerRetosEnVivo();
+
         _btnRepetirAnim = CrearBoton("🔁 Repetir última animación", Color.FromArgb(42, 48, 64), new Rectangle(406, 396, 210, 28));
         _btnRepetirAnim.Font = new Font("Segoe UI", 9f);
         _btnRepetirAnim.Click += (_, _) => RepetirUltimaAnimacion();
@@ -210,7 +215,7 @@ public class FormJuego : Form
             _lblEnemigoInfo, _pbVidaEnemigo, _lblVisorArena,
             _btnExplorar, _btnTienda, _btnDescansar, _btnGuardarSalir,
             _btnAtacar, _btnHabilidad, _btnPocionCombate, _btnHuir,
-            _chkAnimaciones, _btnRepetirAnim, _txtBitacora, grpInv
+            _chkAnimaciones, _btnRetosEnVivo, _btnRepetirAnim, _txtBitacora, grpInv
         });
 
         RegistrarBitacora($"✅ Aventura iniciada con {_heroe.Nombre} ({_heroe.ClaseHeroe} Nv.{_heroe.Nivel}) en la Sala {_salaActual}.");
@@ -545,6 +550,15 @@ public class FormJuego : Form
     {
         if (_heroe.EstaVivo)
             _repositorio.GuardarPartida(_partidaId, _heroe, _salaActual, _enemigosDerrotados);
+    }
+
+    private void AbrirTallerRetosEnVivo()
+    {
+        string? raiz = ServicioRetosEnVivo.EncontrarRaizSolucion();
+        GuardarProgreso();
+        using var taller = new FormTallerRetos(_repositorio, _partidaId, _heroe, raiz);
+        taller.ShowDialog(this);
+        ActualizarVista();
     }
 
     private void RegistrarBitacora(string mensaje)

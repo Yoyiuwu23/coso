@@ -8,7 +8,7 @@ El proyecto **ya compila y se ejecuta desde el primer momento** para que puedas 
 
 ## 🚀 Cómo Ejecutar el Juego
 
-Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite `rpg_guardado.db` en la raíz):
+Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite `rpg_guardado.db` en la raíz, e incluyen el modo **Duelo 1v1 PvP Local y LAN WiFi** con tus héroes guardados):
 
 ### 1. Con Doble Clic en Windows (Sin Terminal)
 - Abre **[Jugar.vbs](../Jugar.vbs)** (o el acceso directo local `Jugar RPG.lnk`) en la carpeta raíz para abrir de inmediato el **Lanzador gráfico**.
@@ -25,6 +25,7 @@ Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite
   ```powershell
   dotnet run --project ejercicio-final-ventana -- --ventana
   ```
+- **🧩 Resolver retos en vivo por personaje (sin reiniciar):** tanto en Modo Ventana (`🧩 Retos en Vivo`) como en Modo Consola (opción `6`) puedes programar cada `TODO` en vivo. Se compila en memoria con **Roslyn**, se guarda en SQLite únicamente para **tu personaje actual** (`RetosPersonaje`) y queda activo al instante en tu sesión sin afectar a otros personajes ni alterar los `.cs` base.
 
 ### 3. Modo Consola Directo
 Abre una terminal dentro de `ejercicio-final/` y ejecuta:
@@ -143,4 +144,4 @@ Una vez que hayas intentado resolver los retos por tu cuenta, puedes revisar las
 
 ---
 
-⬅️ [Nivel 11 — Testing y Depuración](../guia/11-testing-y-depuracion.md) | 🏠 [Volver al índice](../README.md)
+⬅️ [Nivel 12 — Multijugador Local y LAN](../guia/12-multijugador-local-y-lan.md) | 🏠 [Volver al índice](../README.md)

@@ -1,8 +1,16 @@
 using Microsoft.Data.Sqlite;
+using RpgConsola.Engine;
 using RpgConsola.Items;
 using RpgConsola.Models;
 
 namespace RpgConsola.Data;
+
+public sealed record RetoGuardadoPersonaje(
+    string RetoId,
+    string CodigoCSharp,
+    bool Completado,
+    string ActualizadoEn
+);
 
 public record ResumenPartida(
     long Id,
@@ -88,6 +96,16 @@ public class RepositorioPartidas
                 Rareza          TEXT    NOT NULL,
                 Precio          INTEGER NOT NULL,
                 ValorPrincipal  REAL    NOT NULL,
+                FOREIGN KEY (PartidaId) REFERENCES Partidas(Id) ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS RetosPersonaje (
+                PartidaId     INTEGER NOT NULL,
+                RetoId        TEXT    NOT NULL,
+                CodigoCSharp  TEXT    NOT NULL,
+                Completado    INTEGER NOT NULL DEFAULT 0,
+                ActualizadoEn TEXT    NOT NULL,
+                PRIMARY KEY (PartidaId, RetoId),
                 FOREIGN KEY (PartidaId) REFERENCES Partidas(Id) ON DELETE CASCADE
             );
             """;
@@ -366,7 +384,66 @@ public class RepositorioPartidas
             }
         }
 
+        IReadOnlyDictionary<string, RetoGuardadoPersonaje> retosGuardados = ObtenerRetosPersonaje(partidaId);
+        if (retosGuardados.Count > 0)
+            CompiladorRetosRoslyn.AplicarRetosGuardados(heroe, retosGuardados);
+
         return new PartidaCargada(partidaId, heroe, salaActual, victorias);
+    }
+
+    public void GuardarRetoPersonaje(long partidaId, string retoId, string codigoCSharp, bool completado)
+    {
+        using var conexion = AbrirConexion();
+        using var cmd = conexion.CreateCommand();
+        cmd.CommandText = """
+            INSERT INTO RetosPersonaje (PartidaId, RetoId, CodigoCSharp, Completado, ActualizadoEn)
+            VALUES ($pid, $rid, $codigo, $ok, $fecha)
+            ON CONFLICT(PartidaId, RetoId) DO UPDATE SET
+                CodigoCSharp = excluded.CodigoCSharp,
+                Completado = excluded.Completado,
+                ActualizadoEn = excluded.ActualizadoEn;
+            """;
+        cmd.Parameters.AddWithValue("$pid", partidaId);
+        cmd.Parameters.AddWithValue("$rid", retoId);
+        cmd.Parameters.AddWithValue("$codigo", codigoCSharp);
+        cmd.Parameters.AddWithValue("$ok", completado ? 1 : 0);
+        cmd.Parameters.AddWithValue("$fecha", DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+        cmd.ExecuteNonQuery();
+    }
+
+    public Dictionary<string, RetoGuardadoPersonaje> ObtenerRetosPersonaje(long partidaId)
+    {
+        var dic = new Dictionary<string, RetoGuardadoPersonaje>(StringComparer.OrdinalIgnoreCase);
+        using var conexion = AbrirConexion();
+        using var cmd = conexion.CreateCommand();
+        cmd.CommandText = """
+            SELECT RetoId, CodigoCSharp, Completado, ActualizadoEn
+            FROM RetosPersonaje
+            WHERE PartidaId = $pid;
+            """;
+        cmd.Parameters.AddWithValue("$pid", partidaId);
+
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            string retoId = reader.GetString(0);
+            dic[retoId] = new RetoGuardadoPersonaje(
+                retoId,
+                reader.GetString(1),
+                reader.GetInt32(2) != 0,
+                reader.GetString(3));
+        }
+
+        return dic;
+    }
+
+    public void LimpiarRetosPersonaje(long partidaId)
+    {
+        using var conexion = AbrirConexion();
+        using var cmd = conexion.CreateCommand();
+        cmd.CommandText = "DELETE FROM RetosPersonaje WHERE PartidaId = $pid;";
+        cmd.Parameters.AddWithValue("$pid", partidaId);
+        cmd.ExecuteNonQuery();
     }
 
     public bool EliminarPartida(long partidaId)

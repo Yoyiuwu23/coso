@@ -43,6 +43,11 @@ public class Armadura : Item
         return Math.Max(1, (int)Math.Round(danioEntrante * factor));
     }
 
+    internal void EstablecerReduccionDesdeReto(double nuevaReduccion)
+    {
+        ReduccionPorcentaje = nuevaReduccion;
+    }
+
     /// <summary>
     /// Refuerza la armadura en la forja aumentando su porcentaje de reducción.
     /// </summary>

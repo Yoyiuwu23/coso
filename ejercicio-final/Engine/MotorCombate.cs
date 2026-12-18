@@ -103,6 +103,7 @@ public class MotorCombate
                 // Ejemplo: EnemigoDerrotado?.Invoke(heroe, enemigo);
                 // =========================================================================
 
+                heroe.RetosActivos.NotificarEnemigoDerrotado?.Invoke(heroe, enemigo, EnemigoDerrotado);
                 return true;
             }
 

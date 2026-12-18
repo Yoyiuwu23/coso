@@ -138,4 +138,4 @@ Abre [`tests/RpgConsola.Tests/MotorYPersistenciaTests.cs`](../tests/RpgConsola.T
 
 ---
 
-⬅️ [Nivel 10 — Modo Ventana y Lanzador](10-modo-ventana-y-lanzador.md) | ➡️ **Guía Práctica:** [Errores Comunes y Stack Traces](ERRORES_COMUNES_CSHARP.md)
+⬅️ [Nivel 10 — Modo Ventana y Lanzador](10-modo-ventana-y-lanzador.md) | ➡️ **Siguiente:** [Nivel 12 — Multijugador Local y LAN](12-multijugador-local-y-lan.md)

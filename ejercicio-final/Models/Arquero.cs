@@ -21,6 +21,9 @@ public class Arquero : Personaje
 
     public override (string Mensaje, int Danio) UsarHabilidadEspecial(ICombate objetivo)
     {
+        if (RetosActivos.HabilidadArquero is { } retoPersonalizado)
+            return retoPersonalizado(this, objetivo);
+
         // =========================================================================
         // TODO (RETO 2B - Herencia y Polimorfismo):
         // 1. Determina si es golpe crítico: bool esCritico = _rng.NextDouble() < ProbabilidadCritico;

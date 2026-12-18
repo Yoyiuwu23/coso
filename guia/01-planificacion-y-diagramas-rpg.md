@@ -68,7 +68,7 @@ Nuestro proyecto **"Las Crónicas de C#"** se divide en **6 fases ordenadas**, d
   Fase 5: Motor y arquitectura   ──► Turnos de combate, tienda, fábrica de enemigos y logros
      │
      ▼
-  Fase 6: Gráficos, SQLite y GUI ──► Animaciones, persistencia y Modo Ventana / Lanzador
+  Fase 6: Capas Finales ──────► Gráficos, SQLite, WinForms, xUnit y 1v1 LAN/Roslyn
 ```
 
 ### Desglose del plan de desarrollo
@@ -80,7 +80,7 @@ Nuestro proyecto **"Las Crónicas de C#"** se divide en **6 fases ordenadas**, d
 | **3** | Jerarquía `Personaje` → `Guerrero`, `Mago`, `Arquero` | [Nivel 4 — Herencia y Polimorfismo](04-herencia-y-polimorfismo.md "Aprende abstract, virtual, override y comportamiento dinámico") |
 | **4** | Interfaces (`ICombate`, `IUsable`) + `Arma`, `Armadura`, `Pocion` | [Nivel 5 — Interfaces y Composición](05-interfaces-y-composicion.md "Aprende contratos con interfaces y composición ('tiene un')") |
 | **5** | `Inventario<T>`, eventos de logros, Strategy y Factory | [Nivel 6](06-colecciones-genericos-y-eventos.md "Genéricos, LINQ y eventos") y [Nivel 7](07-arquitectura-y-patrones-rpg.md "SOLID, Strategy y Factory") |
-| **6** | Pixel art monocromo, SQLite, Lanzador y Ventana WinForms | [Nivel 8](08-graficos-y-animaciones-consola.md "Gráficos en consola"), [Nivel 9](09-persistencia-sqlite.md "SQLite") y [Nivel 10](10-modo-ventana-y-lanzador.md "WinForms y Lanzador") |
+| **6** | Pixel art, SQLite, WinForms, xUnit, PvP LAN y Retos en Vivo | [Nivel 8](08-graficos-y-animaciones-consola.md "Gráficos en consola"), [Nivel 9](09-persistencia-sqlite.md "SQLite"), [Nivel 10](10-modo-ventana-y-lanzador.md "WinForms y Lanzador"), [Nivel 11](11-testing-y-depuracion.md "Testing xUnit") y [Nivel 12](12-multijugador-local-y-lan.md "Duelos 1v1 Local y LAN") |
 
 ### Ejemplo de planificación al añadir una nueva mecánica
 Cuando más adelante decidimos agregar **Armaduras con reducción `%` de daño**, el plan previo permitió saber exactamente en qué puntos tocar antes de escribir código:

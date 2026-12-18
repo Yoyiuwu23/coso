@@ -211,6 +211,98 @@ public class AnimadorConsola
 
     public static string[] ConstruirCuadroSoloHeroe(Personaje heroe) => ObtenerSpriteHeroe(heroe);
 
+    public static string[] ConstruirCuadroReposoPvp(string claseJ1, string claseJ2)
+    {
+        return ComponerDuelo(
+            ObtenerSpritePorClase(claseJ1),
+            ObtenerSpritePorClase(claseJ2),
+            0, 0, null, 0, false, false);
+    }
+
+    public static List<string[]> ConstruirFramesAtaquePvp(
+        string claseJ1,
+        string claseJ2,
+        bool atacanteEsJ1,
+        bool esHabilidad)
+    {
+        string[] s1 = ObtenerSpritePorClase(claseJ1);
+        string[] s2 = ObtenerSpritePorClase(claseJ2);
+
+        if (atacanteEsJ1)
+        {
+            string proyectil = ObtenerSimboloAtaquePorClase(claseJ1, esHabilidad, haciaDerecha: true);
+            return new List<string[]>
+            {
+                ComponerDuelo(s1, s2, 1, 0, proyectil, 2, false, false),
+                ComponerDuelo(s1, s2, 2, 0, proyectil, 7, false, false),
+                ComponerDuelo(s1, s2, 2, 0, proyectil, 12, true, false),
+                ComponerDuelo(s1, s2, 1, 1, "▓▒░", 13, false, false),
+                ComponerDuelo(s1, s2, 0, 0, null, 0, false, false)
+            };
+        }
+
+        string proyectilIzq = ObtenerSimboloAtaquePorClase(claseJ2, esHabilidad, haciaDerecha: false);
+        return new List<string[]>
+        {
+            ComponerDuelo(s1, s2, 0, -1, proyectilIzq, 11, false, false),
+            ComponerDuelo(s1, s2, 0, -2, proyectilIzq, 6, false, false),
+            ComponerDuelo(s1, s2, 0, -2, proyectilIzq, 1, false, true),
+            ComponerDuelo(s1, s2, -1, -1, "░▒▓", 1, false, false),
+            ComponerDuelo(s1, s2, 0, 0, null, 0, false, false)
+        };
+    }
+
+    public static List<string[]> ConstruirFramesVictoriaPvp(string claseJ1, string claseJ2, bool ganadorEsJ1)
+    {
+        string[] s1 = ObtenerSpritePorClase(claseJ1);
+        string[] s2 = ObtenerSpritePorClase(claseJ2);
+
+        if (ganadorEsJ1)
+        {
+            return new List<string[]>
+            {
+                ComponerDuelo(s1, AplicarMascara(s2, '▒'), 1, 0, "✦", 14, false, false),
+                ComponerDuelo(s1, AplicarMascara(s2, '░'), 1, 0, "░", 15, false, false),
+                ComponerDuelo(s1, SpriteVacio, 1, 0, null, 0, false, false)
+            };
+        }
+
+        return new List<string[]>
+        {
+            ComponerDuelo(AplicarMascara(s1, '▒'), s2, 0, -1, "✦", 1, false, false),
+            ComponerDuelo(AplicarMascara(s1, '░'), s2, 0, -1, "░", 0, false, false),
+            ComponerDuelo(SpriteVacio, s2, 0, -1, null, 0, false, false)
+        };
+    }
+
+    public void MostrarEscenaPvp(Personaje j1, Personaje j2)
+    {
+        if (!Habilitado)
+            return;
+
+        ImprimirCuadroUnico(ConstruirCuadroReposoPvp(j1.ClaseHeroe, j2.ClaseHeroe), $"{j1.Nombre} vs {j2.Nombre}");
+    }
+
+    public void AnimarAtaquePvp(string nombreAtacante, string nombreDefensor, string claseJ1, string claseJ2, bool atacanteEsJ1, bool esHabilidad)
+    {
+        if (!Habilitado)
+            return;
+
+        ReproducirSecuencia(
+            ConstruirFramesAtaquePvp(claseJ1, claseJ2, atacanteEsJ1, esHabilidad),
+            $"{nombreAtacante} -> {nombreDefensor}");
+    }
+
+    public void AnimarVictoriaPvp(string nombreGanador, string claseJ1, string claseJ2, bool ganadorEsJ1)
+    {
+        if (!Habilitado)
+            return;
+
+        ReproducirSecuencia(
+            ConstruirFramesVictoriaPvp(claseJ1, claseJ2, ganadorEsJ1),
+            $"VICTORIA 1v1: {nombreGanador}");
+    }
+
     public void AnimarAtaqueHeroe(Personaje heroe, Enemigo enemigo, bool esHabilidad)
     {
         if (!Habilitado)
@@ -431,11 +523,13 @@ public class AnimadorConsola
         }
     }
 
-    private static string[] ObtenerSpriteHeroe(Personaje heroe) => heroe switch
+    private static string[] ObtenerSpriteHeroe(Personaje heroe) => ObtenerSpritePorClase(heroe.ClaseHeroe);
+
+    private static string[] ObtenerSpritePorClase(string claseHeroe) => claseHeroe switch
     {
-        Guerrero => SpriteGuerrero,
-        Mago => SpriteMago,
-        Arquero => SpriteArquero,
+        "Guerrero" => SpriteGuerrero,
+        "Mago" => SpriteMago,
+        "Arquero" => SpriteArquero,
         _ => SpriteGuerrero
     };
 
@@ -451,10 +545,26 @@ public class AnimadorConsola
         return SpriteGoblin;
     }
 
-    private static string ObtenerSimboloAtaque(Personaje heroe, bool esHabilidad) => heroe switch
+    private static string ObtenerSimboloAtaque(Personaje heroe, bool esHabilidad)
+        => ObtenerSimboloAtaquePorClase(heroe.ClaseHeroe, esHabilidad, haciaDerecha: true);
+
+    private static string ObtenerSimboloAtaquePorClase(string claseHeroe, bool esHabilidad, bool haciaDerecha)
     {
-        Mago => esHabilidad ? "◉▓▒░" : "─✦─",
-        Arquero => esHabilidad ? "═══►" : "──►",
-        _ => esHabilidad ? "▓█▀▄" : "─/─"
-    };
+        if (haciaDerecha)
+        {
+            return claseHeroe switch
+            {
+                "Mago" => esHabilidad ? "◉▓▒░" : "─✦─",
+                "Arquero" => esHabilidad ? "═══►" : "──►",
+                _ => esHabilidad ? "▓█▀▄" : "─/─"
+            };
+        }
+
+        return claseHeroe switch
+        {
+            "Mago" => esHabilidad ? "░▒▓◉" : "─✦─",
+            "Arquero" => esHabilidad ? "◄═══" : "◄──",
+            _ => esHabilidad ? "▄▀█▓" : "─\\─"
+        };
+    }
 }

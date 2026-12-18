@@ -1,3 +1,4 @@
+using RpgConsola.Engine;
 using RpgConsola.Interfaces;
 using RpgConsola.Items;
 
@@ -33,6 +34,7 @@ public abstract class Personaje : ICombate
     public Arma? ArmaEquipada { get; private set; }
     public Armadura? ArmaduraEquipada { get; private set; }
     public Inventario<Item> Inventario { get; } = new(capacidadMaxima: 12);
+    public ContextoRetosPersonaje RetosActivos { get; } = new();
 
     public int AtaqueTotal => AtaqueBase + (ArmaEquipada?.DanioExtra ?? 0);
 
@@ -81,6 +83,30 @@ public abstract class Personaje : ICombate
     public void EquiparArma(Arma arma)
     {
         ArmaEquipada = arma;
+    }
+
+    internal void AplicarSubidaNivelDesdeReto(int nivel, int vidaMaxima, int ataqueBase, int vida)
+    {
+        Nivel = Math.Max(1, nivel);
+        VidaMaxima = Math.Max(1, vidaMaxima);
+        AtaqueBase = Math.Max(1, ataqueBase);
+        Vida = Math.Clamp(vida, 0, VidaMaxima);
+    }
+
+    public void ReiniciarRetosPersonalizados()
+    {
+        RetosActivos.Limpiar();
+        Inventario.ObtenerPorTipoCustom = null;
+        Inventario.ValorTotalCustom = null;
+    }
+
+    public bool MejorarArmaduraEquipada(double incrementoPorcentaje)
+    {
+        if (ArmaduraEquipada is null)
+            return false;
+
+        return RetosActivos.MejorarArmadura?.Invoke(ArmaduraEquipada, incrementoPorcentaje)
+            ?? ArmaduraEquipada.Mejorar(incrementoPorcentaje);
     }
 
     public void EquiparArmadura(Armadura armadura)
@@ -136,6 +162,12 @@ public abstract class Personaje : ICombate
 
     protected virtual void SubirDeNivel()
     {
+        if (RetosActivos.SubirDeNivel is { } retoPersonalizado)
+        {
+            retoPersonalizado(this);
+            return;
+        }
+
         // =========================================================================
         // TODO (RETO 1 - Encapsulamiento y Estado):
         // Implementa la subida de nivel del héroe:

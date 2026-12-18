@@ -18,7 +18,7 @@ public class FormLanzador : Form
         _rutaDb = rutaDb;
 
         Text = "Las Crónicas de C# — Lanzador";
-        ClientSize = new Size(520, 445);
+        ClientSize = new Size(520, 495);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
@@ -56,33 +56,39 @@ public class FormLanzador : Form
         };
 
         var btnVentana = CrearBoton(
-            "🖥️  Jugar en Modo Ventana (GUI)",
+            "🖥️  Jugar en Modo Ventana (Aventura RPG)",
             Color.FromArgb(46, 118, 210),
-            new Rectangle(60, 138, 400, 50));
+            new Rectangle(60, 134, 400, 48));
         btnVentana.Click += (_, _) => AbrirModoVentana();
+
+        var btnPvp = CrearBoton(
+            "⚔️  Duelo 1v1 PvP (Local / LAN WiFi)",
+            Color.FromArgb(148, 72, 42),
+            new Rectangle(60, 192, 400, 46));
+        btnPvp.Click += (_, _) => AbrirModoPvp();
 
         var btnConsola = CrearBoton(
             "⌨️  Jugar en Modo Consola (Terminal)",
             Color.FromArgb(42, 48, 64),
-            new Rectangle(60, 200, 400, 46));
+            new Rectangle(60, 248, 400, 44));
         btnConsola.Click += (_, _) => LanzarModoConsola();
 
         var btnTests = CrearBoton(
             "🧪  Ejecutar Pruebas de Retos (dotnet test)",
             Color.FromArgb(42, 48, 64),
-            new Rectangle(60, 258, 400, 44));
+            new Rectangle(60, 302, 400, 44));
         btnTests.Click += (_, _) => LanzarPruebas();
 
         var btnGuia = CrearBoton(
             "📖  Abrir README / Guía",
             Color.FromArgb(35, 40, 54),
-            new Rectangle(60, 314, 240, 40));
+            new Rectangle(60, 358, 240, 40));
         btnGuia.Click += (_, _) => AbrirGuia();
 
         var btnSalir = CrearBoton(
             "🚪 Salir",
             Color.FromArgb(95, 42, 48),
-            new Rectangle(312, 314, 148, 40));
+            new Rectangle(312, 358, 148, 40));
         btnSalir.Click += (_, _) => Close();
 
         var lblPie = new Label
@@ -92,13 +98,13 @@ public class FormLanzador : Form
             ForeColor = Color.FromArgb(120, 128, 145),
             AutoSize = false,
             TextAlign = ContentAlignment.MiddleCenter,
-            Bounds = new Rectangle(20, 392, 480, 24)
+            Bounds = new Rectangle(20, 440, 480, 24)
         };
 
         Controls.AddRange(new Control[]
         {
             lblTitulo, lblSubtitulo, _lblEstadoGuardado,
-            btnVentana, btnConsola, btnTests, btnGuia, btnSalir, lblPie
+            btnVentana, btnPvp, btnConsola, btnTests, btnGuia, btnSalir, lblPie
         });
 
         ActualizarEstadoGuardado();
@@ -138,6 +144,22 @@ public class FormLanzador : Form
         try
         {
             Program.EjecutarModoVentana(_repositorio);
+        }
+        finally
+        {
+            ActualizarEstadoGuardado();
+            Show();
+            Activate();
+        }
+    }
+
+    private void AbrirModoPvp()
+    {
+        Hide();
+        try
+        {
+            using var config = new FormConfigurarPvp(_repositorio);
+            config.ShowDialog();
         }
         finally
         {

@@ -26,7 +26,7 @@ Para aprovecharlo de verdad (y no solo leer teoria), sigue este orden:
 
 3. ESTUDIA LA GUIA EN ORDEN (SIN SALTARTE NIVELES)
 --------------------------------------------------------------------
-Avanza dentro de la carpeta "guia/" del Nivel 00 al Nivel 11:
+Avanza dentro de la carpeta "guia/" del Nivel 00 al Nivel 12:
 
   * Nivel 00 y 01 : Sintaxis base, plan general y diagramas UML.
                     (No te saltes el Nivel 01: saber separar capas
@@ -34,9 +34,9 @@ Avanza dentro de la carpeta "guia/" del Nivel 00 al Nivel 11:
   * Niveles 02-07 : Nucleo de POO (clases, encapsulamiento, herencia,
                     polimorfismo, interfaces, composicion, genericos,
                     LINQ, eventos y patrones SOLID/Strategy/Factory).
-  * Niveles 08-11 : Capas aplicadas (graficos ASCII en consola,
-                    persistencia SQLite, Modo Ventana WinForms y
-                    testing unitario + depuracion con breakpoints).
+  * Nivel 08-12 : Capas aplicadas (graficos ASCII en consola,
+                    persistencia SQLite, Modo Ventana WinForms,
+                    testing con xUnit y Duelo 1v1 Local / LAN WiFi).
 
 Regla clave en cada nivel:
   1) Lee el archivo del nivel completo.
@@ -53,8 +53,12 @@ Regla clave en cada nivel:
     * "guia/CHEATSHEET_POO_CSHARP.md"   (sintaxis y comandos dotnet)
     * "guia/ERRORES_COMUNES_CSHARP.md"  (leer errores y stack traces)
 - Valida tu avance con pruebas automaticas desde la raiz:
-    dotnet test --filter "Categoria!=RetoTODO"   (base: 5 en verde)
+    dotnet test --filter "Categoria!=RetoTODO"   (base + PvP/LAN + taller: 12 en verde)
     dotnet test --filter "Categoria=RetoTODO"    (tus 6 retos: meta 7/7)
+- Tambien puedes practicar EN VIVO dentro del propio juego usando el
+  boton "Retos en Vivo" (Ventana) o la opcion 6 (Consola): compila en
+  memoria con Roslyn y se guarda en SQLite SOLO para tu personaje
+  actual (sin alterar otros personajes ni los archivos .cs base).
 - Cuando un reto falle o no haga lo esperado, pon un breakpoint (F5)
   en lugar de adivinar.
 - Revisa "ejercicio-final/SOLUCION_REFERENCIA.md" SOLO despues de

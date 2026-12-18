@@ -18,6 +18,9 @@ public class Pocion : Item, IUsable
 
     public string Usar(Personaje usuario)
     {
+        if (usuario.RetosActivos.PocionUsar is { } retoPersonalizado)
+            return retoPersonalizado(this, usuario);
+
         // =========================================================================
         // TODO (RETO 3 - Interfaces y Composición):
         // 1. Llama a usuario.Curar(PuntosCuracion) y guarda cuántos HP reales recuperó.

@@ -12,14 +12,28 @@ public static class Program
     public static void Main(string[] args)
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
-        string? rutaDb = ObtenerRutaDbDesdeArgs(args);
+        string? rutaDbExplicita = ObtenerValorArg(args, "--db");
+        string? rutaDb = rutaDbExplicita ?? ObtenerRutaDbPorDefecto();
+        long? partidaDirectaId = long.TryParse(ObtenerValorArg(args, "--partida"), out long pid) ? pid : null;
         var animador = new AnimadorConsola();
         var repositorio = new RepositorioPartidas(rutaDb);
 
         MostrarBanner();
-        animador.MostrarIntroAnimada();
+        PartidaCargada? sesion;
+        if (partidaDirectaId is long idDirecto)
+        {
+            sesion = repositorio.CargarPartida(idDirecto);
+            if (sesion is not null)
+                Console.WriteLine($"\n🔄 ¡Juego reiniciado en vivo! Continuando con {sesion.Heroe.Nombre} en Sala {sesion.SalaActual}.");
+            else
+                sesion = MenuInicio(repositorio, animador);
+        }
+        else
+        {
+            animador.MostrarIntroAnimada();
+            sesion = MenuInicio(repositorio, animador);
+        }
 
-        PartidaCargada? sesion = MenuInicio(repositorio);
         if (sesion is null)
         {
             Console.WriteLine("\n👋 ¡Hasta la próxima!");
@@ -67,7 +81,8 @@ public static class Program
             Console.WriteLine($"5) 🎞️  Animaciones gráficas: {(animador.Habilitado ? "ACTIVADAS" : "DESACTIVADAS")}");
             if (animador.Habilitado && animador.TieneUltimaAnimacion)
                 Console.WriteLine("R) 🔁 Repetir última animación");
-            Console.WriteLine("6) 💾 Guardar y salir");
+            Console.WriteLine("6) 🧩 Taller de Retos en Vivo (editar, probar y reiniciar)");
+            Console.WriteLine("7) 💾 Guardar y salir");
             Console.Write("Selecciona una opción: ");
 
             string? opcion = LeerLinea();
@@ -123,6 +138,12 @@ public static class Program
                     break;
 
                 case "6":
+                    string? raiz = ServicioRetosEnVivo.EncontrarRaizSolucion();
+                    TallerRetosConsola.Ejecutar(repositorio, partidaId, heroe, raiz, LeerLinea);
+                    repositorio.GuardarPartida(partidaId, heroe, salaActual, enemigosDerrotados);
+                    break;
+
+                case "7":
                     repositorio.GuardarPartida(partidaId, heroe, salaActual, enemigosDerrotados);
                     jugando = false;
                     Console.WriteLine("\n💾 Partida guardada en SQLite.");
@@ -130,7 +151,7 @@ public static class Program
                     break;
 
                 default:
-                    Console.WriteLine("Opción no reconocida. Intenta del 1 al 6.");
+                    Console.WriteLine("Opción no reconocida. Intenta del 1 al 7.");
                     break;
             }
         }
@@ -142,7 +163,7 @@ public static class Program
         }
     }
 
-    private static PartidaCargada? MenuInicio(RepositorioPartidas repositorio)
+    private static PartidaCargada? MenuInicio(RepositorioPartidas repositorio, AnimadorConsola animador)
     {
         while (true)
         {
@@ -156,8 +177,9 @@ public static class Program
             Console.WriteLine("\n📜 MENÚ DE INICIO");
             Console.WriteLine("1) ▶️  Continuar partida guardada");
             Console.WriteLine("2) 🆕 Nueva partida");
-            Console.WriteLine("3) 🗑️  Eliminar una partida guardada");
-            Console.WriteLine("4) 🚪 Salir");
+            Console.WriteLine("3) ⚔️  Duelo 1v1 PvP (Local o LAN WiFi)");
+            Console.WriteLine("4) 🗑️  Eliminar una partida guardada");
+            Console.WriteLine("5) 🚪 Salir");
             Console.Write("Elige una opción: ");
 
             string? opcion = LeerLinea();
@@ -176,14 +198,18 @@ public static class Program
                     return CrearYGuardarNuevaPartida(repositorio);
 
                 case "3":
-                    EliminarPartidaGuardada(repositorio, partidas);
+                    ArenaPvpConsola.EjecutarMenuPvp(repositorio, animador, LeerLinea);
                     break;
 
                 case "4":
+                    EliminarPartidaGuardada(repositorio, partidas);
+                    break;
+
+                case "5":
                     return null;
 
                 default:
-                    Console.WriteLine("Opción inválida. Elige entre 1 y 4.");
+                    Console.WriteLine("Opción inválida. Elige entre 1 y 5.");
                     break;
             }
         }
@@ -251,13 +277,21 @@ public static class Program
         }
     }
 
-    private static string? ObtenerRutaDbDesdeArgs(string[] args)
+    private static string? ObtenerValorArg(string[] args, string bandera)
     {
         for (int i = 0; i < args.Length - 1; i++)
         {
-            if (args[i] == "--db" && !string.IsNullOrWhiteSpace(args[i + 1]))
+            if (string.Equals(args[i], bandera, StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(args[i + 1]))
+            {
                 return args[i + 1];
+            }
         }
+        return null;
+    }
+
+    private static string? ObtenerRutaDbPorDefecto()
+    {
 
         string? actual = AppContext.BaseDirectory;
         while (!string.IsNullOrEmpty(actual))
@@ -540,7 +574,7 @@ public static class Program
             return;
         }
 
-        if (heroe.ArmaduraEquipada.Mejorar(0.05))
+        if (heroe.MejorarArmaduraEquipada(0.05))
         {
             Console.WriteLine($"🔨 ¡Forja exitosa! {heroe.ArmaduraEquipada}");
         }

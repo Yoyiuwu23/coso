@@ -73,9 +73,9 @@ EnemigoDerrotado?.Invoke(heroe, enemigo);
 | `dotnet build` | Compila toda la solución (`GuiaPooRpg.sln`) |
 | `dotnet run --project ejercicio-final-ventana` | Abre el Lanzador gráfico (Ventana / Consola / Tests) |
 | `dotnet run --project ejercicio-final` | Ejecuta el juego RPG directamente en consola |
-| `dotnet test --filter "Categoria!=RetoTODO"` | Ejecuta las pruebas base del motor y SQLite |
+| `dotnet test --filter "Categoria!=RetoTODO"` | Ejecuta las pruebas base del motor, SQLite y red LAN |
 | `dotnet test --filter "Categoria=RetoTODO"` | Valida cuáles de los 6 retos `TODO` ya resolviste |
 
 ---
 
-⬅️ [Nivel 11 — Testing y Depuración](11-testing-y-depuracion.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)
+⬅️ [Nivel 12 — Multijugador Local y LAN](12-multijugador-local-y-lan.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)

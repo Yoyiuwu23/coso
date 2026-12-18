@@ -184,7 +184,7 @@ public class FormTienda : Form
             return;
         }
 
-        if (_heroe.ArmaduraEquipada.Mejorar(0.05))
+        if (_heroe.MejorarArmaduraEquipada(0.05))
         {
             HuboCambios = true;
             RefrescarVista();

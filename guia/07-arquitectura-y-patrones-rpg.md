@@ -114,16 +114,18 @@ Cada carpeta tiene un propósito claro:
 - `Interfaces/` — Contratos (`ICombate`, `IUsable`)
 - `Models/` — Entidades del dominio (`Personaje`, `Guerrero`, `Mago`, `Arquero`, `Enemigo`, `Inventario`)
 - `Items/` — Objetos y equipamiento (`Item`, `Arma`, `Armadura`, `Pocion`)
-- `Engine/` — Orquestación del juego (`MotorCombate`, `FabricaEnemigos`)
+- `Engine/` — Orquestación del juego (`MotorCombate`, `MotorPvp`, `FabricaEnemigos`, `CompiladorRetosRoslyn`)
+- `Multiplayer/` — DTO `HeroeSnapshot` y transporte LAN TCP/UDP (`Nivel 12`)
 - `Data/` — Persistencia SQLite (`RepositorioPartidas`, Nivel 9)
-- `UI/` — Gráficos monocromos y animaciones (`AnimadorConsola`, Nivel 8)
+- `UI/` — Gráficos monocromos, duelos 1v1 y taller (`AnimadorConsola`, `ArenaPvpConsola`, `TallerRetosConsola`)
 - `Program.cs` (y `ejercicio-final-ventana/`) — Interfaz de usuario (Consola o WinForms, Nivel 10)
+- `tests/` — Pruebas automáticas con `xUnit` (`Nivel 11`)
 
 ---
 
 ## 🏆 ¡A Seguir con las Capas Finales o el Proyecto!
 
-Ya dominas los pilares de la POO en C# — desde tu primera clase hasta genéricos, eventos, SOLID y patrones de diseño. Puedes continuar con los niveles finales (gráficos en consola, SQLite y modo ventana) o empezar directo los retos en **"Las Crónicas de C#"**:
+Ya dominas los pilares de la POO en C# — desde tu primera clase hasta genéricos, eventos, SOLID y patrones de diseño. Puedes continuar con las capas aplicadas (gráficos en consola, SQLite, modo ventana, testing con `xUnit` y duelos 1v1 LAN) o empezar directo los retos en **"Las Crónicas de C#"**:
 
 ➡️ **[Ir al Ejercicio Final: INSTRUCCIONES.md](../ejercicio-final/INSTRUCCIONES.md)**
 
