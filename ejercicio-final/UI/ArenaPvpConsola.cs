@@ -433,8 +433,8 @@ public static class ArenaPvpConsola
     {
         CombatienteEstadoLan j1 = estado.Jugador1;
         CombatienteEstadoLan j2 = estado.Jugador2;
-        string m1 = j1.ManaMaximo > 0 ? $" | Maná: {j1.Mana}/{j1.ManaMaximo}" : string.Empty;
-        string m2 = j2.ManaMaximo > 0 ? $" | Maná: {j2.Mana}/{j2.ManaMaximo}" : string.Empty;
+        string m1 = j1.ManaMaximo > 0 ? $" | Maná: {j1.Mana}/{j1.ManaMaximo}" : j1.EnergiaMaxima > 0 ? $" | Energía: {j1.Energia}/{j1.EnergiaMaxima}" : string.Empty;
+        string m2 = j2.ManaMaximo > 0 ? $" | Maná: {j2.Mana}/{j2.ManaMaximo}" : j2.EnergiaMaxima > 0 ? $" | Energía: {j2.Energia}/{j2.EnergiaMaxima}" : string.Empty;
 
         Console.WriteLine($"\n--- Turno {estado.Turno} | Turno de: {(estado.IndiceJugadorActivo == 1 ? j1.Nombre : j2.Nombre)} ---");
         Console.WriteLine($"J1{(miIndice == 1 ? " (Tú)" : "")}: {j1.Nombre} ({j1.ClaseHeroe} Nv.{j1.Nivel}) [HP: {j1.Vida}/{j1.VidaMaxima}{m1} | ATK: {j1.AtaqueTotal} | {j1.ResumenArmadura} | 🧪 {j1.PocionesRestantes}]");

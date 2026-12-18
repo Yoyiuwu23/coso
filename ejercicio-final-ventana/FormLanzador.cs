@@ -11,6 +11,7 @@ public class FormLanzador : Form
     private readonly RepositorioPartidas _repositorio;
     private readonly string _rutaDb;
     private readonly Label _lblEstadoGuardado;
+    private readonly Button _btnConfigAudio;
 
     public FormLanzador(RepositorioPartidas repositorio, string rutaDb)
     {
@@ -91,6 +92,13 @@ public class FormLanzador : Form
             new Rectangle(312, 358, 148, 40));
         btnSalir.Click += (_, _) => Close();
 
+        _btnConfigAudio = CrearBoton(
+            string.Empty,
+            Color.FromArgb(35, 40, 54),
+            new Rectangle(60, 406, 400, 34));
+        _btnConfigAudio.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+        _btnConfigAudio.Click += (_, _) => AbrirConfiguracionAudio();
+
         var lblPie = new Label
         {
             Text = $"Base compartida SQLite: {Path.GetFileName(_rutaDb)}",
@@ -98,13 +106,14 @@ public class FormLanzador : Form
             ForeColor = Color.FromArgb(120, 128, 145),
             AutoSize = false,
             TextAlign = ContentAlignment.MiddleCenter,
-            Bounds = new Rectangle(20, 440, 480, 24)
+            Bounds = new Rectangle(20, 448, 480, 24)
         };
 
         Controls.AddRange(new Control[]
         {
             lblTitulo, lblSubtitulo, _lblEstadoGuardado,
-            btnVentana, btnPvp, btnConsola, btnTests, btnGuia, btnSalir, lblPie
+            btnVentana, btnPvp, btnConsola, btnTests, btnGuia, btnSalir,
+            _btnConfigAudio, lblPie
         });
 
         ActualizarEstadoGuardado();
@@ -129,6 +138,8 @@ public class FormLanzador : Form
 
     private void ActualizarEstadoGuardado()
     {
+        ActualizarTextoBotonAudio();
+
         int total = _repositorio.ListarPartidas().Count;
         _lblEstadoGuardado.Text = total switch
         {
@@ -186,6 +197,10 @@ public class FormLanzador : Form
         string dotnetCmd = ObtenerRutaDotnet();
         string comando = $"chcp 65001 >nul && {dotnetCmd} run --project \"{csprojConsola}\" -- --db \"{_rutaDb}\"";
 
+        // Silencia el lanzador al abrir consola para evitar dos pistas 8-bit superpuestas
+        Program.Musica.Detener();
+        ActualizarTextoBotonAudio();
+
         try
         {
             Process.Start(new ProcessStartInfo
@@ -232,20 +247,36 @@ public class FormLanzador : Form
         return File.Exists(rutaPorDefecto) ? $"\"{rutaPorDefecto}\"" : "dotnet";
     }
 
+    private void AbrirConfiguracionAudio()
+    {
+        using var conf = new FormConfiguracionAudio(Program.Musica);
+        conf.ShowDialog(this);
+        ActualizarTextoBotonAudio();
+    }
+
+    private void ActualizarTextoBotonAudio()
+    {
+        _btnConfigAudio.Text = Program.Musica.EstaReproduciendo
+            ? $"⚙️  Configuración de Audio — 🔊 Vol. {Program.Musica.NivelVolumen}/10"
+            : $"⚙️  Configuración de Audio — 🔇 Silenciada";
+    }
+
     private void AbrirGuia()
     {
         string? raiz = Program.ObtenerRaizSolucion();
         if (raiz is null)
             return;
 
-        string readme = Path.Combine(raiz, "README.md");
-        if (!File.Exists(readme))
-            return;
-
-        Process.Start(new ProcessStartInfo
+        Hide();
+        try
         {
-            FileName = readme,
-            UseShellExecute = true
-        });
+            using var visor = new FormVisorGuia(raiz, "README.md");
+            visor.ShowDialog();
+        }
+        finally
+        {
+            Show();
+            Activate();
+        }
     }
 }

@@ -1,3 +1,4 @@
+using RpgConsola.Audio;
 using RpgConsola.Data;
 using RpgConsola.Engine;
 
@@ -5,32 +6,42 @@ namespace RpgVentana;
 
 internal static class Program
 {
+    internal static ReproductorMusica8Bits Musica { get; } = new();
+
     [STAThread]
     private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
+        Musica.IniciarBucle();
 
-        string rutaDb = ObtenerValorArg(args, "--db") ?? ObtenerRutaDbCompartida();
-        var repositorio = new RepositorioPartidas(rutaDb);
-
-        if (long.TryParse(ObtenerValorArg(args, "--partida"), out long partidaId))
+        try
         {
-            PartidaCargada? cargada = repositorio.CargarPartida(partidaId);
-            if (cargada is not null)
+            string rutaDb = ObtenerValorArg(args, "--db") ?? ObtenerRutaDbCompartida();
+            var repositorio = new RepositorioPartidas(rutaDb);
+
+            if (long.TryParse(ObtenerValorArg(args, "--partida"), out long partidaId))
             {
-                using var juegoDirecto = new FormJuego(repositorio, cargada);
-                juegoDirecto.ShowDialog();
+                PartidaCargada? cargada = repositorio.CargarPartida(partidaId);
+                if (cargada is not null)
+                {
+                    using var juegoDirecto = new FormJuego(repositorio, cargada);
+                    juegoDirecto.ShowDialog();
+                    return;
+                }
+            }
+
+            if (args.Contains("--ventana", StringComparer.OrdinalIgnoreCase))
+            {
+                EjecutarModoVentana(repositorio);
                 return;
             }
-        }
 
-        if (args.Contains("--ventana", StringComparer.OrdinalIgnoreCase))
+            Application.Run(new FormLanzador(repositorio, rutaDb));
+        }
+        finally
         {
-            EjecutarModoVentana(repositorio);
-            return;
+            Musica.Dispose();
         }
-
-        Application.Run(new FormLanzador(repositorio, rutaDb));
     }
 
     internal static void EjecutarModoVentana(RepositorioPartidas repositorio)

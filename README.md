@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `3.2.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `3.5.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos y modo ventana**.
 
@@ -22,7 +22,7 @@ Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánic
 | **Sockets TCP/UDP**  | ![TCP/UDP](https://img.shields.io/badge/Sockets-TCP%20%2F%20UDP%20LAN-2E8B57?style=for-the-badge&logo=dotnet&logoColor=white)   | Descubrimiento UDP en WiFi y duelos 1v1 LAN por JSON sobre TCP                        |
 | **Roslyn**           | ![Roslyn](https://img.shields.io/badge/Roslyn-C%23%20Compiler-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)           | Compilación dinámica en memoria de los retos guardados por personaje                |
 | **xUnit**            | ![xUnit](https://img.shields.io/badge/xUnit-Testing-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)                       | Pruebas unitarias automatizadas para el motor, red LAN, Roslyn y los 6 retos `TODO` |
-| **Markdown**         | ![Markdown](https://img.shields.io/badge/Markdown-GFM-000000?style=for-the-badge&logo=markdown&logoColor=white)                   | Documentación progresiva, tooltips rápidos y retos                                  |
+| **Markdown / Markdig** | ![Markdown](https://img.shields.io/badge/Markdown-GFM%20%2B%20Markdig-000000?style=for-the-badge&logo=markdown&logoColor=white) | Documentación progresiva y visor gráfico integrado en el Lanzador |
 | **Mermaid**          | ![Mermaid](https://img.shields.io/badge/Mermaid-Diagramas-FF3670?style=for-the-badge&logo=mermaid&logoColor=white)                | Diagramas de flujo, UML de clases y secuencia en el Nivel 1                           |
 | **PowerShell / CLI** | ![PowerShell](https://img.shields.io/badge/PowerShell-CLI-5391FE?style=for-the-badge&logo=powershell&logoColor=white)             | Interfaz de línea de comandos para jugar y compilar el RPG                           |
 
@@ -30,7 +30,7 @@ Cada módulo introduce conceptos nuevos de POO aplicados directamente a mecánic
 
 ## 🗺️ Mapa de Aprendizaje
 
-Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
+Avanza en orden del nivel 0 al 13 y finaliza completando el juego:
 
 |  Nivel  | Módulo                                                                                                                                                                             | Conceptos de POO y C#                                                                                                                                                                                                                                                                                                                                                               | Temática RPG                                                            |
 | :------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
@@ -48,10 +48,11 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
 |  🪟 10  | [10 - Modo Ventana y Lanzador](guia/10-modo-ventana-y-lanzador.md "Cómo construir un lanzador gráfico y modo ventana WinForms reutilizando el dominio y SQLite")                      | `Form`, `[STAThread]`, `ClientSize`, `ShowDialog`, `Timer` (`Tick`), `WinExe`                                                                                                                                                                                                                                                                                         | Lanzador sin consola, `ActualizarVista` y errores típicos en WinForms |
 |  🧪 11  | [11 - Testing y Depuración](guia/11-testing-y-depuracion.md "Pruebas unitarias con xUnit (Arrange-Act-Assert, Fact/Theory) y depuración paso a paso con breakpoints")                 | `xUnit`, patrón **AAA**, `[Fact]`, `[Theory]`, `Trait`, breakpoints (`F10`/`F11`)                                                                                                                                                                                                                                                                                | Pruebas automáticas del combate, SQLite y retos `TODO`                |
 |  🌐 12  | [12 - Multijugador Local y LAN](guia/12-multijugador-local-y-lan.md "Duelos 1v1 con héroes guardados en el mismo PC o por WiFi usando Sockets TCP/UDP, JSON y async/await")            | `TcpListener`, `TcpClient`, `UdpClient`, `async`/`await`, `HeroeSnapshot`, Host autoritativo                                                                                                                                                                                                                                                                            | Duelo 1v1 Local y por LAN WiFi entre amigos                              |
+|  🎵 13  | [13 - Música 8-Bits y Síntesis WAV](guia/13-audio-8bits-y-sintesis-wav.md "Generación matemática de ondas cuadradas y triangulares en formato WAV PCM sin copyright") | Onda cuadrada, onda triangular, cabecera WAV `RIFF` (`44 bytes`), `GCHandle`, audio en memoria | Música chiptune de fondo libre de derechos |
 |  🧯 Ref  | [Errores Comunes y Stack Traces](guia/ERRORES_COMUNES_CSHARP.md "Cómo leer stack traces, errores CSxxxx más frecuentes, excepciones comunes y uso correcto de try/catch")             | Compilación (`CSxxxx`) vs ejecución, *stack trace*, `try/catch` vs validación                                                                                                                                                                                                                                                                                              | Diagnóstico rápido cuando falla el código                             |
 | 🎮 Extra | [Puente a Unity y Godot (C#)](guia/PUENTE_UNITY_GODOT.md "Cómo trasladar el dominio C#, eventos y bucle del RPG a MonoBehaviour en Unity o Node en Godot")                             | `MonoBehaviour`, `Update`, `Node`, `_Process`, `ScriptableObject`/`Resource`                                                                                                                                                                                                                                                                                            | Llevar la arquitectura del RPG a motores 2D/3D                           |
 |  ⚡ Ref  | [Cheat Sheet POO y C#](guia/CHEATSHEET_POO_CSHARP.md "Resumen de 1 página con palabras clave, operadores y comandos dotnet")                                                           | Resumen de palabras clave, acceso, operadores nulos, LINQ y CLI                                                                                                                                                                                                                                                                                                                     | Consulta rápida mientras resuelves los retos                            |
-|  🧩 Sol  | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 00–12")                       | Soluciones para los retos `TODO` y los mini-retos de cada nivel                                                                                                                                                                                                                                                                                                                   | Autoevaluación de teoría y práctica                                   |
+|  🧩 Sol  | [Soluciones de Referencia](ejercicio-final/SOLUCION_REFERENCIA.md "Respuestas modelo para los 6 retos del proyecto final y los mini-retos de los niveles 00–13")                       | Soluciones para los retos `TODO` y los mini-retos de cada nivel                                                                                                                                                                                                                                                                                                                   | Autoevaluación de teoría y práctica                                   |
 | 🏆 Final | [Ejercicio Final: Las Crónicas de C#](ejercicio-final/INSTRUCCIONES.md "Guía de los 6 retos TODO para completar el juego RPG por consola y ventana")                                  | Integración total de los módulos + pruebas con `xUnit`                                                                                                                                                                                                                                                                                                                          | RPG completo en consola y ventana para completar                         |
 
 ---
@@ -60,7 +61,7 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v3.2.0)
+├── README.md                                  # Índice general y guía de inicio (v3.5.0)
 ├── LEEME.txt                                  # Pasos resumidos en texto plano para garantizar el aprendizaje
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
@@ -83,6 +84,7 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
 │   ├── 10-modo-ventana-y-lanzador.md          # Nivel 10: Modo ventana WinForms, diseño seguro, Timer y lanzador gráfico
 │   ├── 11-testing-y-depuracion.md             # Nivel 11: Testing unitario con xUnit (AAA, Fact/Theory) y debugging
 │   ├── 12-multijugador-local-y-lan.md         # Nivel 12: Duelos 1v1 Local y LAN WiFi (TCP/UDP, JSON, async/await)
+│   ├── 13-audio-8bits-y-sintesis-wav.md       # Nivel 13: Música 8-bit procedural y formato WAV en memoria
 │   ├── POR_QUE_CSHARP.md                      # Comparativa estadística: ventajas, desventajas y por qué C# en juegos
 │   ├── ERRORES_COMUNES_CSHARP.md              # Guía rápida: stack traces, errores CSxxxx y uso correcto de try/catch
 │   ├── PUENTE_UNITY_GODOT.md                  # Puente práctico: cómo llevar el dominio del RPG a Unity o Godot C#
@@ -90,6 +92,7 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
 ├── tests/
 │   └── RpgConsola.Tests/                      # Pruebas unitarias con xUnit (motor base + retos TODO)
 │       ├── RpgConsola.Tests.csproj
+│       ├── Audio8BitsTests.cs
 │       ├── MotorYPersistenciaTests.cs
 │       ├── PvpYRedTests.cs
 │       ├── RetosEnVivoTests.cs
@@ -101,12 +104,14 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
 │   ├── FormInicioPartida.cs                   # Continuar/eliminar partida SQLite o crear héroe
 │   ├── FormConfigurarPvp.cs                   # Configurador 1v1 (Local, Host LAN o Cliente LAN con escaneo WiFi)
 │   ├── FormDueloPvp.cs                        # Arena visual 1v1 PvP (barras HP/Maná, animaciones y red)
-│   ├── FormJuego.cs                           # Ventana principal con visor pixel art, combate, inventario y Retos en Vivo
+│   ├── FormJuego.cs                           # Ventana principal con visor pixel art, HP/Energía/Maná/EXP, combate e inventario
 │   ├── FormTallerRetos.cs                     # Taller en vivo por personaje (compilación Roslyn en memoria + SQLite)
+│   ├── FormVisorGuia.cs                       # Visor Markdown HTML oscuro integrado (README, guías, tooltips y navegación)
+│   ├── FormConfiguracionAudio.cs              # Ventana de configuración de audio 8-bit con desplegable (1 a 10)
 │   └── FormTienda.cs                          # Tienda gráfica, forja de armaduras y venta (60%)
 └── ejercicio-final/
     ├── INSTRUCCIONES.md                       # Retos paso a paso del ejercicio final
-    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 00–12)
+    ├── SOLUCION_REFERENCIA.md                 # Soluciones de retos TODO y mini-retos (niveles 00–13)
     ├── RpgConsola.csproj                      # Proyecto de consola .NET 8
     ├── Program.cs                             # Punto de entrada y menú principal
     ├── Interfaces/
@@ -119,7 +124,7 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
     │   └── Pocion.cs                          # Pociones curativas (incluye reto TODO)
     ├── Models/
     │   ├── Personaje.cs                       # Clase base abstracta de personajes
-    │   ├── Guerrero.cs                        # Héroe especialista en fuerza y escudo
+    │   ├── Guerrero.cs                        # Héroe especialista en fuerza, armadura y barra de Energía
     │   ├── Mago.cs                            # Héroe especialista en hechizos (reto TODO)
     │   ├── Arquero.cs                         # Héroe especialista en críticos (reto TODO)
     │   ├── Enemigo.cs                         # Enemigos con IA y recompensas
@@ -137,6 +142,9 @@ Avanza en orden del nivel 0 al 12 y finaliza completando el juego:
     │   └── RedLanPvp.cs                       # Descubrimiento WiFi UDP y transporte TCP JSON
     ├── Data/
     │   └── RepositorioPartidas.cs             # Persistencia SQLite (partidas, inventario y retos por personaje)
+    ├── Audio/
+    │   ├── Sintetizador8Bits.cs               # Síntesis procedural de tema chiptune WAV 16-bit libre de derechos
+    │   └── ReproductorMusica8Bits.cs          # Reproducción en bucle en memoria con silenciado seguro
     └── UI/
         ├── AnimadorConsola.cs                 # Componente gráfico monocromo y animaciones (PvE y PvP)
         ├── ArenaPvpConsola.cs                 # Menú y duelos 1v1 Local / LAN por consola

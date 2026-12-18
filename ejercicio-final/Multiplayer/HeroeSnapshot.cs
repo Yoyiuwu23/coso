@@ -23,7 +23,8 @@ public sealed record HeroeSnapshot(
     int ArmaduraNatural,
     ArmaSnapshot? Arma,
     ArmaduraSnapshot? Armadura,
-    IReadOnlyList<PocionSnapshot> Pociones)
+    IReadOnlyList<PocionSnapshot> Pociones,
+    int EnergiaMaxima = 0)
 {
     public static HeroeSnapshot DesdePersonaje(Personaje heroe)
     {
@@ -50,6 +51,7 @@ public sealed record HeroeSnapshot(
 
         int manaMax = heroe is Mago mago ? mago.ManaMaximo : 0;
         int armNatural = heroe is Guerrero guerrero ? guerrero.Armadura : 0;
+        int energiaMax = heroe is Guerrero guerreroEner ? guerreroEner.EnergiaMaxima : 0;
 
         return new HeroeSnapshot(
             heroe.Nombre,
@@ -61,7 +63,8 @@ public sealed record HeroeSnapshot(
             armNatural,
             arma,
             armadura,
-            pociones);
+            pociones,
+            energiaMax);
     }
 
     /// <summary>
@@ -80,9 +83,15 @@ public sealed record HeroeSnapshot(
         clon.RestaurarProgreso(Nivel, experiencia: 0, vidaMaxSegura, vidaMaxSegura, AtaqueBase, oro: 0);
 
         if (clon is Guerrero guerrero)
+        {
             guerrero.RestaurarArmaduraNatural(ArmaduraNatural);
+            int eMax = EnergiaMaxima > 0 ? EnergiaMaxima : 50;
+            guerrero.RestaurarEnergia(eMax, eMax);
+        }
         else if (clon is Mago mago)
+        {
             mago.RestaurarMana(Math.Max(1, ManaMaximo), Math.Max(1, ManaMaximo));
+        }
 
         if (Arma is not null)
             clon.EquiparArma(new Arma(Arma.Nombre, Arma.DanioExtra, Arma.Rareza, Arma.Precio));

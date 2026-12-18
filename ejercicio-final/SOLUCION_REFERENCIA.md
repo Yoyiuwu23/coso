@@ -155,7 +155,7 @@ public bool Mejorar(double incrementoPorcentaje)
 
 ---
 
-## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`12`)
+## 🧩 Parte 2: Soluciones de los Mini-Retos de la Guía (`00`–`13`)
 
 ### Nivel 0 — Mini-Reto (Lectura segura con `TryParse` + `switch expression`)
 
@@ -432,6 +432,22 @@ public void Heroe_EquiparArma_AumentaAtaqueTotalSinAcumularArmas()
 ```csharp
 int porcentajeVidaRestante = (int)Math.Round(ganador.Vida * 100.0 / Math.Max(1, ganador.VidaMaxima));
 string resumen = $"🏁 Duelo finalizado tras {turno} turno(s). A {ganador.Nombre} le quedó {porcentajeVidaRestante}% HP.";
+```
+
+### Nivel 13 — Mini-Reto (`GenerarFanfarriaVictoriaWav`)
+
+```csharp
+public static byte[] GenerarFanfarriaVictoriaWav(double volumen = 0.16)
+{
+    NotaMusical[] fanfarria =
+    {
+        new(523.25, 0.12), // C5
+        new(659.25, 0.12), // E5
+        new(783.99, 0.12), // G5
+        new(1046.50, 0.36) // C6
+    };
+    return SintetizadorNotasAWav(fanfarria, bajos: null, volumen);
+}
 ```
 
 ---

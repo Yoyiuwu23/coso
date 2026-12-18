@@ -78,4 +78,4 @@ EnemigoDerrotado?.Invoke(heroe, enemigo);
 
 ---
 
-⬅️ [Nivel 12 — Multijugador Local y LAN](12-multijugador-local-y-lan.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)
+⬅️ [Nivel 13 — Música 8-Bits y Síntesis WAV](13-audio-8bits-y-sintesis-wav.md) | ➡️ [Soluciones de Referencia](../ejercicio-final/SOLUCION_REFERENCIA.md) | 🏆 [Ejercicio Final](../ejercicio-final/INSTRUCCIONES.md)

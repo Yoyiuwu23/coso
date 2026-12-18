@@ -194,4 +194,15 @@ public abstract class Personaje : ICombate
 
         return $"{Nombre} ({ClaseHeroe} Nv.{Nivel}) | HP: {Vida}/{VidaMaxima} | ATK: {AtaqueTotal} ({armaTexto}) | DEF: {armaduraTexto} | XP: {Experiencia}/{ExperienciaParaSiguienteNivel} | Oro: {Oro}";
     }
+
+    public string ObtenerBarraExperiencia(int ancho = 20)
+    {
+        int longitud = Math.Max(4, ancho);
+        int maximo = Math.Max(1, ExperienciaParaSiguienteNivel);
+        int xpAcotada = Math.Clamp(Experiencia, 0, maximo);
+        int llenos = (int)Math.Round(xpAcotada * (double)longitud / maximo);
+        int porcentaje = (int)Math.Round(xpAcotada * 100.0 / maximo);
+        string barra = new string('█', llenos) + new string('░', longitud - llenos);
+        return $"[{barra}] {Experiencia}/{ExperienciaParaSiguienteNivel} XP ({porcentaje}%)";
+    }
 }

@@ -24,13 +24,16 @@ public class FormJuego : Form
     private readonly Label _lblStats;
     private readonly ProgressBar _pbVidaHeroe;
     private readonly ProgressBar _pbManaHeroe;
+    private readonly ProgressBar _pbExpHeroe;
     private readonly Label _lblMana;
+    private readonly Label _lblExpDetalle;
     private readonly Label _lblEnemigoInfo;
     private readonly ProgressBar _pbVidaEnemigo;
 
     // Visor pixel art monocromo + animación por Timer
     private readonly Label _lblVisorArena;
     private readonly CheckBox _chkAnimaciones;
+    private readonly Button _btnConfigAudio;
     private readonly System.Windows.Forms.Timer _timerAnimacion;
     private List<string[]>? _framesPendientes;
     private List<string[]>? _ultimosFrames;
@@ -91,18 +94,28 @@ public class FormJuego : Form
             Bounds = new Rectangle(16, 40, 600, 22)
         };
 
-        var lblHpTexto = new Label { Text = "HP:", Bounds = new Rectangle(16, 68, 34, 20) };
-        _pbVidaHeroe = new ProgressBar { Bounds = new Rectangle(52, 68, 220, 20) };
+        var lblHpTexto = new Label { Text = "HP:", Bounds = new Rectangle(16, 66, 36, 18) };
+        _pbVidaHeroe = new ProgressBar { Bounds = new Rectangle(54, 66, 230, 18) };
 
-        _lblMana = new Label { Text = "Maná:", Bounds = new Rectangle(286, 68, 46, 20) };
-        _pbManaHeroe = new ProgressBar { Bounds = new Rectangle(334, 68, 170, 20) };
+        _lblMana = new Label { Text = "Maná:", Bounds = new Rectangle(310, 66, 48, 18) };
+        _pbManaHeroe = new ProgressBar { Bounds = new Rectangle(362, 66, 254, 18) };
+
+        var lblExpTexto = new Label { Text = "EXP:", ForeColor = Color.FromArgb(145, 215, 255), Bounds = new Rectangle(16, 88, 36, 18) };
+        _pbExpHeroe = new ProgressBar { Bounds = new Rectangle(54, 88, 430, 18) };
+        _lblExpDetalle = new Label
+        {
+            ForeColor = Color.FromArgb(145, 215, 255),
+            Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleRight,
+            Bounds = new Rectangle(490, 88, 126, 18)
+        };
 
         _lblEnemigoInfo = new Label
         {
             ForeColor = Color.FromArgb(255, 155, 145),
-            Bounds = new Rectangle(16, 94, 340, 20)
+            Bounds = new Rectangle(16, 112, 340, 18)
         };
-        _pbVidaEnemigo = new ProgressBar { Bounds = new Rectangle(360, 94, 250, 18) };
+        _pbVidaEnemigo = new ProgressBar { Bounds = new Rectangle(360, 112, 256, 18) };
 
         // Visor gráfico monocromo
         _lblVisorArena = new Label
@@ -112,7 +125,7 @@ public class FormJuego : Form
             BorderStyle = BorderStyle.FixedSingle,
             Font = new Font("Consolas", 11f),
             TextAlign = ContentAlignment.MiddleCenter,
-            Bounds = new Rectangle(16, 120, 600, 185)
+            Bounds = new Rectangle(16, 136, 600, 170)
         };
 
         // Botonera de exploración y combate
@@ -146,17 +159,27 @@ public class FormJuego : Form
 
         _chkAnimaciones = new CheckBox
         {
-            Text = "🎞️ Animaciones gráficas",
+            Text = "🎞️ Animaciones",
             Checked = true,
             ForeColor = Color.FromArgb(200, 210, 228),
-            Bounds = new Rectangle(16, 398, 200, 24)
+            Bounds = new Rectangle(16, 398, 134, 24)
         };
 
-        _btnRetosEnVivo = CrearBoton("🧩 Retos en Vivo", Color.FromArgb(118, 72, 165), new Rectangle(222, 396, 178, 28));
+        _btnConfigAudio = CrearBoton(string.Empty, Color.FromArgb(42, 48, 64), new Rectangle(154, 396, 132, 28));
+        _btnConfigAudio.Font = new Font("Segoe UI", 8.8f, FontStyle.Bold);
+        _btnConfigAudio.Click += (_, _) =>
+        {
+            using var conf = new FormConfiguracionAudio(Program.Musica);
+            conf.ShowDialog(this);
+            ActualizarTextoBotonAudio();
+        };
+        ActualizarTextoBotonAudio();
+
+        _btnRetosEnVivo = CrearBoton("🧩 Retos en Vivo", Color.FromArgb(118, 72, 165), new Rectangle(292, 396, 150, 28));
         _btnRetosEnVivo.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
         _btnRetosEnVivo.Click += (_, _) => AbrirTallerRetosEnVivo();
 
-        _btnRepetirAnim = CrearBoton("🔁 Repetir última animación", Color.FromArgb(42, 48, 64), new Rectangle(406, 396, 210, 28));
+        _btnRepetirAnim = CrearBoton("🔁 Repetir anim.", Color.FromArgb(42, 48, 64), new Rectangle(448, 396, 168, 28));
         _btnRepetirAnim.Font = new Font("Segoe UI", 9f);
         _btnRepetirAnim.Click += (_, _) => RepetirUltimaAnimacion();
 
@@ -212,10 +235,11 @@ public class FormJuego : Form
         Controls.AddRange(new Control[]
         {
             _lblTituloSala, _lblStats, lblHpTexto, _pbVidaHeroe, _lblMana, _pbManaHeroe,
+            lblExpTexto, _pbExpHeroe, _lblExpDetalle,
             _lblEnemigoInfo, _pbVidaEnemigo, _lblVisorArena,
             _btnExplorar, _btnTienda, _btnDescansar, _btnGuardarSalir,
             _btnAtacar, _btnHabilidad, _btnPocionCombate, _btnHuir,
-            _chkAnimaciones, _btnRetosEnVivo, _btnRepetirAnim, _txtBitacora, grpInv
+            _chkAnimaciones, _btnConfigAudio, _btnRetosEnVivo, _btnRepetirAnim, _txtBitacora, grpInv
         });
 
         RegistrarBitacora($"✅ Aventura iniciada con {_heroe.Nombre} ({_heroe.ClaseHeroe} Nv.{_heroe.Nivel}) en la Sala {_salaActual}.");
@@ -255,13 +279,32 @@ public class FormJuego : Form
         _pbVidaHeroe.Maximum = Math.Max(1, _heroe.VidaMaxima);
         _pbVidaHeroe.Value = Math.Clamp(_heroe.Vida, 0, _pbVidaHeroe.Maximum);
 
+        int expMax = Math.Max(1, _heroe.ExperienciaParaSiguienteNivel);
+        int expActual = Math.Clamp(_heroe.Experiencia, 0, expMax);
+        _pbExpHeroe.Maximum = expMax;
+        _pbExpHeroe.Value = expActual;
+        int pctExp = (int)Math.Round(expActual * 100.0 / expMax);
+        _lblExpDetalle.Text = $"{_heroe.Experiencia}/{_heroe.ExperienciaParaSiguienteNivel} ({pctExp}%)";
+
         bool esMago = _heroe is Mago;
-        _lblMana.Visible = esMago;
-        _pbManaHeroe.Visible = esMago;
+        bool esGuerrero = _heroe is Guerrero;
+        _lblMana.Visible = esMago || esGuerrero;
+        _pbManaHeroe.Visible = esMago || esGuerrero;
         if (_heroe is Mago mago)
         {
+            _lblMana.Text = "Maná:";
+            _lblMana.ForeColor = Color.FromArgb(145, 215, 255);
             _pbManaHeroe.Maximum = Math.Max(1, mago.ManaMaximo);
             _pbManaHeroe.Value = Math.Clamp(mago.Mana, 0, _pbManaHeroe.Maximum);
+        }
+        else if (_heroe is Guerrero guerrero)
+        {
+            _lblMana.Text = $"Energía ({guerrero.Energia}/{guerrero.EnergiaMaxima}):";
+            _lblMana.ForeColor = Color.FromArgb(245, 200, 95);
+            _lblMana.Bounds = new Rectangle(304, 66, 118, 18);
+            _pbManaHeroe.Bounds = new Rectangle(424, 66, 192, 18);
+            _pbManaHeroe.Maximum = Math.Max(1, guerrero.EnergiaMaxima);
+            _pbManaHeroe.Value = Math.Clamp(guerrero.Energia, 0, _pbManaHeroe.Maximum);
         }
 
         bool enCombate = _enemigoActual is not null && _enemigoActual.EstaVivo;
@@ -381,6 +424,8 @@ public class FormJuego : Form
 
         if (_heroe is Mago mago && _heroe.EstaVivo)
             mago.RegenerarMana(5);
+        else if (_heroe is Guerrero guerrero && _heroe.EstaVivo)
+            guerrero.RegenerarEnergia(8);
 
         if (!_heroe.EstaVivo)
         {
@@ -424,6 +469,11 @@ public class FormJuego : Form
         {
             mago.RegenerarMana(mago.ManaMaximo);
             RegistrarBitacora($"✨ Maná restaurado por completo ({mago.Mana}/{mago.ManaMaximo}).");
+        }
+        else if (_heroe is Guerrero guerrero)
+        {
+            guerrero.RegenerarEnergia(guerrero.EnergiaMaxima);
+            RegistrarBitacora($"⚡ Energía restaurada por completo ({guerrero.Energia}/{guerrero.EnergiaMaxima}).");
         }
 
         GuardarProgreso();
@@ -544,6 +594,13 @@ public class FormJuego : Form
     private void MostrarCuadroEnVisor(string[] cuadro, string titulo)
     {
         _lblVisorArena.Text = $"[ {titulo} ]\n\n" + string.Join("\n", cuadro);
+    }
+
+    private void ActualizarTextoBotonAudio()
+    {
+        _btnConfigAudio.Text = Program.Musica.EstaReproduciendo
+            ? $"⚙️ Audio ({Program.Musica.NivelVolumen}/10)"
+            : "⚙️ Audio (OFF)";
     }
 
     private void GuardarProgreso()

@@ -75,4 +75,4 @@ Un error típico al empezar es envolver todo en `try { ... } catch { }` para "qu
 
 ---
 
-⬅️ [Nivel 12 — Multijugador Local y LAN](12-multijugador-local-y-lan.md) | ➡️ **Siguiente:** [Puente a Unity y Godot](PUENTE_UNITY_GODOT.md)
+⬅️ [Nivel 13 — Música 8-Bits y Síntesis WAV](13-audio-8bits-y-sintesis-wav.md) | ➡️ **Siguiente:** [Puente a Unity y Godot](PUENTE_UNITY_GODOT.md)

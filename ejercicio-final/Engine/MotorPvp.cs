@@ -80,6 +80,8 @@ public class MotorPvp
 
         if (atacante is Mago mago && mago.EstaVivo)
             mago.RegenerarMana(5);
+        else if (atacante is Guerrero guerrero && guerrero.EstaVivo)
+            guerrero.RegenerarEnergia(8);
 
         return new ResultadoTurnoPvp(true, false, esHabilidad, fueCuracion, mensaje, null);
     }
@@ -155,9 +157,13 @@ public class MotorPvp
 
     private static string FormatearCombatiente(string etiqueta, Personaje p)
     {
-        string mana = p is Mago m ? $" | Maná: {m.Mana}/{m.ManaMaximo}" : string.Empty;
+        string recurso = p is Mago m
+            ? $" | Maná: {m.Mana}/{m.ManaMaximo}"
+            : p is Guerrero g
+                ? $" | Energía: {g.Energia}/{g.EnergiaMaxima}"
+                : string.Empty;
         string armadura = p.ArmaduraEquipada is not null ? $" | DEF: -{p.ArmaduraEquipada.PorcentajeEntero}%" : string.Empty;
-        return $"{etiqueta}: {p.Nombre} ({p.ClaseHeroe} Nv.{p.Nivel}) [HP: {p.Vida}/{p.VidaMaxima}{mana} | ATK: {p.AtaqueTotal}{armadura}]";
+        return $"{etiqueta}: {p.Nombre} ({p.ClaseHeroe} Nv.{p.Nivel}) [HP: {p.Vida}/{p.VidaMaxima}{recurso} | ATK: {p.AtaqueTotal}{armadura}]";
     }
 
     private void EmitirMensaje(string mensaje) => MensajeRegistrado?.Invoke(mensaje);

@@ -14,4 +14,8 @@
     <ProjectReference Include="..\ejercicio-final\RpgConsola.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.6.0" />
+  </ItemGroup>
+
 </Project>

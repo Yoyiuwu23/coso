@@ -31,8 +31,12 @@ public class MotorCombate
         while (heroe.EstaVivo && enemigo.EstaVivo)
         {
             EmitirMensaje($"\n--- Turno {turno} ---");
-            string manaHeroe = heroe is Mago m ? $" | Maná: {m.Mana}/{m.ManaMaximo}" : string.Empty;
-            EmitirMensaje($"Héroe:   {heroe.Nombre} [HP: {heroe.Vida}/{heroe.VidaMaxima}{manaHeroe}]");
+            string recursoHeroe = heroe is Mago m
+                ? $" | Maná: {m.Mana}/{m.ManaMaximo}"
+                : heroe is Guerrero g
+                    ? $" | Energía: {g.Energia}/{g.EnergiaMaxima}"
+                    : string.Empty;
+            EmitirMensaje($"Héroe:   {heroe.Nombre} [HP: {heroe.Vida}/{heroe.VidaMaxima}{recursoHeroe}]");
             EmitirMensaje($"Enemigo: {enemigo}");
             EmitirMensaje($"1) Ataque básico ({heroe.AtaqueTotal} ATK)");
             EmitirMensaje($"2) Habilidad especial: {heroe.NombreHabilidadEspecial}");
@@ -112,11 +116,11 @@ public class MotorCombate
             EnemigoAtaco?.Invoke(heroe, enemigo);
             EmitirMensaje(accionEnemigo);
 
-            // Regeneración pasiva de maná al final del turno para Magos
+            // Regeneración pasiva al final del turno (Maná para Magos, Energía para Guerreros)
             if (heroe is Mago mago && mago.EstaVivo)
-            {
                 mago.RegenerarMana(5);
-            }
+            else if (heroe is Guerrero guerrero && guerrero.EstaVivo)
+                guerrero.RegenerarEnergia(8);
 
             turno++;
         }

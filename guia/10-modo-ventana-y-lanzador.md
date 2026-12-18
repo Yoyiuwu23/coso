@@ -240,7 +240,7 @@ Jugar.vbs (doble clic sin consola)
      ├── 🪟 Modo Ventana ──▶ Abre FormInicioPartida ──▶ FormJuego
      ├── 🖥️ Modo Consola ──▶ Abre cmd.exe /k con dotnet run --project ejercicio-final
      ├── 🧪 Ejecutar Tests ─▶ Abre cmd.exe /k con dotnet test
-     └── 📖 Abrir Guía    ──▶ Abre README.md con el programa predeterminado
+     └── 📖 Abrir Guía    ──▶ Abre FormVisorGuia (visor Markdown HTML integrado sin editor externo)
 ```
 
 * **¿Por qué [`Jugar.vbs`](../Jugar.vbs) y no solo [`Jugar.bat`](../Jugar.bat)?** Un archivo `.bat` siempre parpadea o deja abierta una consola negra detrás. `Jugar.vbs` usa `WScript.Shell.Run(..., 0, False)` con ventana oculta (`0`) para invocar el lanzador compilado o `dotnet run` directamente sin terminal visible.

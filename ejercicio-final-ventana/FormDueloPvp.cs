@@ -376,24 +376,36 @@ public sealed class FormDueloPvp : Form
         CombatienteEstadoLan j1 = estado.Jugador1;
         CombatienteEstadoLan j2 = estado.Jugador2;
 
-        _lblJ1Info.Text = $"J1: {j1.Nombre} ({j1.ClaseHeroe} Nv.{j1.Nivel})\nHP: {j1.Vida}/{j1.VidaMaxima} | ATK: {j1.AtaqueTotal} | {j1.ResumenArmadura}";
+        string rec1 = j1.ManaMaximo > 0 ? $" | Maná: {j1.Mana}/{j1.ManaMaximo}" : j1.EnergiaMaxima > 0 ? $" | Energía: {j1.Energia}/{j1.EnergiaMaxima}" : string.Empty;
+        _lblJ1Info.Text = $"J1: {j1.Nombre} ({j1.ClaseHeroe} Nv.{j1.Nivel})\nHP: {j1.Vida}/{j1.VidaMaxima}{rec1} | ATK: {j1.AtaqueTotal} | {j1.ResumenArmadura}";
         _pbVidaJ1.Maximum = Math.Max(1, j1.VidaMaxima);
         _pbVidaJ1.Value = Math.Clamp(j1.Vida, 0, _pbVidaJ1.Maximum);
-        _pbManaJ1.Visible = j1.ManaMaximo > 0;
+        _pbManaJ1.Visible = j1.ManaMaximo > 0 || j1.EnergiaMaxima > 0;
         if (j1.ManaMaximo > 0)
         {
             _pbManaJ1.Maximum = Math.Max(1, j1.ManaMaximo);
             _pbManaJ1.Value = Math.Clamp(j1.Mana, 0, _pbManaJ1.Maximum);
         }
+        else if (j1.EnergiaMaxima > 0)
+        {
+            _pbManaJ1.Maximum = Math.Max(1, j1.EnergiaMaxima);
+            _pbManaJ1.Value = Math.Clamp(j1.Energia, 0, _pbManaJ1.Maximum);
+        }
 
-        _lblJ2Info.Text = $"J2: {j2.Nombre} ({j2.ClaseHeroe} Nv.{j2.Nivel})\nHP: {j2.Vida}/{j2.VidaMaxima} | ATK: {j2.AtaqueTotal} | {j2.ResumenArmadura}";
+        string rec2 = j2.ManaMaximo > 0 ? $" | Maná: {j2.Mana}/{j2.ManaMaximo}" : j2.EnergiaMaxima > 0 ? $" | Energía: {j2.Energia}/{j2.EnergiaMaxima}" : string.Empty;
+        _lblJ2Info.Text = $"J2: {j2.Nombre} ({j2.ClaseHeroe} Nv.{j2.Nivel})\nHP: {j2.Vida}/{j2.VidaMaxima}{rec2} | ATK: {j2.AtaqueTotal} | {j2.ResumenArmadura}";
         _pbVidaJ2.Maximum = Math.Max(1, j2.VidaMaxima);
         _pbVidaJ2.Value = Math.Clamp(j2.Vida, 0, _pbVidaJ2.Maximum);
-        _pbManaJ2.Visible = j2.ManaMaximo > 0;
+        _pbManaJ2.Visible = j2.ManaMaximo > 0 || j2.EnergiaMaxima > 0;
         if (j2.ManaMaximo > 0)
         {
             _pbManaJ2.Maximum = Math.Max(1, j2.ManaMaximo);
             _pbManaJ2.Value = Math.Clamp(j2.Mana, 0, _pbManaJ2.Maximum);
+        }
+        else if (j2.EnergiaMaxima > 0)
+        {
+            _pbManaJ2.Maximum = Math.Max(1, j2.EnergiaMaxima);
+            _pbManaJ2.Value = Math.Clamp(j2.Energia, 0, _pbManaJ2.Maximum);
         }
 
         if (estado.IndiceGanador is int ganadorIdx)

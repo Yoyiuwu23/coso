@@ -135,7 +135,7 @@ Ejecuta estos pasos para comprobar que tu entorno está 100% listo:
 
 1. `dotnet --version` muestra `8.0.x` o superior.
 2. En la raíz del proyecto, el comando `dotnet build GuiaPooRpg.sln` termina con `Compilación correcta` (0 errores).
-3. El comando `dotnet test GuiaPooRpg.sln --filter "Categoria!=RetoTODO"` pasa las 12 pruebas base.
+3. El comando `dotnet test GuiaPooRpg.sln --filter "Categoria!=RetoTODO"` pasa las 16 pruebas base.
 4. El comando `dotnet run --project ejercicio-final` (o doble clic en `Jugar.vbs`) muestra **"LAS CRÓNICAS DE C#"** y te permite jugar.
 
 ---

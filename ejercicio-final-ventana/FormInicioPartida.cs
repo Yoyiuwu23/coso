@@ -108,7 +108,7 @@ public class FormInicioPartida : Form
 
         _rbGuerrero = new RadioButton
         {
-            Text = "🛡️ Guerrero (130 HP, Armadura, Golpe Devastador)",
+            Text = "🛡️ Guerrero (130 HP, 50 Energía, Armadura, Golpe Devastador)",
             ForeColor = Color.White,
             Checked = true,
             Bounds = new Rectangle(14, 130, 300, 36)

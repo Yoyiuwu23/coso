@@ -74,6 +74,8 @@ public class RepositorioPartidas
                 Oro                 INTEGER NOT NULL,
                 Mana                INTEGER NOT NULL,
                 ManaMaximo          INTEGER NOT NULL,
+                Energia             INTEGER NOT NULL DEFAULT 50,
+                EnergiaMaximo       INTEGER NOT NULL DEFAULT 50,
                 ArmaduraNatural     INTEGER NOT NULL,
                 SalaActual          INTEGER NOT NULL,
                 EnemigosDerrotados  INTEGER NOT NULL,
@@ -110,6 +112,25 @@ public class RepositorioPartidas
             );
             """;
         cmd.ExecuteNonQuery();
+
+        AsegurarColumna(conexion, "Partidas", "Energia", "INTEGER NOT NULL DEFAULT 50");
+        AsegurarColumna(conexion, "Partidas", "EnergiaMaximo", "INTEGER NOT NULL DEFAULT 50");
+    }
+
+    private static void AsegurarColumna(SqliteConnection conexion, string tabla, string columna, string definicionSql)
+    {
+        using var check = conexion.CreateCommand();
+        check.CommandText = $"PRAGMA table_info({tabla});";
+        using var reader = check.ExecuteReader();
+        while (reader.Read())
+        {
+            if (string.Equals(reader.GetString(1), columna, StringComparison.OrdinalIgnoreCase))
+                return;
+        }
+
+        using var alter = conexion.CreateCommand();
+        alter.CommandText = $"ALTER TABLE {tabla} ADD COLUMN {columna} {definicionSql};";
+        alter.ExecuteNonQuery();
     }
 
     public IReadOnlyList<ResumenPartida> ListarPartidas()
@@ -148,6 +169,8 @@ public class RepositorioPartidas
         string fechaActual = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
         int mana = heroe is Mago mago ? mago.Mana : 0;
         int manaMax = heroe is Mago magoMax ? magoMax.ManaMaximo : 0;
+        int energia = heroe is Guerrero gEner ? gEner.Energia : 0;
+        int energiaMax = heroe is Guerrero gEnerMax ? gEnerMax.EnergiaMaxima : 0;
         int armaduraNatural = heroe is Guerrero guerrero ? guerrero.Armadura : 0;
 
         long idGuardado;
@@ -160,13 +183,13 @@ public class RepositorioPartidas
                 cmd.CommandText = """
                     INSERT INTO Partidas (
                         NombreHeroe, ClaseHeroe, Nivel, Experiencia, VidaMaxima, Vida, AtaqueBase, Oro,
-                        Mana, ManaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
+                        Mana, ManaMaximo, Energia, EnergiaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
                         ArmaNombre, ArmaDanio, ArmaRareza, ArmaPrecio,
                         ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio, ActualizadoEn
                     )
                     VALUES (
                         $nombre, $clase, $nivel, $xp, $vidaMax, $vida, $atk, $oro,
-                        $mana, $manaMax, $armNat, $sala, $victorias,
+                        $mana, $manaMax, $energia, $energiaMax, $armNat, $sala, $victorias,
                         $armaNombre, $armaDanio, $armaRareza, $armaPrecio,
                         $armNombre, $armRed, $armRareza, $armPrecio, $fecha
                     );
@@ -187,6 +210,8 @@ public class RepositorioPartidas
                         Oro = $oro,
                         Mana = $mana,
                         ManaMaximo = $manaMax,
+                        Energia = $energia,
+                        EnergiaMaximo = $energiaMax,
                         ArmaduraNatural = $armNat,
                         SalaActual = $sala,
                         EnemigosDerrotados = $victorias,
@@ -214,6 +239,8 @@ public class RepositorioPartidas
             cmd.Parameters.AddWithValue("$oro", heroe.Oro);
             cmd.Parameters.AddWithValue("$mana", mana);
             cmd.Parameters.AddWithValue("$manaMax", manaMax);
+            cmd.Parameters.AddWithValue("$energia", energia);
+            cmd.Parameters.AddWithValue("$energiaMax", energiaMax);
             cmd.Parameters.AddWithValue("$armNat", armaduraNatural);
             cmd.Parameters.AddWithValue("$sala", salaActual);
             cmd.Parameters.AddWithValue("$victorias", enemigosDerrotados);
@@ -292,7 +319,7 @@ public class RepositorioPartidas
         {
             cmd.CommandText = """
                 SELECT NombreHeroe, ClaseHeroe, Nivel, Experiencia, VidaMaxima, Vida, AtaqueBase, Oro,
-                       Mana, ManaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
+                       Mana, ManaMaximo, Energia, EnergiaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
                        ArmaNombre, ArmaDanio, ArmaRareza, ArmaPrecio,
                        ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio
                 FROM Partidas
@@ -314,9 +341,11 @@ public class RepositorioPartidas
             int oro = reader.GetInt32(7);
             int mana = reader.GetInt32(8);
             int manaMax = reader.GetInt32(9);
-            int armNat = reader.GetInt32(10);
-            salaActual = reader.GetInt32(11);
-            victorias = reader.GetInt32(12);
+            int energia = reader.GetInt32(10);
+            int energiaMax = reader.GetInt32(11);
+            int armNat = reader.GetInt32(12);
+            salaActual = reader.GetInt32(13);
+            victorias = reader.GetInt32(14);
 
             heroe = clase switch
             {
@@ -327,28 +356,33 @@ public class RepositorioPartidas
 
             heroe.RestaurarProgreso(nivel, xp, vidaMax, vida, atk, oro);
             if (heroe is Guerrero guerrero)
-                guerrero.RestaurarArmaduraNatural(armNat);
-            else if (heroe is Mago mago)
-                mago.RestaurarMana(manaMax, mana);
-
-            if (!reader.IsDBNull(13))
             {
-                var rarezaArma = ParsearRareza(reader.GetString(15));
-                heroe.EquiparArma(new Arma(
-                    reader.GetString(13),
-                    reader.GetInt32(14),
-                    rarezaArma,
-                    reader.GetInt32(16)));
+                guerrero.RestaurarArmaduraNatural(armNat);
+                guerrero.RestaurarEnergia(energiaMax, energia);
+            }
+            else if (heroe is Mago mago)
+            {
+                mago.RestaurarMana(manaMax, mana);
             }
 
-            if (!reader.IsDBNull(17))
+            if (!reader.IsDBNull(15))
             {
-                var rarezaArm = ParsearRareza(reader.GetString(19));
+                var rarezaArma = ParsearRareza(reader.GetString(17));
+                heroe.EquiparArma(new Arma(
+                    reader.GetString(15),
+                    reader.GetInt32(16),
+                    rarezaArma,
+                    reader.GetInt32(18)));
+            }
+
+            if (!reader.IsDBNull(19))
+            {
+                var rarezaArm = ParsearRareza(reader.GetString(21));
                 heroe.EquiparArmadura(new Armadura(
-                    reader.GetString(17),
-                    reader.GetDouble(18),
+                    reader.GetString(19),
+                    reader.GetDouble(20),
                     rarezaArm,
-                    reader.GetInt32(20)));
+                    reader.GetInt32(22)));
             }
         }
 

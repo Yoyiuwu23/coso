@@ -144,4 +144,4 @@ Una vez que hayas intentado resolver los retos por tu cuenta, puedes revisar las
 
 ---
 
-⬅️ [Nivel 12 — Multijugador Local y LAN](../guia/12-multijugador-local-y-lan.md) | 🏠 [Volver al índice](../README.md)
+⬅️ [Nivel 13 — Música 8-Bits y Síntesis WAV](../guia/13-audio-8bits-y-sintesis-wav.md) | 🏠 [Volver al índice](../README.md)

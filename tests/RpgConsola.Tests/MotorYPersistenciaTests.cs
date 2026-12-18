@@ -106,4 +106,46 @@ public class MotorYPersistenciaTests : IDisposable
         Assert.True(repo.EliminarPartida(id));
         Assert.Empty(repo.ListarPartidas());
     }
+
+    [Fact]
+    public void Personaje_ObtenerBarraExperiencia_MuestraPorcentajeYProgresoCorrecto()
+    {
+        var guerrero = new Guerrero("Aldric");
+        Assert.Equal("[░░░░░░░░░░] 0/50 XP (0%)", guerrero.ObtenerBarraExperiencia(10));
+
+        guerrero.GanarExperiencia(25);
+        Assert.Equal("[█████░░░░░] 25/50 XP (50%)", guerrero.ObtenerBarraExperiencia(10));
+    }
+
+    [Fact]
+    public void Guerrero_HabilidadEspecialConsumeEnergiaYSePersisteEnSqlite()
+    {
+        var guerrero = new Guerrero("Aldric");
+        var enemigo = new Enemigo("Objetivo", 500, 5, 10, 10);
+
+        Assert.Equal(50, guerrero.Energia);
+        var (_, d1) = guerrero.UsarHabilidadEspecial(enemigo);
+        Assert.Equal(25, guerrero.Energia);
+        Assert.True(d1 > guerrero.AtaqueTotal);
+
+        var (_, _) = guerrero.UsarHabilidadEspecial(enemigo);
+        Assert.Equal(0, guerrero.Energia);
+
+        // Sin energía suficiente, realiza ataque básico en vez de habilidad
+        var (msgSinEnergia, dBasico) = guerrero.UsarHabilidadEspecial(enemigo);
+        Assert.Equal(guerrero.AtaqueTotal, dBasico);
+        Assert.Contains("energía", msgSinEnergia, StringComparison.OrdinalIgnoreCase);
+
+        guerrero.RegenerarEnergia(8);
+        Assert.Equal(8, guerrero.Energia);
+
+        var repo = new RepositorioPartidas(_rutaDbTemporal);
+        long id = repo.GuardarPartida(null, guerrero, salaActual: 2, enemigosDerrotados: 1);
+        PartidaCargada? cargada = repo.CargarPartida(id);
+
+        Assert.NotNull(cargada);
+        var guerreroCargado = Assert.IsType<Guerrero>(cargada.Heroe);
+        Assert.Equal(8, guerreroCargado.Energia);
+        Assert.Equal(50, guerreroCargado.EnergiaMaxima);
+    }
 }

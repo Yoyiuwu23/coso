@@ -1,3 +1,4 @@
+using RpgConsola.Audio;
 using RpgConsola.Data;
 using RpgConsola.Engine;
 using RpgConsola.Interfaces;
@@ -17,6 +18,9 @@ public static class Program
         long? partidaDirectaId = long.TryParse(ObtenerValorArg(args, "--partida"), out long pid) ? pid : null;
         var animador = new AnimadorConsola();
         var repositorio = new RepositorioPartidas(rutaDb);
+        using var musica = new ReproductorMusica8Bits();
+        if (!Console.IsOutputRedirected)
+            musica.IniciarBucle();
 
         MostrarBanner();
         PartidaCargada? sesion;
@@ -73,6 +77,7 @@ public static class Program
             Console.WriteLine("\n============================================================");
             Console.WriteLine($"🏰 SALA ACTUAL: {salaActual} | Victorias registradas: {enemigosDerrotados}");
             Console.WriteLine($"🧙 {heroe.ObtenerResumenEstado()}");
+            Console.WriteLine($"✨ EXP: {heroe.ObtenerBarraExperiencia()}");
             Console.WriteLine("============================================================");
             Console.WriteLine("1) ⚔️  Explorar sala y combatir");
             Console.WriteLine("2) 🎒 Abrir inventario (ver / usar / equipar)");
@@ -81,6 +86,7 @@ public static class Program
             Console.WriteLine($"5) 🎞️  Animaciones gráficas: {(animador.Habilitado ? "ACTIVADAS" : "DESACTIVADAS")}");
             if (animador.Habilitado && animador.TieneUltimaAnimacion)
                 Console.WriteLine("R) 🔁 Repetir última animación");
+            Console.WriteLine($"M) 🔊 Música 8-bit: {(musica.EstaReproduciendo ? "ACTIVADA" : "DESACTIVADA")} (Vol: {musica.NivelVolumen}/10)  |  V) 🎚️ Cambiar volumen (1-10)");
             Console.WriteLine("6) 🧩 Taller de Retos en Vivo (editar, probar y reiniciar)");
             Console.WriteLine("7) 💾 Guardar y salir");
             Console.Write("Selecciona una opción: ");
@@ -135,6 +141,24 @@ public static class Program
 
                 case "R":
                     animador.RepetirUltimaAnimacion();
+                    break;
+
+                case "M":
+                    bool sonando = musica.Alternar();
+                    Console.WriteLine($"🔊 Música 8-bit {(sonando ? "activada" : "silenciada")}.");
+                    break;
+
+                case "V":
+                    Console.Write("🎚️ Nuevo volumen de música (1 a 10): ");
+                    if (int.TryParse(LeerLinea(), out int nuevoVol) && nuevoVol >= 1 && nuevoVol <= 10)
+                    {
+                        musica.EstablecerVolumen(nuevoVol);
+                        Console.WriteLine($"🔊 Volumen ajustado a {musica.NivelVolumen}/10.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Ingresa un número entero entre 1 y 10.");
+                    }
                     break;
 
                 case "6":
@@ -602,6 +626,11 @@ public static class Program
         {
             mago.RegenerarMana(mago.ManaMaximo);
             Console.WriteLine($"✨ Tu maná se restauró por completo ({mago.Mana}/{mago.ManaMaximo}).");
+        }
+        else if (heroe is Guerrero guerrero)
+        {
+            guerrero.RegenerarEnergia(guerrero.EnergiaMaxima);
+            Console.WriteLine($"⚡ Tu energía se restauró por completo ({guerrero.Energia}/{guerrero.EnergiaMaxima}).");
         }
     }
 }

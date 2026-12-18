@@ -40,12 +40,16 @@ public sealed record CombatienteEstadoLan(
     int AtaqueTotal,
     string NombreHabilidadEspecial,
     string ResumenArmadura,
-    int PocionesRestantes)
+    int PocionesRestantes,
+    int Energia = 0,
+    int EnergiaMaxima = 0)
 {
     public static CombatienteEstadoLan DesdePersonaje(Personaje p)
     {
         int mana = p is Mago m ? m.Mana : 0;
         int manaMax = p is Mago m2 ? m2.ManaMaximo : 0;
+        int energia = p is Guerrero g ? g.Energia : 0;
+        int energiaMax = p is Guerrero g2 ? g2.EnergiaMaxima : 0;
         string armadura = p.ArmaduraEquipada is not null
             ? $"{p.ArmaduraEquipada.Nombre} (-{p.ArmaduraEquipada.PorcentajeEntero}%)"
             : "Sin armadura";
@@ -62,7 +66,9 @@ public sealed record CombatienteEstadoLan(
             p.AtaqueTotal,
             p.NombreHabilidadEspecial,
             armadura,
-            pociones);
+            pociones,
+            energia,
+            energiaMax);
     }
 }
 

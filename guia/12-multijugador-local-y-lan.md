@@ -91,4 +91,4 @@ Abre [`ejercicio-final/Multiplayer/HeroeSnapshot.cs`](../ejercicio-final/Multipl
 
 ---
 
-⬅️ [Nivel 11 — Testing y Depuración](11-testing-y-depuracion.md) | ➡️ **Guía Práctica:** [Errores Comunes y Stack Traces](ERRORES_COMUNES_CSHARP.md)
+⬅️ [Nivel 11 — Testing y Depuración](11-testing-y-depuracion.md) | ➡️ **Siguiente:** [Nivel 13 — Música 8-Bits y Síntesis WAV](13-audio-8bits-y-sintesis-wav.md)
