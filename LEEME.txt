@@ -18,8 +18,8 @@ Para aprovecharlo de verdad (y no solo leer teoria), sigue este orden:
 
 2. PRUEBA EL JUEGO ANTES DE TOCAR CODIGO
 --------------------------------------------------------------------
-- Haz doble clic en "Jugar.vbs" (Windows) para abrir el Lanzador
-  (o ejecuta "dotnet run --project ejercicio-final" en terminal).
+- Haz doble clic en el acceso directo "Jugar RPG.lnk" en la raiz
+  (o abre "ejecutables/Jugar.vbs" / "dotnet run --project ejercicio-final").
 - Juega una partida corta en consola o ventana para entender que hace
   el RPG (clases, combate, tienda, armaduras, animaciones y SQLite).
 
@@ -54,7 +54,7 @@ Regla clave en cada nivel:
     * "guia/CHEATSHEET_POO_CSHARP.md"   (sintaxis y comandos dotnet)
     * "guia/ERRORES_COMUNES_CSHARP.md"  (leer errores y stack traces)
 - Valida tu avance con pruebas automaticas desde la raiz:
-    dotnet test --filter "Categoria!=RetoTODO"   (base + PvP/LAN + taller + audio: 16 en verde)
+    dotnet test --filter "Categoria!=RetoTODO"   (base + PvP/LAN + taller + audio: 18 en verde)
     dotnet test --filter "Categoria=RetoTODO"    (tus 6 retos: meta 7/7)
 - Tambien puedes practicar EN VIVO dentro del propio juego usando el
   boton "Retos en Vivo" (Ventana) o la opcion 6 (Consola): compila en

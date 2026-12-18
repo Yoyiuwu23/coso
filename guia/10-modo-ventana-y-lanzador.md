@@ -232,7 +232,7 @@ protected override void OnFormClosing(FormClosingEventArgs e)
 Para que cualquiera pueda abrir el juego con **doble clic** sin tocar una terminal, la arquitectura conecta un script silencioso con un menú lanzador:
 
 ```text
-Jugar.vbs (doble clic sin consola)
+Jugar RPG.lnk / ejecutables/Jugar.vbs (doble clic sin consola)
    └── ejecuta silenciosamente RpgVentana.exe
           │
           ▼
@@ -243,8 +243,8 @@ Jugar.vbs (doble clic sin consola)
      └── 📖 Abrir Guía    ──▶ Abre FormVisorGuia (visor Markdown HTML integrado sin editor externo)
 ```
 
-* **¿Por qué [`Jugar.vbs`](../Jugar.vbs) y no solo [`Jugar.bat`](../Jugar.bat)?** Un archivo `.bat` siempre parpadea o deja abierta una consola negra detrás. `Jugar.vbs` usa `WScript.Shell.Run(..., 0, False)` con ventana oculta (`0`) para invocar el lanzador compilado o `dotnet run` directamente sin terminal visible.
-* **Base de datos compartida (`--db`):** Tanto consola como ventana apuntan al mismo archivo `rpg_guardado.db` en la raíz del proyecto mediante el parámetro `--db`. Si creas un héroe en ventana y luego abres consola, tu partida y tus objetos siguen ahí.
+* **¿Por qué [`ejecutables/Jugar.vbs`](../ejecutables/Jugar.vbs) y no solo [`ejecutables/Jugar.bat`](../ejecutables/Jugar.bat)?** Un archivo `.bat` siempre parpadea o deja abierta una consola negra detrás. `Jugar.vbs` usa `WScript.Shell.Run(..., 0, False)` con ventana oculta (`0`) para invocar el lanzador compilado o `dotnet run` directamente sin terminal visible, mientras en la raíz queda únicamente el acceso directo `Jugar RPG.lnk`.
+* **Base de datos compartida (`--db`):** Tanto consola como ventana apuntan al mismo archivo `ejercicio-final/bd/rpg_guardado.db` por defecto (o mediante `--db`). Si creas un héroe en ventana y luego abres consola, tu partida y tus objetos siguen ahí.
 * **Guardado automático seguro:** Al comprar/vender en la tienda, descansar, terminar un combate o usar **"Guardar y Salir"**, el método `GuardarProgreso()` de `FormJuego` llama a `_repositorio.GuardarPartida(...)` para persistir el estado en SQLite sin depender de la consola.
 
 ---

@@ -101,7 +101,7 @@ public class FormLanzador : Form
 
         var lblPie = new Label
         {
-            Text = $"Base compartida SQLite: {Path.GetFileName(_rutaDb)}",
+            Text = "Base compartida SQLite: ejercicio-final/bd/rpg_guardado.db",
             Font = new Font("Segoe UI", 8.5f),
             ForeColor = Color.FromArgb(120, 128, 145),
             AutoSize = false,

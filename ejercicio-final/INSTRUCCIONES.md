@@ -8,13 +8,13 @@ El proyecto **ya compila y se ejecuta desde el primer momento** para que puedas 
 
 ## 🚀 Cómo Ejecutar el Juego
 
-Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite `rpg_guardado.db` en la raíz, e incluyen el modo **Duelo 1v1 PvP Local y LAN WiFi** con tus héroes guardados):
+Tienes varias formas de iniciarlo (todas comparten la misma base de datos SQLite `ejercicio-final/bd/rpg_guardado.db`, e incluyen el modo **Duelo 1v1 PvP Local y LAN WiFi** con tus héroes guardados):
 
 ### 1. Con Doble Clic en Windows (Sin Terminal)
-- Abre **[Jugar.vbs](../Jugar.vbs)** (o el acceso directo local `Jugar RPG.lnk`) en la carpeta raíz para abrir de inmediato el **Lanzador gráfico**.
-  - Desde el Lanzador puedes elegir **Modo Ventana (GUI)**, **Modo Consola (Terminal)**, **Ejecutar Pruebas (`dotnet test`)** o abrir el `README`.
+- Abre el acceso directo **`Jugar RPG.lnk`** en la carpeta raíz (o **[ejecutables/Jugar.vbs](../ejecutables/Jugar.vbs)**) para abrir de inmediato el **Lanzador gráfico**.
+  - Desde el Lanzador puedes elegir **Modo Ventana (GUI)**, **Modo Consola (Terminal)**, **Ejecutar Pruebas (`dotnet test`)** o abrir el **Visor de Guía**.
   - Si modificaste algún archivo `.cs` para resolver un reto, `Jugar.vbs` recompila automáticamente en segundo plano antes de abrir.
-- Alternativa: **[Jugar.bat](../Jugar.bat)** abre el ejecutable gráfico y cierra la consola al instante.
+- Alternativa: **[ejecutables/Jugar.bat](../ejecutables/Jugar.bat)** abre el ejecutable gráfico y cierra la consola al instante.
 
 ### 2. Lanzador y Modo Ventana desde Terminal (en la raíz)
 - **Abrir el Lanzador:**
@@ -130,7 +130,7 @@ Usa `Models/Guerrero.cs` como inspiración y completa las otras dos clases de h�
 
 Si ya terminaste los 6 retos y derrotaste al **Dragón de Ébano** de la Sala 4, intenta extender tu juego aplicando SOLID:
 
-1. **Nueva Clase Jugable (`Paladin : Personaje`):** Hereda de `Personaje`, añade una habilidad especial que haga daño *y* se cure a sí mismo, y añádelo al menú de selección en `Program.cs`. (Principio Open/Closed).
+1. **Nueva Clase Jugable (`Paladin : Personaje`):** Hereda de `Personaje`, añade una habilidad especial que haga daño *y* se cure a sí mismo, y añádelo al menú de selección en `Program.cs` (o créalo ya mismo dentro del juego usando el comando `/crear Paladin Uther` en la pantalla de selección de héroe; si luego creas `Models/Paladin.cs`, el comando lo detectará automáticamente por reflexión). (Principio Open/Closed).
 2. **Nueva Estrategia de IA (`EstrategiaBerserker : IEstrategiaEnemigo`):** Cuando la vida del enemigo baje del 50%, ataca dos veces seguidas. Asígnasela al Dragón en `FabricaEnemigos.cs`. (Patrón Strategy).
 3. **Exportar Hoja de Personaje o Estadísticas SQLite:** Agrega un método en `RepositorioPartidas.cs` que consulte con `GROUP BY` el resumen de partidas por clase o exporte la ficha del héroe a JSON con `System.Text.Json`.
 

@@ -1,6 +1,6 @@
 # ⚔️ Guía de Aprendizaje de POO en C# — Edición RPG
 
-**Versión:** `3.5.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
+**Versión:** `3.7.0` | **Autor:** Rodrigo Sanzana | ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)
 
 Bienvenido a esta guía práctica y progresiva para aprender **[Programación Orientada a Objetos (POO)](# "Paradigma donde modelas el código como objetos con datos (propiedades) y acciones (métodos)")** en **C#**, diseñada desde cero hasta conceptos avanzados usando como hilo conductor el desarrollo de un **juego de rol (RPG) por línea de comandos y modo ventana**.
 
@@ -61,13 +61,15 @@ Avanza en orden del nivel 0 al 13 y finaliza completando el juego:
 
 ```text
 .
-├── README.md                                  # Índice general y guía de inicio (v3.5.0)
+├── README.md                                  # Índice general y guía de inicio (v3.7.0)
 ├── LEEME.txt                                  # Pasos resumidos en texto plano para garantizar el aprendizaje
 ├── LICENSE                                    # Licencia GNU General Public License v3.0
 ├── REQUERIMIENTOS.md                          # Requerimientos del SDK y extensiones por editor (VS Code, Antigravity, etc.)
 ├── GuiaPooRpg.sln                             # Solución .NET (consola + ventana/lanzador + pruebas)
-├── Jugar.vbs                                  # Lanzador silencioso con doble clic (sin abrir terminal)
-├── Jugar.bat                                  # Lanzador alternativo .bat (abre el ejecutable y cierra consola)
+├── Jugar RPG.lnk                              # Acceso directo único en raíz que abre el lanzador sin terminal
+├── ejecutables/                               # Scripts lanzadores fuera de la raíz
+│   ├── Jugar.vbs                              # Lanzador silencioso con doble clic (recompila si editas .cs)
+│   └── Jugar.bat                              # Lanzador alternativo .bat (abre el ejecutable y cierra consola)
 ├── .gitignore                                 # Ignora bin/, obj/ y bases locales *.db
 ├── .github/workflows/dotnet.yml               # Integración continua (build + tests base en GitHub Actions)
 ├── guia/
@@ -101,7 +103,7 @@ Avanza en orden del nivel 0 al 13 y finaliza completando el juego:
 │   ├── RpgVentana.csproj
 │   ├── Program.cs                             # Arranque del lanzador, --partida y ruta SQLite compartida
 │   ├── FormLanzador.cs                        # Selector: Modo Ventana, Duelo 1v1 PvP, Consola, Tests o Guía
-│   ├── FormInicioPartida.cs                   # Continuar/eliminar partida SQLite o crear héroe
+│   ├── FormInicioPartida.cs                   # Continuar/eliminar partida SQLite, crear héroe o ingreso por comando (/crear Paladin)
 │   ├── FormConfigurarPvp.cs                   # Configurador 1v1 (Local, Host LAN o Cliente LAN con escaneo WiFi)
 │   ├── FormDueloPvp.cs                        # Arena visual 1v1 PvP (barras HP/Maná, animaciones y red)
 │   ├── FormJuego.cs                           # Ventana principal con visor pixel art, HP/Energía/Maná/EXP, combate e inventario
@@ -127,10 +129,12 @@ Avanza en orden del nivel 0 al 13 y finaliza completando el juego:
     │   ├── Guerrero.cs                        # Héroe especialista en fuerza, armadura y barra de Energía
     │   ├── Mago.cs                            # Héroe especialista en hechizos (reto TODO)
     │   ├── Arquero.cs                         # Héroe especialista en críticos (reto TODO)
+    │   ├── HeroePersonalizado.cs              # Clase extensible creada por comando (ej. Paladín) y guardada en SQLite
     │   ├── Enemigo.cs                         # Enemigos con IA y recompensas
     │   └── Inventario.cs                      # Inventario genérico con restricciones
     ├── Engine/
     │   ├── FabricaEnemigos.cs                 # Patrón Factory para generar enemigos
+    │   ├── CreadorHeroePorComando.cs          # Parser /crear para instanciar Paladín o clases por comando (y reflexión)
     │   ├── MotorCombate.cs                    # Bucle de combate por turnos y eventos (reto TODO)
     │   ├── MotorPvp.cs                        # Motor de duelo 1v1 por turnos (Local y Host LAN)
     │   ├── ContextoRetosPersonaje.cs          # Delegados aislados por instancia de héroe
@@ -140,6 +144,8 @@ Avanza en orden del nivel 0 al 13 y finaliza completando el juego:
     │   ├── HeroeSnapshot.cs                   # Clon/DTO serializable del héroe guardado sin tocar SQLite
     │   ├── ProtocoloLanPvp.cs                 # Mensajes y contratos de estado del protocolo LAN
     │   └── RedLanPvp.cs                       # Descubrimiento WiFi UDP y transporte TCP JSON
+    ├── bd/
+    │   └── rpg_guardado.db                    # Base SQLite compartida (generada automáticamente al jugar)
     ├── Data/
     │   └── RepositorioPartidas.cs             # Persistencia SQLite (partidas, inventario y retos por personaje)
     ├── Audio/
@@ -167,7 +173,7 @@ Resumen rápido:
    dotnet --version
    ```
 3. **Abrir el Lanzador (Modo Ventana o Consola):**
-   - **Doble clic sin terminal (Windows):** abre [Jugar.vbs](Jugar.vbs) (o el acceso directo local `Jugar RPG.lnk`) para iniciar la ventana del lanzador al instante sin consola negra. *(Si modificas algún reto `.cs`, `Jugar.vbs` recompila automáticamente en segundo plano).*
+   - **Doble clic sin terminal (Windows):** abre `Jugar RPG.lnk` en la raíz (apunta a [ejecutables/Jugar.vbs](ejecutables/Jugar.vbs)) para iniciar la ventana del lanzador al instante sin consola negra. *(Si modificas algún reto `.cs`, `Jugar.vbs` recompila automáticamente en segundo plano).*
    - Desde terminal también puedes ejecutar:
      ```powershell
      dotnet run --project ejercicio-final-ventana
@@ -182,7 +188,7 @@ Resumen rápido:
      dotnet run
      ```
 
-   *(Ambos modos comparten la misma base SQLite `rpg_guardado.db` en la raíz del proyecto).*
+   *(Ambos modos comparten la misma base SQLite en `ejercicio-final/bd/rpg_guardado.db`).*
 4. O ejecuta las pruebas unitarias desde la raíz para validar tu progreso:
    ```powershell
    dotnet test --filter "Categoria!=RetoTODO"   # Base del motor y SQLite

@@ -48,6 +48,16 @@ public class AnimadorConsola
         @"  ▄█▀ ▀█▄      "
     };
 
+    private static readonly string[] SpritePaladin =
+    {
+        @"   ▄███▄   ┼   ",
+        @"  █▐═╬═▌█  ║   ",
+        @"  ▀█████▀ ═╬═  ",
+        @" ▐▓█████▓▌ ║   ",
+        @"   ██ ██   ╨   ",
+        @"  ▄██ ██▄      "
+    };
+
     private static readonly string[] SpriteGoblin =
     {
         @"  ▀▄   ▄▀      ",
@@ -530,6 +540,7 @@ public class AnimadorConsola
         "Guerrero" => SpriteGuerrero,
         "Mago" => SpriteMago,
         "Arquero" => SpriteArquero,
+        _ when claseHeroe.Contains("Palad", StringComparison.OrdinalIgnoreCase) => SpritePaladin,
         _ => SpriteGuerrero
     };
 
@@ -556,6 +567,7 @@ public class AnimadorConsola
             {
                 "Mago" => esHabilidad ? "◉▓▒░" : "─✦─",
                 "Arquero" => esHabilidad ? "═══►" : "──►",
+                _ when claseHeroe.Contains("Palad", StringComparison.OrdinalIgnoreCase) => esHabilidad ? "╬✦▓►" : "─╬─",
                 _ => esHabilidad ? "▓█▀▄" : "─/─"
             };
         }
@@ -564,6 +576,7 @@ public class AnimadorConsola
         {
             "Mago" => esHabilidad ? "░▒▓◉" : "─✦─",
             "Arquero" => esHabilidad ? "◄═══" : "◄──",
+            _ when claseHeroe.Contains("Palad", StringComparison.OrdinalIgnoreCase) => esHabilidad ? "◄▓✦╬" : "─╬─",
             _ => esHabilidad ? "▄▀█▓" : "─\\─"
         };
     }

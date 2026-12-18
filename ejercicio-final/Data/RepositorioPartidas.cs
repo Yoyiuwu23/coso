@@ -40,7 +40,11 @@ public class RepositorioPartidas
 
     public RepositorioPartidas(string? rutaArchivoDb = null)
     {
-        RutaArchivoDb = rutaArchivoDb ?? Path.Combine(AppContext.BaseDirectory, "rpg_guardado.db");
+        RutaArchivoDb = rutaArchivoDb ?? ObtenerRutaDbPorDefecto();
+        string? carpeta = Path.GetDirectoryName(Path.GetFullPath(RutaArchivoDb));
+        if (!string.IsNullOrWhiteSpace(carpeta))
+            Directory.CreateDirectory(carpeta);
+
         _connectionString = new SqliteConnectionStringBuilder
         {
             DataSource = RutaArchivoDb,
@@ -48,6 +52,14 @@ public class RepositorioPartidas
         }.ToString();
 
         InicializarEsquema();
+    }
+
+    public static string ObtenerRutaDbPorDefecto()
+    {
+        string? raiz = ServicioRetosEnVivo.EncontrarRaizSolucion();
+        return raiz is not null
+            ? Path.Combine(raiz, "ejercicio-final", "bd", "rpg_guardado.db")
+            : Path.Combine(AppContext.BaseDirectory, "bd", "rpg_guardado.db");
     }
 
     private SqliteConnection AbrirConexion()
@@ -115,6 +127,9 @@ public class RepositorioPartidas
 
         AsegurarColumna(conexion, "Partidas", "Energia", "INTEGER NOT NULL DEFAULT 50");
         AsegurarColumna(conexion, "Partidas", "EnergiaMaximo", "INTEGER NOT NULL DEFAULT 50");
+        AsegurarColumna(conexion, "Partidas", "HabPersonalizadaNombre", "TEXT NULL");
+        AsegurarColumna(conexion, "Partidas", "HabPersonalizadaMult", "REAL NOT NULL DEFAULT 1.4");
+        AsegurarColumna(conexion, "Partidas", "HabPersonalizadaCura", "INTEGER NOT NULL DEFAULT 0");
     }
 
     private static void AsegurarColumna(SqliteConnection conexion, string tabla, string columna, string definicionSql)
@@ -172,6 +187,9 @@ public class RepositorioPartidas
         int energia = heroe is Guerrero gEner ? gEner.Energia : 0;
         int energiaMax = heroe is Guerrero gEnerMax ? gEnerMax.EnergiaMaxima : 0;
         int armaduraNatural = heroe is Guerrero guerrero ? guerrero.Armadura : 0;
+        string? habPersNombre = heroe is HeroePersonalizado hp1 ? hp1.NombreHabilidadEspecial : null;
+        double habPersMult = heroe is HeroePersonalizado hp2 ? hp2.MultiplicadorHabilidad : 1.4;
+        int habPersCura = heroe is HeroePersonalizado hp3 ? hp3.CuracionHabilidad : 0;
 
         long idGuardado;
         using (var cmd = conexion.CreateCommand())
@@ -185,13 +203,15 @@ public class RepositorioPartidas
                         NombreHeroe, ClaseHeroe, Nivel, Experiencia, VidaMaxima, Vida, AtaqueBase, Oro,
                         Mana, ManaMaximo, Energia, EnergiaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
                         ArmaNombre, ArmaDanio, ArmaRareza, ArmaPrecio,
-                        ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio, ActualizadoEn
+                        ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio,
+                        HabPersonalizadaNombre, HabPersonalizadaMult, HabPersonalizadaCura, ActualizadoEn
                     )
                     VALUES (
                         $nombre, $clase, $nivel, $xp, $vidaMax, $vida, $atk, $oro,
                         $mana, $manaMax, $energia, $energiaMax, $armNat, $sala, $victorias,
                         $armaNombre, $armaDanio, $armaRareza, $armaPrecio,
-                        $armNombre, $armRed, $armRareza, $armPrecio, $fecha
+                        $armNombre, $armRed, $armRareza, $armPrecio,
+                        $habPersNombre, $habPersMult, $habPersCura, $fecha
                     );
                     SELECT last_insert_rowid();
                     """;
@@ -223,6 +243,9 @@ public class RepositorioPartidas
                         ArmaduraReduccion = $armRed,
                         ArmaduraRareza = $armRareza,
                         ArmaduraPrecio = $armPrecio,
+                        HabPersonalizadaNombre = $habPersNombre,
+                        HabPersonalizadaMult = $habPersMult,
+                        HabPersonalizadaCura = $habPersCura,
                         ActualizadoEn = $fecha
                     WHERE Id = $id;
                     """;
@@ -254,6 +277,9 @@ public class RepositorioPartidas
             cmd.Parameters.AddWithValue("$armRed", (object?)heroe.ArmaduraEquipada?.ReduccionPorcentaje ?? DBNull.Value);
             cmd.Parameters.AddWithValue("$armRareza", (object?)heroe.ArmaduraEquipada?.Rareza.ToString() ?? DBNull.Value);
             cmd.Parameters.AddWithValue("$armPrecio", (object?)heroe.ArmaduraEquipada?.Precio ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("$habPersNombre", (object?)habPersNombre ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("$habPersMult", habPersMult);
+            cmd.Parameters.AddWithValue("$habPersCura", habPersCura);
             cmd.Parameters.AddWithValue("$fecha", fechaActual);
 
             if (partidaId is null)
@@ -321,7 +347,8 @@ public class RepositorioPartidas
                 SELECT NombreHeroe, ClaseHeroe, Nivel, Experiencia, VidaMaxima, Vida, AtaqueBase, Oro,
                        Mana, ManaMaximo, Energia, EnergiaMaximo, ArmaduraNatural, SalaActual, EnemigosDerrotados,
                        ArmaNombre, ArmaDanio, ArmaRareza, ArmaPrecio,
-                       ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio
+                       ArmaduraNombre, ArmaduraReduccion, ArmaduraRareza, ArmaduraPrecio,
+                       HabPersonalizadaNombre, HabPersonalizadaMult, HabPersonalizadaCura
                 FROM Partidas
                 WHERE Id = $id;
                 """;
@@ -347,11 +374,17 @@ public class RepositorioPartidas
             salaActual = reader.GetInt32(13);
             victorias = reader.GetInt32(14);
 
+            string? habPersNom = reader.IsDBNull(23) ? null : reader.GetString(23);
+            double habPersMult = reader.IsDBNull(24) ? 1.4 : reader.GetDouble(24);
+            int habPersCura = reader.IsDBNull(25) ? 0 : reader.GetInt32(25);
+
             heroe = clase switch
             {
                 "Mago" => new Mago(nombre),
                 "Arquero" => new Arquero(nombre),
-                _ => new Guerrero(nombre)
+                "Guerrero" => new Guerrero(nombre),
+                _ => CreadorHeroePorComando.InstanciarSubclaseSiExiste(clase, nombre)
+                     ?? new HeroePersonalizado(nombre, clase, vidaMax, atk, habPersNom, habPersMult, habPersCura)
             };
 
             heroe.RestaurarProgreso(nivel, xp, vidaMax, vida, atk, oro);

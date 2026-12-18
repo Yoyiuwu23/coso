@@ -71,10 +71,5 @@ internal static class Program
         => ServicioRetosEnVivo.EncontrarRaizSolucion();
 
     internal static string ObtenerRutaDbCompartida()
-    {
-        string? raiz = ObtenerRaizSolucion();
-        return raiz is not null
-            ? Path.Combine(raiz, "rpg_guardado.db")
-            : Path.Combine(AppContext.BaseDirectory, "rpg_guardado.db");
-    }
+        => RepositorioPartidas.ObtenerRutaDbPorDefecto();
 }

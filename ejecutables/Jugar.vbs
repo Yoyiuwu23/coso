@@ -4,7 +4,8 @@ Dim fso, shell, baseDir, exeRelease, exeDebug, exePath, necesitaBuild
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 
-baseDir = fso.GetParentFolderName(WScript.ScriptFullName)
+' Este script vive en <raiz>\ejecutables\, por eso subimos un nivel a la raíz del proyecto
+baseDir = fso.GetParentFolderName(fso.GetParentFolderName(WScript.ScriptFullName))
 exeRelease = baseDir & "\ejercicio-final-ventana\bin\Release\net8.0-windows\RpgVentana.exe"
 exeDebug = baseDir & "\ejercicio-final-ventana\bin\Debug\net8.0-windows\RpgVentana.exe"
 

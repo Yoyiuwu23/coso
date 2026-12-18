@@ -71,7 +71,7 @@ Así, **Consola Local**, **WinForms Local** y el **Host LAN** ejecutan exactamen
 ## 5. Cómo Probar el LAN Sin Necesitar Dos Computadores
 
 Puedes probar todo el flujo LAN en **tu mismo PC** usando dos ventanas:
-1. Abre dos instancias de [Jugar.vbs](../Jugar.vbs) (o una en consola y otra en ventana, usando dos héroes guardados distintos).
+1. Abre dos instancias desde `Jugar RPG.lnk` o [ejecutables/Jugar.vbs](../ejecutables/Jugar.vbs) (o una en consola y otra en ventana, usando dos héroes guardados distintos).
 2. En la primera elige **LAN — Crear Sala (Host)**.
 3. En la segunda elige **LAN — Unirse a Sala (Cliente)**: aparecerá tu sala local o escribe `127.0.0.1` en IP del Host y pulsa conectar.
 

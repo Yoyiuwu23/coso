@@ -325,7 +325,13 @@ public class FormJuego : Form
         _btnHabilidad.Enabled = enCombate;
         _btnPocionCombate.Enabled = enCombate;
         _btnHuir.Enabled = enCombate;
-        _btnHabilidad.Text = _heroe is Mago ? "🔥 Bola de Fuego" : _heroe is Arquero ? "🎯 Flecha Precisa" : "⚔️ Golpe Devastador";
+        _btnHabilidad.Text = _heroe is Mago
+            ? "🔥 Bola de Fuego"
+            : _heroe is Arquero
+                ? "🎯 Flecha Precisa"
+                : _heroe is Guerrero
+                    ? "⚔️ Golpe Devastador"
+                    : $"✨ {_heroe.NombreHabilidadEspecial.Split('(')[0].Trim()}";
 
         _btnRepetirAnim.Enabled = _chkAnimaciones.Checked && _ultimosFrames is not null;
 

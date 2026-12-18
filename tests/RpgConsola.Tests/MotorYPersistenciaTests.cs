@@ -148,4 +148,43 @@ public class MotorYPersistenciaTests : IDisposable
         Assert.Equal(8, guerreroCargado.Energia);
         Assert.Equal(50, guerreroCargado.EnergiaMaxima);
     }
+
+    [Fact]
+    public void CreadorHeroePorComando_CreaPaladinYLoPersisteEnSqlite()
+    {
+        ResultadoComandoHeroe res = CreadorHeroePorComando.CrearDesdeComando("/crear Paladin Uther hp=145 atk=16 cura=25");
+        Assert.True(res.Exito);
+        Personaje paladin = Assert.IsType<HeroePersonalizado>(res.Heroe);
+        Assert.Equal("Uther", paladin.Nombre);
+        Assert.Equal("Paladin", paladin.ClaseHeroe);
+        Assert.Equal(145, paladin.VidaMaxima);
+
+        paladin.RecibirDanio(40);
+        var enemigo = new Enemigo("Goblin", 100, 1, 1, 1);
+        var (msg, danio) = paladin.UsarHabilidadEspecial(enemigo);
+        Assert.True(danio > 0);
+        Assert.True(paladin.Vida > 105); // Sanó +25 HP
+        Assert.Contains("sana", msg, StringComparison.OrdinalIgnoreCase);
+
+        var repo = new RepositorioPartidas(_rutaDbTemporal);
+        long id = repo.GuardarPartida(null, paladin, salaActual: 2, enemigosDerrotados: 1);
+        PartidaCargada? cargada = repo.CargarPartida(id);
+
+        Assert.NotNull(cargada);
+        var recargado = Assert.IsType<HeroePersonalizado>(cargada.Heroe);
+        Assert.Equal("Paladin", recargado.ClaseHeroe);
+        Assert.Equal(25, recargado.CuracionHabilidad);
+    }
+
+    [Fact]
+    public void CreadorHeroePorComando_SoportaClasesBaseYAyuda()
+    {
+        ResultadoComandoHeroe magoRes = CreadorHeroePorComando.CrearDesdeComando("/crear Mago Elara");
+        Assert.True(magoRes.Exito);
+        Assert.IsType<Mago>(magoRes.Heroe);
+
+        ResultadoComandoHeroe ayuda = CreadorHeroePorComando.CrearDesdeComando("/ayuda");
+        Assert.False(ayuda.Exito);
+        Assert.Contains("/crear Paladin Uther", ayuda.Mensaje);
+    }
 }

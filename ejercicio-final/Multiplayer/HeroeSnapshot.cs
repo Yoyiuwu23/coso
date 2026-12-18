@@ -1,3 +1,4 @@
+using RpgConsola.Engine;
 using RpgConsola.Items;
 using RpgConsola.Models;
 
@@ -24,7 +25,10 @@ public sealed record HeroeSnapshot(
     ArmaSnapshot? Arma,
     ArmaduraSnapshot? Armadura,
     IReadOnlyList<PocionSnapshot> Pociones,
-    int EnergiaMaxima = 0)
+    int EnergiaMaxima = 0,
+    string? HabilidadNombre = null,
+    double HabilidadMultiplicador = 1.4,
+    int HabilidadCuracion = 0)
 {
     public static HeroeSnapshot DesdePersonaje(Personaje heroe)
     {
@@ -52,6 +56,9 @@ public sealed record HeroeSnapshot(
         int manaMax = heroe is Mago mago ? mago.ManaMaximo : 0;
         int armNatural = heroe is Guerrero guerrero ? guerrero.Armadura : 0;
         int energiaMax = heroe is Guerrero guerreroEner ? guerreroEner.EnergiaMaxima : 0;
+        string? habNombre = heroe is HeroePersonalizado hp1 ? hp1.NombreHabilidadEspecial : null;
+        double habMult = heroe is HeroePersonalizado hp2 ? hp2.MultiplicadorHabilidad : 1.4;
+        int habCura = heroe is HeroePersonalizado hp3 ? hp3.CuracionHabilidad : 0;
 
         return new HeroeSnapshot(
             heroe.Nombre,
@@ -64,7 +71,10 @@ public sealed record HeroeSnapshot(
             arma,
             armadura,
             pociones,
-            energiaMax);
+            energiaMax,
+            habNombre,
+            habMult,
+            habCura);
     }
 
     /// <summary>
@@ -76,7 +86,9 @@ public sealed record HeroeSnapshot(
         {
             "Mago" => new Mago(Nombre),
             "Arquero" => new Arquero(Nombre),
-            _ => new Guerrero(Nombre)
+            "Guerrero" => new Guerrero(Nombre),
+            _ => CreadorHeroePorComando.InstanciarSubclaseSiExiste(ClaseHeroe, Nombre)
+                 ?? new HeroePersonalizado(Nombre, ClaseHeroe, VidaMaxima, AtaqueBase, HabilidadNombre, HabilidadMultiplicador, HabilidadCuracion)
         };
 
         int vidaMaxSegura = Math.Max(1, VidaMaxima);

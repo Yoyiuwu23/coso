@@ -14,7 +14,7 @@ public static class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         string? rutaDbExplicita = ObtenerValorArg(args, "--db");
-        string? rutaDb = rutaDbExplicita ?? ObtenerRutaDbPorDefecto();
+        string rutaDb = rutaDbExplicita ?? RepositorioPartidas.ObtenerRutaDbPorDefecto();
         long? partidaDirectaId = long.TryParse(ObtenerValorArg(args, "--partida"), out long pid) ? pid : null;
         var animador = new AnimadorConsola();
         var repositorio = new RepositorioPartidas(rutaDb);
@@ -245,7 +245,7 @@ public static class Program
         if (nuevoHeroe is null)
             return null;
 
-        EquiparEquipoInicial(nuevoHeroe);
+        CreadorHeroePorComando.EquiparEquipoInicial(nuevoHeroe);
         long nuevoId = repositorio.GuardarPartida(null, nuevoHeroe, salaActual: 1, enemigosDerrotados: 0);
         return new PartidaCargada(nuevoId, nuevoHeroe, SalaActual: 1, EnemigosDerrotados: 0);
     }
@@ -314,20 +314,6 @@ public static class Program
         return null;
     }
 
-    private static string? ObtenerRutaDbPorDefecto()
-    {
-
-        string? actual = AppContext.BaseDirectory;
-        while (!string.IsNullOrEmpty(actual))
-        {
-            if (File.Exists(Path.Combine(actual, "GuiaPooRpg.sln")))
-                return Path.Combine(actual, "rpg_guardado.db");
-            actual = Directory.GetParent(actual)?.FullName;
-        }
-
-        return null;
-    }
-
     private static string? LeerLinea()
         => Console.ReadLine()?.Trim('\uFEFF', ' ', '\t', '\r', '\n');
 
@@ -349,42 +335,44 @@ public static class Program
 
         while (true)
         {
-            Console.WriteLine("\nElige tu clase:");
-            Console.WriteLine("1) 🛡️ Guerrero — Alta vida, armadura y Golpe Devastador (Referencia completa)");
+            Console.WriteLine("\nElige tu clase (o escribe un comando directo como '/crear Paladin Uther'):");
+            Console.WriteLine("1) 🛡️ Guerrero — Alta vida, 50 Energía, armadura y Golpe Devastador");
             Console.WriteLine("2) 🔥 Mago     — Alto daño mágico con Maná (Incluye TODO Reto 2A)");
             Console.WriteLine("3) 🏹 Arquero  — Ataques precisos con probabilidad crítica (Incluye TODO Reto 2B)");
-            Console.Write("Clase (1-3): ");
+            Console.WriteLine("4) ⌨️ Crear por comando (ej. Paladín u otra clase personalizada)");
+            Console.Write("Clase (1-4 o comando): ");
 
             string? eleccion = LeerLinea();
             if (eleccion is null)
                 return null;
+
+            if (eleccion.StartsWith('/') || eleccion.StartsWith("crear ", StringComparison.OrdinalIgnoreCase))
+            {
+                ResultadoComandoHeroe resDirecto = CreadorHeroePorComando.CrearDesdeComando(eleccion);
+                Console.WriteLine(resDirecto.Mensaje);
+                if (resDirecto.Exito && resDirecto.Heroe is not null)
+                    return resDirecto.Heroe;
+                continue;
+            }
 
             switch (eleccion)
             {
                 case "1": return new Guerrero(nombre);
                 case "2": return new Mago(nombre);
                 case "3": return new Arquero(nombre);
+                case "4":
+                    Console.WriteLine(CreadorHeroePorComando.ObtenerAyudaComandos());
+                    Console.Write("Comando: ");
+                    ResultadoComandoHeroe resCmd = CreadorHeroePorComando.CrearDesdeComando(LeerLinea());
+                    Console.WriteLine(resCmd.Mensaje);
+                    if (resCmd.Exito && resCmd.Heroe is not null)
+                        return resCmd.Heroe;
+                    break;
                 default:
-                    Console.WriteLine("Por favor, elige 1, 2 o 3.");
+                    Console.WriteLine("Por favor, elige 1-4 o escribe un comando '/crear ...'.");
                     break;
             }
         }
-    }
-
-    private static void EquiparEquipoInicial(Personaje heroe)
-    {
-        Arma armaInicial = heroe switch
-        {
-            Guerrero => new Arma("Espada Corta", 4, Rareza.Comun, 15),
-            Mago => new Arma("Báculo de Aprendiz", 4, Rareza.Comun, 15),
-            Arquero => new Arma("Arco de Caza", 5, Rareza.Comun, 15),
-            _ => new Arma("Daga Simple", 3, Rareza.Comun, 10)
-        };
-
-        heroe.EquiparArma(armaInicial);
-        heroe.EquiparArmadura(new Armadura("Túnica de Viajero", 0.08, Rareza.Comun, 15));
-        heroe.Inventario.Agregar(new Pocion("Poción Menor", 35, Rareza.Comun, 15));
-        heroe.Inventario.Agregar(new Pocion("Poción Menor", 35, Rareza.Comun, 15));
     }
 
     private static void GestionarInventario(Personaje heroe)
